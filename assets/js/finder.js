@@ -47,9 +47,9 @@
           </div>
           <div class="sw-tip" data-sw-tip>Find these three numbers on your tyre’s sidewall, e.g. 225/40 R18. Change one to see what it means.</div>
         </div>
-        <div class="flex flex-wrap mt-2" style="justify-content:space-between">
-          <div class="flex flex-wrap">
-            <select class="select" style="width:auto" data-sw="type" aria-label="Tyre type"><option value="">Any type</option><option value="performance">Performance</option><option value="touring">Comfort / touring</option><option value="all-season">All-season</option><option value="all-terrain">All-terrain</option><option value="mud-terrain">Mud-terrain</option><option value="run-flat">Run-flat</option></select>
+        <div class="sw-actions">
+          <div class="sw-actions-l">
+            <select class="select" data-sw="type" aria-label="Tyre type"><option value="">Any type</option><option value="performance">Performance</option><option value="touring">Comfort / touring</option><option value="all-season">All-season</option><option value="all-terrain">All-terrain</option><option value="mud-terrain">Mud-terrain</option><option value="run-flat">Run-flat</option></select>
             <div class="rft-seg" role="radiogroup" aria-label="Tyre construction"><span class="rft-lbl">Construction</span><label><input type="radio" name="${uid}-rft" value="" checked><span>Either</span></label><label><input type="radio" name="${uid}-rft" value="std"><span>Standard</span></label><label><input type="radio" name="${uid}-rft" value="1"><span>Run-flat</span></label><button type="button" class="rft-help" aria-label="Run-flat or standard — which do I need?" data-rft-help>?</button></div>
           </div>
           <button class="btn btn-primary" data-sw-go>Show tyres</button>
@@ -122,6 +122,7 @@
     el.querySelectorAll('.sidewall select').forEach(s => {
       const k = s.dataset.sw; const say = () => tip.textContent = TIPS[k](s.value);
       s.addEventListener('mouseenter', say); s.addEventListener('focus', say); s.addEventListener('change', say);
+      window.WFSizePicker && window.WFSizePicker(s, say);
     });
     el.querySelector('[data-sw-go]').addEventListener('click', () => {
       const g = k => el.querySelector(`[data-sw=${k}]`);

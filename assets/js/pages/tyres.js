@@ -26,6 +26,7 @@
   syncPickers();
   const readSize = p => F.parseTyre(`${$(p + '-w').value}/${$(p + '-p').value} R${$(p + '-r').value}`);
   ['#s-w', '#s-p', '#s-r'].forEach(id => $(id).addEventListener('change', () => { front = readSize('#s'); drawDiagram(); }));
+  ['#s-w', '#s-p', '#s-r', '#r-w', '#r-p', '#r-r'].forEach(id => { const el = $(id); if (el && window.WFSizePicker) window.WFSizePicker(el); });
   ['#r-w', '#r-p', '#r-r'].forEach(id => $(id).addEventListener('change', () => { rear = readSize('#r'); }));
   $('#s-stag').addEventListener('change', e => { $('#rear-pick').hidden = !e.target.checked; rear = e.target.checked ? readSize('#r') : null; });
   $('#s-go').addEventListener('click', () => { front = readSize('#s'); rear = $('#s-stag').checked ? readSize('#r') : null; pushUrl(); update(); scrollRes(); });
