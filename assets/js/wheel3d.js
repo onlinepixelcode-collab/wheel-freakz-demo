@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /* ---------- Style presets ---------- */
 export const STYLES = {
@@ -205,22 +206,157 @@ function tyreProfile(Rr, R, hw, rhw, sh) {
   return { pts, N, vTread: vAt(hw * 0.6), vShoulder: vAt(hw * 0.86) };
 }
 
-function discTexture() {
-  const S = 1024, c = makeCanvas(S, S), ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.2, S / 2, S / 2, S / 2);
-  g.addColorStop(0, '#5d6064'); g.addColorStop(1, '#7a7d81');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
-  // machining rings
-  for (let r = S * 0.3; r < S * 0.5; r += 3) { ctx.strokeStyle = `rgba(0,0,0,${Math.random() * 0.08})`; ctx.beginPath(); ctx.arc(S / 2, S / 2, r, 0, Math.PI * 2); ctx.stroke(); }
-  // drilled holes in spiral rows
-  ctx.fillStyle = '#16171a';
-  const rows = 4, per = 36;
-  for (let i = 0; i < per; i++) for (let j = 0; j < rows; j++) {
-    const a = (i / per) * Math.PI * 2 + j * 0.05;
-    const r = S * (0.33 + j * 0.04);
-    ctx.beginPath(); ctx.arc(S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r, S * 0.008, 0, Math.PI * 2); ctx.fill();
-  }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+/* ---------- Brake textures (procedural, cached across rebuilds; no third-party marks) ---------- */
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const _procTex = new Map();
+function procTex(key, build) { if (!_procTex.has(key)) _procTex.set(key, build()); return _procTex.get(key); }
+function canvasTex(c, { srgb = false, repeatX = 0 } = {}) {
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8; t._shared = true;
+  if (repeatX) { t.wrapS = THREE.RepeatWrapping; t.repeat.set(repeatX, 1); }
+  return t;
+}
+
+/* friction ring: brushed/turned steel, chamfered cross-drilled holes in staggered directional rows.
+   fr = inner/outer radius ratio. Returns colour, roughness, bump and anisotropy-direction maps (planar UV over the disc square). */
+function discTextures(fr) {
+  return procTex('disc' + fr.toFixed(3), () => {
+    const S = (typeof innerWidth === 'number' && innerWidth < 900) ? 768 : 1024, k1 = S / 1024, C = S / 2, Ro = C - 2, Ri = Ro * fr, Wb = Ro - Ri;
+    const rand = rng(11);
+    const N = (C + 2) * 2, tone = new Float32Array(N), rgh = new Float32Array(N), hgt = new Float32Array(N);
+    let groove = 0;
+    for (let i = 0; i < N; i++) {          // radial profile at half-pixel steps: lathe-turned rings
+      const r = i / 2, t = (r - Ri) / Wb, fine = rand() - 0.5;
+      if (rand() < 0.07) groove = (rand() - 0.5) * 2;
+      let v = 168 + fine * 20 + groove * 9 + Math.sin(r / k1 * 0.9) * 3 + Math.sin(r / k1 * 0.137) * 5;
+      let ro = 0.4 + Math.abs(fine) * 0.16 + Math.abs(groove) * 0.06;
+      let h = 128 + fine * 40 + groove * 24;
+      if (t > 0.05 && t < 0.965) { v += 10; ro -= 0.08; }                 // bedded pad track: brighter, smoother
+      if (t > 0.982) { v = 222; ro = 0.24; h = 60; }                       // outer edge chamfer
+      else if (t < 0.018) { v = 110; ro = 0.45; h = 80; }                    // inner edge
+      groove *= 0.82;
+      tone[i] = v; rgh[i] = ro; hgt[i] = h;
+    }
+    const mk = () => { const c = makeCanvas(S, S); return [c, c.getContext('2d')]; };
+    const [cc, cx] = mk(), [rc, rx] = mk(), [bc, bx] = mk();
+    const ci = cx.createImageData(S, S), ri = rx.createImageData(S, S), bi = bx.createImageData(S, S);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const dx = x - C + 0.5, dy = y - C + 0.5, r = Math.sqrt(dx * dx + dy * dy), k = (y * S + x) * 4;
+      const idx = Math.min(N - 1, (r * 2) | 0), a = Math.atan2(dy, dx), t = (r - Ri) / Wb;
+      const v = tone[idx] * (1 + 0.04 * Math.sin(a * 3 + r * 0.013) * Math.sin(a * 5 - r * 0.021));
+      // faint heat discolouration: straw/blue toward the rim, bronze at the inner edge
+      const hot = clamp((t - 0.86) / 0.12, 0, 1) * 0.2, warm = clamp((0.12 - t) / 0.12, 0, 1) * 0.22;
+      ci.data[k] = v + hot * 4 + warm * 14; ci.data[k + 1] = v * (1 - hot * 0.08) + 2 + warm * 4; ci.data[k + 2] = v * (1 + hot * 0.1) + 5 - warm * 10; ci.data[k + 3] = 255;
+      const g = rgh[idx] * 255; ri.data[k] = ri.data[k + 1] = ri.data[k + 2] = g; ri.data[k + 3] = 255;
+      bi.data[k] = bi.data[k + 1] = bi.data[k + 2] = hgt[idx]; bi.data[k + 3] = 255;
+    }
+    cx.putImageData(ci, 0, 0); rx.putImageData(ri, 0, 0); bx.putImageData(bi, 0, 0);
+    // faint radial cross-hatch from bedding-in
+    cx.lineWidth = 1;
+    for (let i = 0; i < 90; i++) { const a = rand() * Math.PI * 2, r0 = Ri + rand() * Wb * 0.4; cx.strokeStyle = rand() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'; cx.beginPath(); cx.moveTo(C + Math.cos(a) * r0, C + Math.sin(a) * r0); cx.lineTo(C + Math.cos(a + 0.05) * Ro, C + Math.sin(a + 0.05) * Ro); cx.stroke(); }
+    // drilled holes: 32 groups, alternating 4 / 3 holes, each row swept (directional)
+    const holes = [], G = 32, rh = 10.5 * k1, R2 = rh + 5 * k1, e = rh / R2;
+    for (let gi = 0; gi < G; gi++) {
+      const fs = gi & 1 ? [0.28, 0.5, 0.72] : [0.16, 0.38, 0.6, 0.82];
+      fs.forEach(f => { const r = Ri + f * Wb, a = (gi / G) * Math.PI * 2 + f * 0.34; holes.push([C + Math.cos(a) * r, C + Math.sin(a) * r, a]); });
+    }
+    const hole = (ctx, x, y, stops) => { const g = ctx.createRadialGradient(x, y, 0, x, y, R2); stops.forEach(([p, col]) => g.addColorStop(Math.min(1, p), col)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R2, 0, Math.PI * 2); ctx.fill(); };
+    holes.forEach(([x, y]) => {
+      hole(cx, x, y, [[0, '#050506'], [e * 0.7, '#0b0c0e'], [e * 0.96, '#24272b'], [e + 0.05, 'rgba(238,240,243,1)'], [e + 0.14, 'rgba(205,208,213,0.85)'], [1, 'rgba(190,194,200,0)']]);
+      hole(rx, x, y, [[0, '#f2f2f2'], [e, '#d8d8d8'], [e + 0.06, 'rgba(44,44,44,1)'], [1, 'rgba(70,70,70,0)']]);
+      hole(bx, x, y, [[0, '#000'], [e, '#060606'], [e + 0.02, '#202020'], [1, 'rgb(128,128,128)']]);
+    });
+    // anisotropy direction: tangential (concentric brushing) in UV space; B = strength
+    const A = 256, ac = makeCanvas(A, A), ax = ac.getContext('2d'), ad = ax.createImageData(A, A);
+    for (let y = 0; y < A; y++) for (let x = 0; x < A; x++) {
+      const px = x - A / 2 + 0.5, py = -(y - A / 2 + 0.5), r = Math.hypot(px, py) || 1, k = (y * A + x) * 4;
+      ad.data[k] = (-py / r * 0.5 + 0.5) * 255; ad.data[k + 1] = (px / r * 0.5 + 0.5) * 255; ad.data[k + 2] = 190; ad.data[k + 3] = 255;
+    }
+    ax.putImageData(ad, 0, 0);
+    return { map: canvasTex(cc, { srgb: true }), rough: canvasTex(rc), bump: canvasTex(bc), aniso: canvasTex(ac) };
+  });
+}
+
+/* outer cylinder of the ventilated disc: two friction plates with curved vane slots between them (tiles x8 = 72 vanes) */
+function discEdgeTexture() {
+  return procTex('discEdge', () => {
+    const W = 256, H = 64, c = makeCanvas(W, H), x = c.getContext('2d');
+    const plate = (y0, y1) => {
+      const g = x.createLinearGradient(0, y0, 0, y1);
+      g.addColorStop(0, '#c6c9ce'); g.addColorStop(0.12, '#8a8d92'); g.addColorStop(0.5, '#7b7c86'); g.addColorStop(0.88, '#86898e'); g.addColorStop(1, '#bfc2c7');
+      x.fillStyle = g; x.fillRect(0, y0, W, y1 - y0);
+    };
+    plate(0, 19); plate(45, 64);
+    x.fillStyle = '#08090a'; x.fillRect(0, 19, W, 26);
+    for (let i = 0; i < 9; i++) {           // swept vanes
+      const x0 = (i / 9) * W;
+      const g = x.createLinearGradient(x0, 0, x0 + 14, 0); g.addColorStop(0, '#2c2e31'); g.addColorStop(0.5, '#5a5d62'); g.addColorStop(1, '#202224');
+      x.fillStyle = g; x.beginPath(); x.moveTo(x0, 19); x.lineTo(x0 + 10, 19); x.lineTo(x0 + 18, 45); x.lineTo(x0 + 8, 45); x.closePath(); x.fill();
+    }
+    x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(0, 19, W, 2); x.fillRect(0, 43, W, 2);
+    return canvasTex(c, { srgb: true, repeatX: 8 });
+  });
+}
+
+/* front of the disc bell: black anodised alloy, machined chamfers, 5 stud holes + centre bore */
+function bellTexture() {
+  return procTex('bell', () => {
+    const S = 512, C = S / 2, c = makeCanvas(S, S), x = c.getContext('2d');
+    const g = x.createRadialGradient(C * 0.8, C * 0.7, 10, C, C, C);
+    g.addColorStop(0, '#2d2f33'); g.addColorStop(1, '#141517');
+    x.fillStyle = g; x.fillRect(0, 0, S, S);
+    for (let r = C * 0.3; r < C; r += 2.5) { x.strokeStyle = `rgba(255,255,255,${0.015 + Math.random() * 0.02})`; x.beginPath(); x.arc(C, C, r, 0, Math.PI * 2); x.stroke(); }
+    x.lineWidth = 6; x.strokeStyle = '#55585e'; x.beginPath(); x.arc(C, C, C - 5, 0, Math.PI * 2); x.stroke();
+    const hole = (hx, hy, r) => {
+      x.fillStyle = '#9da1a7'; x.beginPath(); x.arc(hx, hy, r + 5, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#050506'; x.beginPath(); x.arc(hx, hy, r, 0, Math.PI * 2); x.fill();
+    };
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 - Math.PI / 2; hole(C + Math.cos(a) * C * 0.6, C + Math.sin(a) * C * 0.6, C * 0.075); }
+    hole(C, C, C * 0.3);
+    return canvasTex(c, { srgb: true });
+  });
+}
+
+/* caliper outline: rounded "rectangle" laid along an arc (radii rIn..rOut, angular span), optional piston lobes on the inner edge */
+function arcShape(rIn, rOut, span, { mid = Math.PI, lobeD = 0, rcOut = 0.55, rcIn = 1.0 } = {}) {
+  const rm = (rIn + rOut) / 2, L = span * rm, hL = L / 2, pts = [];
+  const yi = xx => rIn - lobeD * [-1, 0, 1].reduce((s, k) => s + Math.exp(-Math.pow((xx - k * L * 0.25) / (L * 0.085), 2)), 0);
+  const arc = (cx, cy, r, a0, a1, n = 8) => { for (let i = 0; i <= n; i++) { const a = lerp(a0, a1, i / n); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  arc(hL - rcOut, rOut - rcOut, rcOut, 0, Math.PI / 2);
+  for (let i = 1; i < 24; i++) pts.push([lerp(hL - rcOut, -hL + rcOut, i / 24), rOut]);
+  arc(-hL + rcOut, rOut - rcOut, rcOut, Math.PI / 2, Math.PI);
+  arc(-hL + rcIn, rIn + rcIn, rcIn, Math.PI, Math.PI * 1.5);
+  for (let i = 1; i < 48; i++) { const xx = lerp(-hL + rcIn, hL - rcIn, i / 48); pts.push([xx, yi(xx)]); }
+  arc(hL - rcIn, rIn + rcIn, rcIn, Math.PI * 1.5, Math.PI * 2);
+  const s = new THREE.Shape();
+  pts.forEach(([xx, y], i) => { const a = mid + xx / rm, px = Math.cos(a) * y, py = Math.sin(a) * y; i ? s.lineTo(px, py) : s.moveTo(px, py); });
+  s.closePath();
+  return s;
+}
+
+/* smooth-shaded extrusion (ExtrudeGeometry is faceted by default) */
+function smoothExtrude(shape, opts) {
+  const g = new THREE.ExtrudeGeometry(shape, opts); g.deleteAttribute('uv'); g.deleteAttribute('normal');
+  const m = mergeVertices(g, 1e-4); g.dispose(); m.computeVertexNormals(); return m;
+}
+
+/* plane bent along an arc (text reads outward-up, centred at angle mid) */
+function arcPlane(rC, h, L, mid, segs = 32) {
+  const g = new THREE.PlaneGeometry(1, 1, segs, 1), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i), r = rC + v * h, a = mid - (u * L) / rC; p.setXYZ(i, Math.cos(a) * r, Math.sin(a) * r, 0); }
+  g.computeVertexNormals();
+  return g;
+}
+
+function decalTexture(text, color) {
+  const fpx = 96, font = `italic 700 ${fpx}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+  const m = makeCanvas(8, 8).getContext('2d'); m.font = font; try { m.letterSpacing = '5px'; } catch (e) {}
+  const tw = Math.ceil(m.measureText(text).width) + 28;
+  const c = makeCanvas(tw, 128), x = c.getContext('2d');
+  x.font = font; try { x.letterSpacing = '5px'; } catch (e) {}
+  x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, tw / 2, 68);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return { tex: t, aspect: tw / 128 };
 }
 
 function textTexture(text, { w = 512, h = 128, color = '#ffffff', font } = {}) {
@@ -460,59 +596,185 @@ async function buildWheel(o, base) {
   spin.add(reg('cap', capG, 'Centre cap', 18));
   }
 
-  /* Brake disc (spins) */
+  /* Brake disc (spins): two-piece floating disc — cross-drilled ventilated steel ring on a black alloy bell */
   const discG = new THREE.Group();
-  const discR = Math.min(Rr - 1.6, 7.6 + (D - 17) * 0.45);
-  const discIn = Math.max(3.1, D * 0.17) * 0.95;
-  const dTex = discTexture();
-  const discMat = new THREE.MeshPhysicalMaterial({ map: dTex, metalness: 0.7, roughness: 0.55 });
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(discR, discR, 1.1, 96, 1, true), new THREE.MeshStandardMaterial({ color: 0x6b6e72, metalness: 0.9, roughness: 0.5, side: THREE.DoubleSide }));
-  disc.rotation.x = Math.PI / 2; discG.add(disc);
-  const discFace = new THREE.Mesh(new THREE.RingGeometry(discIn, discR, 96, 1), discMat);
-  { const uv = discFace.geometry.attributes.uv, p = discFace.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / (discR * 2) + 0.5, p.getY(i) / (discR * 2) + 0.5); }
-  discFace.position.z = 0.56; discG.add(discFace);
-  const hat = new THREE.Mesh(new THREE.CylinderGeometry(discIn, discIn, 2.2, 48), new THREE.MeshStandardMaterial({ color: 0x2a2c30, metalness: 0.8, roughness: 0.4 }));
-  hat.rotation.x = Math.PI / 2; hat.position.z = 1.1; discG.add(hat);
-  const discZ = photoTex ? rhw - 3.6 : Math.min(hubZ - 2.6, faceZ - st.depth - conc - 1.2);
+  const discR = Math.min(Rr - 2.2, 7.6 + (D - 17) * 0.45);
+  const hubR0 = Math.max(3.1, D * 0.17) * 0.95;
+  const fr = 0.62, fIn = discR * fr, T = 1.1, hT = T / 2;
+  const discZ = photoTex ? rhw - 4.0 : Math.min(hubZ - 2.6, faceZ - st.depth - conc - 1.2) - 0.5;
+  const dTex = discTextures(fr);
+  const discMat = new THREE.MeshPhysicalMaterial({
+    map: dTex.map, roughnessMap: dTex.rough, bumpMap: dTex.bump, bumpScale: 1.2, metalness: 0.8, roughness: 1,
+    anisotropy: 1, anisotropyMap: dTex.aniso, envMapIntensity: 1.2,
+  });
+  const ringGeo = new THREE.RingGeometry(fIn, discR, 128, 1);
+  { const uv = ringGeo.attributes.uv, p = ringGeo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / (discR * 2) + 0.5, p.getY(i) / (discR * 2) + 0.5); }
+  const faceF = new THREE.Mesh(ringGeo, discMat); faceF.position.z = hT; discG.add(faceF);
+  const faceB = new THREE.Mesh(ringGeo.clone(), discMat); faceB.rotation.y = Math.PI; faceB.position.z = -hT; discG.add(faceB);
+  const edge = new THREE.Mesh(new THREE.CylinderGeometry(discR, discR, T, 128, 1, true), new THREE.MeshPhysicalMaterial({ map: discEdgeTexture(), metalness: 0.85, roughness: 0.42, envMapIntensity: 1.1 }));
+  edge.rotation.x = Math.PI / 2; discG.add(edge);
+  const innerEdge = new THREE.Mesh(new THREE.CylinderGeometry(fIn, fIn, T, 64, 1, true), new THREE.MeshStandardMaterial({ color: 0x1a1b1d, metalness: 0.6, roughness: 0.6, side: THREE.DoubleSide }));
+  innerEdge.rotation.x = Math.PI / 2; discG.add(innerEdge);
+  // bell / hat
+  const hatR = hubR0 * 1.12, fl = hT + 0.22;
+  const hatLen = photoTex ? 2.4 : clamp(hubZ - 1.5 - discZ, 1.6, 2.4);
+  const bellMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1d20, metalness: 0.7, roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 1.1, side: THREE.DoubleSide });
+  const bellPts = [[fIn + 0.36, hT - 0.08], [fIn + 0.4, fl - 0.05], [fIn + 0.33, fl], [hatR + 0.55, fl], [hatR + 0.14, fl + 0.12], [hatR, fl + 0.45], [hatR - 0.04, hatLen - 0.26], [hatR - 0.14, hatLen - 0.07], [hatR - 0.34, hatLen]];
+  discG.add(new THREE.Mesh(lathe(bellPts, 96), bellMat));
+  const bellFace = new THREE.Mesh(new THREE.CircleGeometry(hatR - 0.34, 64), new THREE.MeshPhysicalMaterial({ map: bellTexture(), metalness: 0.6, roughness: 0.42, clearcoat: 0.4, clearcoatRoughness: 0.25 }));
+  bellFace.position.z = hatLen; discG.add(bellFace);
+  // floating bobbins around the ring/bell joint
+  { const nb = 12, br_ = fIn + 0.1, m4 = new THREE.Matrix4();
+    const bobGeo = new THREE.CylinderGeometry(0.3, 0.33, 0.2, 20); bobGeo.rotateX(Math.PI / 2);
+    const capGeo = new THREE.CylinderGeometry(0.09, 0.09, 0.05, 12); capGeo.rotateX(Math.PI / 2);
+    const bob = new THREE.InstancedMesh(bobGeo, new THREE.MeshPhysicalMaterial({ color: 0xcfd2d6, metalness: 1, roughness: 0.26, envMapIntensity: 1.2 }), nb);
+    const bcap = new THREE.InstancedMesh(capGeo, new THREE.MeshStandardMaterial({ color: 0x232427, metalness: 0.8, roughness: 0.45 }), nb);
+    for (let i = 0; i < nb; i++) {
+      const a = (i / nb) * Math.PI * 2 + Math.PI / nb, x = Math.cos(a) * br_, y = Math.sin(a) * br_;
+      m4.makeTranslation(x, y, fl + 0.1); bob.setMatrixAt(i, m4);
+      m4.makeTranslation(x, y, fl + 0.21); bcap.setMatrixAt(i, m4);
+    }
+    discG.add(bob, bcap); }
   discG.position.z = discZ;
   spin.add(reg('disc', discG, 'Brake disc', -18));
 
-  /* Caliper (static) */
+  /* Caliper (static): sculpted monoblock 6-piston, high-gloss clearcoat paint */
   const calG = new THREE.Group();
-  const cs = new THREE.Shape();
-  const a0 = 148 * DEG, a1 = 212 * DEG, ci = discR - 2.4, co = discR + 0.55;
-  cs.absarc(0, 0, co, a0, a1, false); cs.absarc(0, 0, ci, a1, a0, true); cs.closePath();
-  const calMat = new THREE.MeshPhysicalMaterial({ color: o.caliper, metalness: 0.15, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 });
-  const calGeo = new THREE.ExtrudeGeometry(cs, { depth: 2.6, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.35, bevelSegments: 4, curveSegments: 24 });
-  calGeo.translate(0, 0, -1.3);
-  calG.add(new THREE.Mesh(calGeo, calMat));
-  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.0), new THREE.MeshBasicMaterial({ map: textTexture(o.caliperText, { color: o.caliper === CALIPERS.black ? '#c0c4ca' : '#111111' }), transparent: true, toneMapped: false }));
-  const ma = 180 * DEG, mr = (ci + co) / 2;
-  lbl.position.set(Math.cos(ma) * mr, Math.sin(ma) * mr, 1.72); lbl.rotation.z = ma + Math.PI / 2;
-  calG.add(lbl);
-  calG.position.z = discZ + 0.2;
+  const span = 74 * DEG, mid = Math.PI;
+  const cOut = discR + 0.12, cIn = Math.max(discR - 2.75, hatR + 0.95), rmB = (cIn + cOut) / 2, Lb = span * rmB;
+  const calMat = new THREE.MeshPhysicalMaterial({ color: o.caliper, metalness: 0, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.25 });
+  const back = hT + 0.47, bt = 0.4, front = back + 2 * bt + 0.5;
+  const bodyGeo = smoothExtrude(arcShape(cIn, cOut, span, { mid, lobeD: 0.42, rcOut: 0.6, rcIn: 1.0 }), { depth: 0.5, bevelEnabled: true, bevelThickness: bt, bevelSize: 0.38, bevelSegments: 6, curveSegments: 8 });
+  const outb = new THREE.Mesh(bodyGeo, calMat); outb.position.z = back + bt; calG.add(outb);
+  const inb = new THREE.Mesh(bodyGeo, calMat); inb.position.z = -front + bt; calG.add(inb);
+  const brDepth = 2 * back - 0.2;
+  const bridge = new THREE.Mesh(smoothExtrude(arcShape(discR + 0.1, discR + 0.3, span - 8 * DEG, { mid, rcOut: 0.08, rcIn: 0.08 }), { depth: brDepth, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 2, curveSegments: 4 }), calMat);
+  bridge.position.z = -brDepth / 2; calG.add(bridge);
+  // raised centre panel (carries the decal)
+  const pIn = cIn + 0.5, pOut = cOut - 0.95, rmP = (pIn + pOut) / 2, Lp = Lb - 2.7;
+  const panel = new THREE.Mesh(smoothExtrude(arcShape(pIn, pOut, Lp / rmP, { mid, rcOut: 0.35, rcIn: 0.55 }), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.09, bevelSegments: 3, curveSegments: 6 }), calMat);
+  panel.position.z = front + 0.06; calG.add(panel);
+  // decal
+  const cc = new THREE.Color(o.caliper), lightCal = 0.2126 * cc.r + 0.7152 * cc.g + 0.0722 * cc.b > 0.3;
+  if (o.caliperText) {
+    const dcl = decalTexture(String(o.caliperText).toUpperCase(), lightCal ? '#141414' : '#ffffff');
+    let hD = 0.95, Ld = hD * dcl.aspect; const maxL = Lp - 0.7; if (Ld > maxL) { hD *= maxL / Ld; Ld = maxL; }
+    const decal = new THREE.Mesh(arcPlane(rmP, hD, Ld, mid), new THREE.MeshPhysicalMaterial({
+      map: dcl.tex, emissiveMap: dcl.tex, emissive: 0xffffff, emissiveIntensity: lightCal ? 0 : 0.22, transparent: true, depthWrite: false,
+      roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, polygonOffset: true, polygonOffsetFactor: -2,
+    }));
+    decal.position.z = front + 0.185; calG.add(decal);
+  }
+  // pad-retaining pins, bleed nipples
+  const steel = new THREE.MeshPhysicalMaterial({ color: 0xd9dce0, metalness: 1, roughness: 0.18, envMapIntensity: 1.3 });
+  const rPin = discR - 0.3, pinX = 0.95;
+  const pinGeo = new THREE.CapsuleGeometry(0.15, 0.4, 6, 16); pinGeo.rotateX(Math.PI / 2);
+  [-1, 1].forEach(sg => { const a = mid + sg * pinX / rPin, p = new THREE.Mesh(pinGeo, steel); p.position.set(Math.cos(a) * rPin, Math.sin(a) * rPin, front - 0.05); calG.add(p); });
+  { const hexGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.2, 6); hexGeo.rotateX(Math.PI / 2);
+    const nipGeo = new THREE.CylinderGeometry(0.07, 0.09, 0.26, 12); nipGeo.rotateX(Math.PI / 2);
+    const rb = cOut - 0.55;
+    [-1, 1].forEach(sg => { const a = mid + sg * (Lb / 2 - 0.75) / rb, x = Math.cos(a) * rb, y = Math.sin(a) * rb;
+      const h = new THREE.Mesh(hexGeo, steel); h.position.set(x, y, front + 0.1); calG.add(h);
+      const n = new THREE.Mesh(nipGeo, steel); n.position.set(x, y, front + 0.32); calG.add(n); }); }
+  // brake pads (friction compound on steel backing plates) either side of the disc
+  { const padMat = new THREE.MeshStandardMaterial({ color: 0x2a2826, roughness: 0.95, metalness: 0.05 });
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x55585d, roughness: 0.45, metalness: 0.8 });
+    const padIn = Math.max(discR - 2.45, fIn + 0.45);
+    const padGeo = new THREE.ExtrudeGeometry(arcShape(padIn, discR - 0.1, span - 12 * DEG, { mid, rcOut: 0.3, rcIn: 0.6 }), { depth: 0.3, bevelEnabled: false, curveSegments: 4 });
+    const plGeo = new THREE.ExtrudeGeometry(arcShape(padIn - 0.1, discR - 0.02, span - 9 * DEG, { mid, rcOut: 0.3, rcIn: 0.6 }), { depth: 0.16, bevelEnabled: false, curveSegments: 4 });
+    [[padGeo, padMat, hT + 0.005], [plGeo, plateMat, hT + 0.305], [padGeo, padMat, -hT - 0.305], [plGeo, plateMat, -hT - 0.465]].forEach(([g, m, z]) => { const mesh = new THREE.Mesh(g, m); mesh.position.z = z; calG.add(mesh); }); }
+  calG.position.z = discZ;
   root.add(reg('caliper', calG, 'Caliper', -24));
 
   root.userData = { R, Rr, W, OD, parts, faceZ, discZ };
   return root;
 }
 
+/* ---------- Premium LED ring (pedestal) ---------- */
+const REDUCE_MOTION = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GLOW_VS = `varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying vec2 vW;
+void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xz; vec4 mv = viewMatrix * w;
+  vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+const GLOW_FS = `uniform vec3 uColor; uniform float uOpacity; uniform float uPow; uniform float uMode; uniform float uSweep; uniform float uSweepAmt;
+varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying vec2 vW;
+void main(){
+  float d = mod(uSweep - atan(vW.y, vW.x), 6.2831853);
+  float comet = exp(-d * 2.2) * (1.0 - exp(-(6.2831853 - d) * 2.0));
+  float base = uMode < 0.5 ? pow(clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0), uPow) : pow(clamp(1.0 - vUv.y, 0.0, 1.0), uPow);
+  float a = base * uOpacity * (1.0 + uSweepAmt * 1.6 * comet);
+  gl_FragColor = vec4(uColor * (1.0 + uSweepAmt * 0.5 * comet), clamp(a, 0.0, 1.0));
+  #include <colorspace_fragment>
+}`;
+
+function ledRing(R, pr, dark, g) {
+  const rr = pr * 0.86, y0 = -R, out = [];
+  const tint = dark ? [228, 238, 255] : [232, 18, 10];          // colour of the falloff (cool white / brand red)
+  const tintC = new THREE.Color(`rgb(${tint.join(',')})`);
+  const blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+  const U = { uSweep: { value: 0 }, uSweepAmt: { value: REDUCE_MOTION ? 0 : 1 } };
+  const glow = (color, opacity, pow, mode = 0, extra = {}) => new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uOpacity: { value: opacity }, uPow: { value: pow }, uMode: { value: mode }, uSweep: U.uSweep, uSweepAmt: U.uSweepAmt },
+    vertexShader: GLOW_VS, fragmentShader: GLOW_FS, transparent: true, depthWrite: false, blending, ...extra,
+  });
+  const flat = m => { m.rotation.x = -Math.PI / 2; return m; };
+
+  // recessed channel the strip sits in
+  const ch = flat(new THREE.Mesh(new THREE.RingGeometry(rr - 0.2, rr + 0.2, 256, 1), new THREE.MeshPhysicalMaterial({ color: dark ? 0x020203 : 0x2b2c30, roughness: 0.3, metalness: 0.4, clearcoat: 1, clearcoatRoughness: 0.1 })));
+  ch.position.y = y0 + 0.004; out.push(ch);
+
+  // light on the pedestal top: crisp line + soft falloff + spill toward the tyre (one disc, radial profile)
+  const spillTex = procTex('ledSpill' + dark, () => {
+    const S = 512, C = S / 2, k0 = 0.86, c = makeCanvas(S, S), x = c.getContext('2d'), d = x.createImageData(S, S);
+    const amp = dark ? 1 : 0.75;
+    for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) {
+      const rho = Math.hypot(xx - C + 0.5, y - C + 0.5) / C, dd = rho - k0, k = (y * S + xx) * 4;
+      let a = Math.exp(-Math.abs(dd) / 0.01) * 0.7 + Math.exp(-Math.abs(dd) / 0.04) * (dark ? 0.28 : 0.4) + (dd < 0 ? Math.exp(dd / 0.22) * (dark ? 0.07 : 0.12) : 0);
+      a *= clamp((0.995 - rho) / 0.02, 0, 1) * amp;
+      d.data[k] = tint[0]; d.data[k + 1] = tint[1]; d.data[k + 2] = tint[2]; d.data[k + 3] = clamp(a, 0, 1) * 255;
+    }
+    x.putImageData(d, 0, 0);
+    return canvasTex(c, { srgb: true });
+  });
+  const spill = flat(new THREE.Mesh(new THREE.CircleGeometry(pr - 0.02, 160), new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, depthWrite: false, toneMapped: false, blending })));
+  spill.position.y = y0 + 0.008; spill.renderOrder = 1; out.push(spill);
+
+  // LED core: hot white tube with visible individual LEDs up close
+  const dotTex = procTex('ledDots' + dark, () => {
+    const W = 32, H = 8, c = makeCanvas(W, H), x = c.getContext('2d');
+    x.fillStyle = dark ? 'rgb(222,230,246)' : 'rgb(255,196,188)'; x.fillRect(0, 0, W, H);
+    const gd = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.36);
+    gd.addColorStop(0, '#ffffff'); gd.addColorStop(0.55, '#ffffff'); gd.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gd; x.fillRect(0, 0, W, H);
+    return canvasTex(c, { srgb: true, repeatX: 280 });
+  });
+  const core = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.07, 10, 840), new THREE.MeshBasicMaterial({ map: dotTex, toneMapped: false, transparent: true }));
+  core.rotation.x = Math.PI / 2; core.position.y = y0 + 0.03; core.renderOrder = 5; out.push(core);   // drawn over its own bloom so the core stays white-hot
+
+  // layered bloom: tight diffuser glow + wide soft halo (view-facing falloff, additive in dark theme)
+  [[0.2, dark ? 0.7 : 0.5, 1.6], [0.6, dark ? 0.22 : 0.24, 2.6], [1.4, dark ? 0.07 : 0.09, 3.2]].forEach(([tube, op, pw]) => {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(rr, tube, 14, 360), glow(tintC, op, pw));
+    m.rotation.x = Math.PI / 2; m.position.y = y0 + 0.03; m.renderOrder = 3; out.push(m);
+  });
+
+  // haze rising off the ring (reads as bloom at the low hero camera)
+  const curtain = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr, 1.6, 256, 1, true), glow(tintC, dark ? 0.32 : 0.26, 2.6, 1, { side: THREE.DoubleSide }));
+  curtain.position.y = y0 + 0.8; curtain.renderOrder = 3; out.push(curtain);
+
+  // light spill onto the lower tyre / pedestal front
+  const pl = new THREE.PointLight(tintC, dark ? 12 : 16, R * 1.1, 2);
+  pl.position.set(0, y0 + 1.2, rr * 0.72); out.push(pl);
+
+  g.userData.tick = dt => { U.uSweep.value += dt * 0.5; };
+  return out;
+}
+
 /* ---------- Pedestal ---------- */
 function buildPedestal(R, dark, W) {
   const g = new THREE.Group(); g.name = 'pedestal';
   const pr = R * 1.02;
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, R * 0.9, 96), new THREE.MeshPhysicalMaterial({ color: dark ? 0x070708 : 0xf4f5f7, metalness: dark ? 0.25 : 0.05, roughness: dark ? 0.35 : 0.3, clearcoat: 1, clearcoatRoughness: 0.12 }));
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, R * 0.9, 96), new THREE.MeshPhysicalMaterial({ color: dark ? 0x070708 : 0xf4f5f7, metalness: dark ? 0.25 : 0.05, roughness: dark ? 0.35 : 0.3, clearcoat: 1, clearcoatRoughness: dark ? 0.18 : 0.12, envMapIntensity: dark ? 0.4 : 1 }));
   body.position.y = -R - R * 0.45; g.add(body);
-  const ringMat = new THREE.MeshBasicMaterial({ color: dark ? 0xffffff : 0xffffff, toneMapped: false });
-  const ringM = new THREE.Mesh(new THREE.TorusGeometry(pr * 0.86, 0.09, 8, 160), ringMat);
-  ringM.rotation.x = Math.PI / 2; ringM.position.y = -R + 0.02; g.add(ringM);
-  // glow halo
-  const c = makeCanvas(512, 512), ctx = c.getContext('2d');
-  const gr = ctx.createRadialGradient(256, 256, 160, 256, 256, 256);
-  gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.62, dark ? 'rgba(255,255,255,0.55)' : 'rgba(225,6,0,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = gr; ctx.fillRect(0, 0, 512, 512);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(pr * 2.3, pr * 2.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
-  halo.rotation.x = -Math.PI / 2; halo.position.y = -R + 0.03; g.add(halo);
+  g.add(...ledRing(R, pr, dark, g));
   // contact shadow: soft ambient pool + tight dark contact patch (plane height axis = tyre width / z)
   const shadowTex = (a0, a1, soft) => {
     const sc = makeCanvas(256, 256), sx = sc.getContext('2d');
@@ -524,7 +786,7 @@ function buildPedestal(R, dark, W) {
   const tw = W || R * 0.8;
   [[R * 2.3, tw * 2.6, dark ? 0.55 : 0.32, dark ? 0.2 : 0.12, 0.45, 0.04], [R * 0.95, tw * 1.25, 0.92, 0.5, 0.35, 0.06]].forEach(([sx_, sz, a0, a1, soft, y]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(sx_, sz), new THREE.MeshBasicMaterial({ map: shadowTex(a0, a1, soft), transparent: true, depthWrite: false, toneMapped: false }));
-    m.rotation.x = -Math.PI / 2; m.position.y = -R + y; g.add(m);
+    m.rotation.x = -Math.PI / 2; m.position.y = -R + y; m.renderOrder = 2; g.add(m);
   });
   g.userData.dark = dark;
   return g;
@@ -704,6 +966,7 @@ export class WheelStage {
       this.spinAngle += this.spinSpeed * dt;
       this.wheel.getObjectByName('spin').rotation.z = this.spinAngle;
     }
+    if (this.pedestal?.userData.tick) this.pedestal.userData.tick(dt);
     if (this.controls) this.controls.update();
     this.renderer.render(this.scene, this.camera);
     if (this.onFrame) this.onFrame(this);

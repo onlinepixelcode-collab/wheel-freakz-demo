@@ -71,7 +71,7 @@ async function syncStage(extra = {}) {
   if (!stage || !st.wheel) return;
   const s = curSize(), w = st.wheel;
   const patch = { size: s.d, width: s.w, caliper: st.caliper, tyreSize: st.tyreSize ? `${st.tyreSize.replace(' R', ' ZR')}  ·  ${F.typicalLiSr(F.parseTyre(st.tyreSize), st.tyre).li}Y` : null };
-  if (w.real) Object.assign(patch, { faceImage: w.render.replace('/cut/', '/face/'), faceTint: st.tint, style: w.style, finish: w.finish });
+  if (w.real) Object.assign(patch, { faceImage: w.render.replace('/cut/', '/face/').replace(/\.webp$/, '.png'), faceTint: st.tint, style: w.style, finish: w.finish });
   else Object.assign(patch, { faceImage: null, faceTint: null, style: w.style, finish: st.finish || w.finish, lip: w.lip || null, rivets: !!w.rivets });
   if (st.tyre) Object.assign(patch, { tyreBrand: st.tyre.brand.toUpperCase(), tyreModel: st.tyre.name.toUpperCase() });
   else Object.assign(patch, { tyreBrand: 'WHEEL FREAKZ', tyreModel: 'SPORT' });
@@ -241,7 +241,7 @@ if (webglOK()) {
   try {
     const s = curSize();
     stage = await WheelStage.create($('#stage'), {
-      size: s.d, width: s.w, faceImage: first.real ? first.render.replace('/cut/', '/face/') : null, style: first.style, finish: first.finish, lip: first.lip || null,
+      size: s.d, width: s.w, faceImage: first.real ? first.render.replace('/cut/', '/face/').replace(/\.webp$/, '.png') : null, style: first.style, finish: first.finish, lip: first.lip || null,
       caliper: st.caliper, pedestal: true, controls: true, zoom: true, view: VIEWS.front, capture: true,
       tyreBrand: st.tyre ? st.tyre.brand.toUpperCase() : 'WHEEL FREAKZ', tyreModel: st.tyre ? st.tyre.name.toUpperCase() : 'SPORT', lugs: car() ? car().lugs : 5,
     });
