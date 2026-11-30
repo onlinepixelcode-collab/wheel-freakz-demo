@@ -288,3 +288,106 @@
   document.querySelectorAll('.fm-word').forEach(w => w.addEventListener('click', () => set(w.dataset.mode)));
   set('wheel');
 })();
+
+/* Shop by vehicle type — roving-tab selector + crossfading photo stage.
+   Data + honest filters live in assets/js/vehicle-types.js (shared with wheels.js / tyres.js). */
+(function () {
+  const VT = window.WF_VT, WF = window.WF, root = document.getElementById('vt');
+  if (!VT || !root) return;
+  const esc = WF.esc, reduce = WF.reduce;
+  const tabsEl = document.getElementById('vt-tabs'), photo = document.getElementById('vt-photo'), info = document.getElementById('vt-info');
+  const big = document.getElementById('vt-big'), idx = document.getElementById('vt-idx'), panel = document.getElementById('vt-panel');
+  // side-profile line silhouettes (viewBox 0 0 64 30, front of the car on the left)
+  const W = (x, r) => `<circle cx="${x}" cy="23" r="${r}"/><circle cx="${x}" cy="23" r="${(r * .45).toFixed(1)}"/>`;
+  const A = (x, r) => `M${x - r - 1} 23 A${r + 1} ${r + 1} 0 0 1 ${x + r + 1} 23`;
+  const SIL = {
+    hatch: `<path d="M5 23 V19 Q5 16 9 15.5 L23 14 L30 8.5 Q32 7 35 7 H51 Q54 7 55 9.5 L58 15 V23 M5 23 H11 M21 23 H43 M53 23 H58 ${A(16, 4)} ${A(48, 4)} M26 14 H56 M41 7.5 V14"/>${W(16, 3.6)}${W(48, 3.6)}`,
+    sedan: `<path d="M3 23 V19 Q3 16.5 7 16 L19 14.5 L27 8.5 Q29 7.2 32 7.2 H41 Q44 7.2 46 9 L51 14 L59 15 Q61 15.5 61 18 V23 M3 23 H10 M20 23 H44 M54 23 H61 ${A(15, 4)} ${A(49, 4)} M24 14.3 H50 M37 7.6 V14.3"/>${W(15, 3.6)}${W(49, 3.6)}`,
+    suv: `<path d="M3 23 V17 Q3 14.5 7 14 L16 13 L22 6 Q23 5 25 5 H54 Q57 5 58 7.5 L60 13 Q61 14 61 16 V23 M3 23 H8 M20 23 H44 M56 23 H61 ${A(14, 5)} ${A(50, 5)} M20 12.8 H59.5 M38 5.5 V12.8 M27 3 H52"/>${W(14, 4.4)}${W(50, 4.4)}`,
+    bakkie: `<path d="M3 23 V17 Q3 14.5 7 14 L15 13 L21 6 Q22 5 24 5 H35 Q37 5 37 7 V14 H61 V23 M3 23 H8 M20 23 H45 M57 23 H61 ${A(14, 5)} ${A(51, 5)} M19 12.8 H37 M37 14 V23 M40 14 V11 H61 V14"/>${W(14, 4.4)}${W(51, 4.4)}`,
+    performance: `<path d="M2 23 V20 Q2 17.6 6 17 L20 15.5 L29 10.2 Q31 9 34 9 H40 Q44 9 48 12 L54 15.5 L60 16.5 Q62 17 62 19.5 V23 M2 23 H10 M21 23 H44 M55 23 H62 ${A(15.5, 4.5)} ${A(49.5, 4.5)} M26 15 H52 M55 14.2 L61 13.4 V15.8"/>${W(15.5, 4)}${W(49.5, 4)}`,
+    classic: `<path d="M3 23 V17.5 Q3 16 5 16 L19 15 L25 8.5 Q26 8 28 8 H42 Q44 8 45 9 L50 15 L59 15.5 Q61 16 61 17.5 V23 M3 23 H10 M20 23 H44 M54 23 H61 ${A(15, 4)} ${A(49, 4)} M23 15 H49 M35 8.4 V15 M1.5 19.5 H5 M59 19.5 H62.5"/>${W(15, 3.4)}${W(49, 3.4)}`,
+  };
+  const svg = id => `<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${SIL[id].replace(/<(path|circle) /g, '<$1 pathLength="1" ')}</svg>`;
+  const L = VT.list, N = L.length, pad = n => String(n).padStart(2, '0');
+  const C = L.map(t => VT.counts(t));
+
+  tabsEl.innerHTML = L.map((t, i) => `<button type="button" class="vt-tab" role="tab" id="vt-tab-${t.id}" aria-controls="vt-panel" aria-selected="false" tabindex="-1" data-i="${i}">
+    <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span><span class="vt-n mono" aria-hidden="true">${C[i].wheels}<i>wheels</i></span></button>`).join('');
+  const tabs = [...tabsEl.children];
+  // photo stack: src assigned on first need, so only the active (and hovered) photos download
+  photo.insertAdjacentHTML('afterbegin', L.map(t => `<img alt="${esc(t.alt)}" data-src="${t.img}" data-srcset="${t.img.replace('.jpg', '-sm.jpg')} 640w, ${t.img} 1280w" sizes="(max-width: 900px) 100vw, 62vw" style="object-position:${t.pos}" decoding="async" draggable="false">`).join(''));
+  const imgs = [...photo.querySelectorAll('img')];
+  const load = i => { const im = imgs[i]; if (im && !im.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } };
+
+  let cur = -1;
+  const tween = (el, to) => {
+    const from = +el.textContent || 0;
+    if (reduce || from === to) { el.textContent = to; return; }
+    const t0 = performance.now(), d = 520;
+    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  function select(i, focus) {
+    i = (i + N) % N; if (i === cur) { if (focus) tabs[i].focus(); return; }
+    const t = L[i], c = C[i], first = cur < 0; cur = i;
+    tabs.forEach((b, k) => { const on = k === i; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; b.classList.toggle('is-on', on); });
+    if (focus) tabs[i].focus();
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    load(i); load((i + 1) % N);
+    imgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); im.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    big.textContent = t.short; idx.textContent = `${pad(i + 1)} / ${pad(N)}`;
+    if (!first && !reduce) big.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
+    const prev = info.querySelector('[data-c="w"]') ? [+info.querySelector('[data-c="w"]').textContent, +info.querySelector('[data-c="t"]').textContent] : [0, 0];
+    info.innerHTML = `<div class="vt-info-in">
+      <span class="wall vt-kicker">Recommended for <b>${esc(t.label)}</b></span>
+      <p class="vt-line">${esc(t.line)}</p>
+      <dl class="vt-specs">
+        <div><dt>Typical wheels</dt><dd>${VT.diaText(t)}</dd></div>
+        <div><dt>PCD family</dt><dd class="mono">${esc(VT.pcdText(t))}</dd></div>
+        <div><dt>Tyre type</dt><dd>${esc(t.tyreText)}</dd></div>
+        <div><dt>Typical tyre</dt><dd class="mono">${esc(t.size)}</dd></div>
+      </dl>
+      <p class="vt-count" aria-live="polite"><span class="vt-pulse" aria-hidden="true"></span><b data-c="w">${prev[0]}</b> wheels <span aria-hidden="true">·</span> <b data-c="t">${prev[1]}</b> tyres match <span class="vt-demo">from our catalogue</span></p>
+      <div class="vt-ctas"><a class="btn btn-primary" href="wheels.html?vt=${t.id}">Shop wheels</a><a class="btn btn-ghost" href="tyres.html?vt=${t.id}">Shop tyres</a></div>
+      <a class="link-arrow vt-exact" href="#finder" data-vt-finder>Or find by your exact car <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      ${t.note ? `<p class="vt-note">${esc(t.note)}</p>` : ''}
+    </div>`;
+    tween(info.querySelector('[data-c="w"]'), c.wheels); tween(info.querySelector('[data-c="t"]'), c.tyres);
+    if (!first && !reduce) info.firstElementChild.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
+    // keep the active tab in view on the mobile scroll row without moving the page
+    if (tabsEl.scrollWidth > tabsEl.clientWidth + 2) { const b = tabs[i]; tabsEl.scrollTo({ left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2, behavior: reduce || first ? 'auto' : 'smooth' }); }
+  }
+  // core.js wires every [role=tablist] generically (one panel per tab); all our tabs share one panel, so undo its hide here
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('.vt-tab'); panel.hidden = false; if (b) select(+b.dataset.i); });
+  tabsEl.addEventListener('pointerover', e => { const b = e.target.closest('.vt-tab'); if (b) load(+b.dataset.i); });
+  tabsEl.addEventListener('keydown', e => {
+    const k = e.key, m = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (k in m || k === 'Home' || k === 'End') e.stopImmediatePropagation();   // registered before core.js, so its generic tab keys don't double-step
+    if (k in m) { e.preventDefault(); select(cur + m[k], true); }
+    else if (k === 'Home') { e.preventDefault(); select(0, true); }
+    else if (k === 'End') { e.preventDefault(); select(N - 1, true); }
+  });
+  const mq = matchMedia('(max-width: 900px)');
+  const orient = () => tabsEl.setAttribute('aria-orientation', mq.matches ? 'horizontal' : 'vertical');
+  orient(); mq.addEventListener ? mq.addEventListener('change', orient) : mq.addListener(orient);
+  // swipe the photo on touch to step through types
+  let sx = null, sy = 0;
+  photo.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+  photo.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) select(cur + (dx < 0 ? 1 : -1)); });
+  photo.addEventListener('pointercancel', () => { sx = null; });
+  // gentle parallax on mouse move
+  if (!reduce) {
+    photo.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = photo.getBoundingClientRect(); photo.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * -16 + 'px'); photo.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * -10 + 'px'); });
+    photo.addEventListener('pointerleave', () => { photo.style.setProperty('--px', '0px'); photo.style.setProperty('--py', '0px'); });
+  }
+  // "find by exact car" → smooth scroll to the finder and focus its first control
+  info.addEventListener('click', e => {
+    if (!e.target.closest('[data-vt-finder]')) return;
+    const f = document.getElementById('finder'); if (!f) return;
+    e.preventDefault();
+    WF.lenis ? WF.lenis.scrollTo(f, { offset: -80 }) : f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => { const el = f.querySelector('input, select, button'); el && el.focus({ preventScroll: true }); }, 800);
+  });
+  select(0);
+})();

@@ -23,80 +23,85 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages/shop.css">
+<link rel="stylesheet" href="assets/css/pages/pdp.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<style>
-  .poke { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(20px, 3vw, 44px); align-items: center; }
-  @media (max-width: 860px) { .poke { grid-template-columns: 1fr; } }
-  .poke svg { width: 100%; height: auto; }
-  .poke-out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-  .poke-out .spec .v { font-size: 1.3rem; }
-  .poke-verdict { margin-top: 12px; padding: 12px 14px; border-radius: var(--r); font-weight: 700; color: var(--text); background: var(--bg-2); }
-  .extra-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: .95rem; }
-  :root[data-theme="light"] .extra-row { border-bottom-color: var(--line); }
-  .extra-row .check { color: inherit; font-weight: 600; }
-  .extra-row .mono { color: inherit; opacity: .85; }
-  .calc-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; }
-  .calc-total .price { font-size: 1.6rem; color: #fff; }
-  :root[data-theme="light"] .calc-total .price { color: var(--text); }
-  .pdp-info .demo-note { color: #9aa0a8; }
-  :root[data-theme="light"] .pdp-info .demo-note { color: var(--text-3); }
-</style>
 </head>
-<body class="page-wheel">
+<body class="page-wheel page-pdp">
 <div id="wf-header"></div>
-<main id="main" class="no-pad">
-  <section class="pdp-hero" id="pdp-hero">
-    <div class="pdp-grid">
-      <div class="pdp-visual mode-studio" id="pdp-visual">
-        <div class="pdp-rail" role="group" aria-label="View">
-          <button aria-pressed="true" data-mode="studio" aria-label="Studio view" title="Studio"></button>
-          <button aria-pressed="false" data-mode="3d" aria-label="3D view — drag to spin" title="3D view"></button>
-          <button aria-pressed="false" data-mode="photo" aria-label="Actual stock photo" title="Stock photo"></button>
+<main id="main">
+  <nav class="container pd-crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li><li><a href="wheels.html">Wheels</a></li></ol></nav>
+
+  <section class="container pd" id="pdp-hero">
+    <div class="pd-grid">
+      <div class="pd-gallery" data-reveal="scale">
+        <div class="pd-stage" id="pd-stage" data-mode="studio">
+          <div class="pd-sq" id="pdp-studio"></div>
+          <div class="pd-3d" id="pdp-3d"></div>
+          <div class="pd-photo" id="pdp-photo"></div>
+          <div class="pd-badges" id="pd-badges"></div>
+          <div class="pd-tools" id="pd-tools"></div>
+          <div class="pd-hint" id="pd-hint" aria-hidden="true">Drag to spin</div>
         </div>
-        <div class="studio-lg" id="pdp-studio"></div>
-        <div class="pdp-3d" id="pdp-3d"></div>
-        <div class="pdp-photo" id="pdp-photo"></div>
-        <div class="drag-hint" id="drag-hint">Drag to spin · scroll to zoom</div>
-        <div class="giant" id="pdp-giant" aria-hidden="true"></div>
+        <div class="pd-views" role="group" aria-label="Wheel view" id="pd-views"></div>
       </div>
-      <div class="pdp-info" id="pdp-info"></div>
-    </div>
-    <div class="pdp-scroll" aria-hidden="true">Fitted &amp; balanced in Randburg</div>
-  </section>
 
-  <section class="section-sm">
-    <div class="container"><div class="spec-strip" id="spec-strip" data-reveal></div></div>
-  </section>
+      <aside class="pd-buy" id="pdp-info" aria-label="Choose size and add to quote" data-lenis-prevent></aside>
 
-  <section class="section" id="sizes" style="padding-top:0">
-    <div class="container">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">01</span> Sizes &amp; fitment</span><h2 class="h2 split">Every size, checked against your car</h2></div><button class="btn btn-ghost btn-sm" data-open-garage id="size-car-btn">Add your car</button></div>
-      <div class="table-wrap" data-reveal><table class="tbl" id="size-table"><thead><tr><th>Size</th><th>PCD</th><th>Offset</th><th>Centre bore</th><th>Set of 4</th><th>Your car</th></tr></thead><tbody></tbody></table></div>
-      <p class="demo-note mt-2">Per-size specs and prices are demo catalogue data — confirmed on quote. Tap a row to select that size.</p>
+      <div class="pd-info">
+        <div class="pd-trust" id="pd-trust" data-stagger></div>
+
+        <section class="pd-sec" aria-labelledby="h-spec" data-reveal>
+          <span class="eyebrow"><span class="num">01</span> Specifications</span>
+          <h2 class="pd-h" id="h-spec">Spec sheet</h2>
+          <dl class="pd-dl" id="spec-strip"></dl>
+          <p class="demo-note pd-dl-foot">Per-size specs and prices are demo catalogue data, confirmed on your quote.</p>
+        </section>
+
+        <section class="pd-sec pd-sizes pd-wide" id="sizes" aria-labelledby="h-sizes" data-reveal>
+          <div class="pd-sec-head"><div><span class="eyebrow"><span class="num">03</span> Sizes &amp; fitment</span><h2 class="pd-h" id="h-sizes">Every size, checked against your car</h2></div><button class="btn btn-ghost btn-sm" data-open-garage id="size-car-btn">Add your car</button></div>
+          <div class="table-wrap"><table class="tbl" id="size-table"><caption class="sr-only">Available sizes. Select a row to choose that size.</caption><thead><tr><th scope="col">Size</th><th scope="col">PCD</th><th scope="col">Offset</th><th scope="col">Centre bore</th><th scope="col">Set of 4</th><th scope="col">Your car</th></tr></thead><tbody></tbody></table></div>
+        </section>
+
+        <section class="pd-sec" aria-labelledby="h-cars" data-reveal>
+          <span class="eyebrow"><span class="num">02</span> Fits these cars</span>
+          <h2 class="pd-h" id="h-cars">Bolts on to</h2>
+          <p class="pd-lead" id="cars-lead"></p>
+          <div class="pd-cars" id="pd-cars"></div>
+        </section>
+      </div>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">02</span> Offset &amp; poke calculator</span><h2 class="h2 split">See where it sits before you buy</h2><p class="lead">Compare your current wheel with this one. We show how far the face moves out (poke) and how much closer the barrel gets to your suspension.</p></div></div>
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> Offset &amp; poke calculator</span><h2 class="h2 split">See where it sits before you buy</h2><p class="lead">Compare your current wheel with this one. We show how far the face moves out (poke) and how much closer the barrel gets to your suspension.</p></div></div>
       <div class="poke" id="poke"></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">03</span> Make it a package</span><h2 class="h2 split">Tyres that suit this wheel</h2><p class="lead" id="pkg-lead">Pick a tier — we mount, balance and fit the set.</p></div></div>
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">05</span> Make it a package</span><h2 class="h2 split">Tyres that suit this wheel</h2><p class="lead" id="pkg-lead">Pick a tier — we mount, balance and fit the set.</p></div></div>
       <div class="pkg-tyres" id="pkg-tyres" data-stagger></div>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container container-wide">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> You may also like</span><h2 class="h2 split">Related wheels</h2></div><a class="link-arrow" href="wheels.html">All wheels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <div class="shop-grid" id="related"></div>
+  <section class="section section-alt" aria-labelledby="h-related">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">06</span> You may also like</span><h2 class="h2 split" id="h-related">Related wheels</h2></div><div class="flex flex-wrap" style="align-items:center;gap:14px"><div class="pd-rail-nav" data-rail-nav="related"></div><a class="link-arrow" href="wheels.html">All wheels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="pd-rail" id="related" aria-label="Related wheels"></div>
     </div>
   </section>
+
+  <section class="section" id="recent-sec" aria-labelledby="h-recent" hidden>
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow">Picking up where you left off</span><h2 class="h2" id="h-recent">Recently viewed</h2></div><div class="pd-rail-nav" data-rail-nav="recent"></div></div>
+      <div class="pd-rail" id="recent" aria-label="Recently viewed"></div>
+    </div>
+  </section>
+  <div class="pd-mbar-spacer" aria-hidden="true"></div>
 </main>
+<div class="pd-mbar" id="pd-mbar" aria-hidden="true"></div>
 <div id="wf-footer"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

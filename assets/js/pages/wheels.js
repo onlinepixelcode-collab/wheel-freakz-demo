@@ -4,6 +4,7 @@
   const $ = s => document.querySelector(s), esc = WF.esc, icon = WF.icon;
   const ALL = D.allWheels;
   const reduce = WF.reduce;
+  const VT = window.WF_VT;
 
   /* ---------------- Hero: showroom wall of real cut-outs + live counts ---------------- */
   const WALL = ['rally-mesh', 'bronze-10', 'lm-mesh', 'honeycomb-classic', 'arrow-ff', 'vortex', 'twist-dish', 'turbine-20-dark', 'split-y'].map(id => ALL.find(w => w.id === id && w.real)).filter(Boolean);
@@ -51,6 +52,7 @@
     d: new Set(q.get('d') ? [+q.get('d')] : []), w: new Set(q.get('w') ? [+q.get('w')] : []),
     pcd: q.get('pcd') || '', et: q.get('et') || '', cb: q.get('cb') || '',
     price: null, range: 'all', fits: !!WF.garage.get(), sort: 'rec',
+    vt: VT && VT.byId(q.get('vt')) ? q.get('vt') : '',
   };
   const sizeOK = (s, skip) => (skip === 'd' || !S.d.size || S.d.has(s.d)) && (skip === 'w' || !S.w.size || S.w.has(s.w)) &&
     (skip === 'pcd' || !S.pcd || s.pcd.includes(S.pcd) || s.pcd.includes('custom')) &&
@@ -62,6 +64,7 @@
     if (skip !== 'brand' && S.brand.size && !S.brand.has(w.brand)) return false;
     if (skip !== 'look' && S.look.size && !S.look.has(w.look)) return false;
     if (skip !== 'build' && S.build.size && !S.build.has(w.build)) return false;
+    if (skip !== 'vt' && S.vt && !VT.wheelOK(VT.byId(S.vt), w)) return false;
     if (skip !== 'colour' && S.colour.size && ![...S.colour].some(c => COLOURS[c] && COLOURS[c](w))) return false;
     if (!w.sizes.some(s => sizeOK(s, skip))) return false;
     if (skip !== 'price' && S.price && setPrice(w) > S.price) return false;
@@ -93,6 +96,7 @@
       <div class="f-sheet-head"><span class="h4">Filters</span><button class="icon-btn" data-close-filters aria-label="Close filters">${icon('x')}</button></div>
       <div class="f-group">${car ? `<label class="toggle"><span>Fits my ${esc(car.short)} only</span><input type="checkbox" id="fits" ${S.fits ? 'checked' : ''}></label><p class="tiny muted mt-1 mb-0">${esc(car.pcd)} · CB ${car.cb} · ET${car.et[0]}–${car.et[1]} · ${car.dia[0]}–${car.dia[1]}"</p>` : `<button class="toggle" style="width:100%" data-open-garage><span>Add your car to filter by fit</span>${icon('car')}</button>`}</div>
       <div class="f-group"><div class="label"><span>Set price (max)</span><output id="price-out">${S.price ? WF.money(S.price) : 'Any'}</output></div><input class="range" type="range" id="price" min="6000" max="${Math.ceil(maxSet / 1000) * 1000}" step="500" value="${S.price || Math.ceil(maxSet / 1000) * 1000}" aria-label="Maximum set price"></div>
+      ${VT ? `<div class="f-group"><div class="label"><span>By vehicle type</span>${S.vt ? '<button class="text-link tiny" data-vt="">Clear</button>' : ''}</div><div class="f-chips">${VT.list.map(t => { const n = ALL.filter(w => pass(w, 'vt') && VT.wheelOK(t, w)).length, on = S.vt === t.id; return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-vt="${t.id}" ${!n && !on ? 'disabled style="opacity:.4"' : ''}>${esc(t.label)} <span class="count">${n}</span></button>`; }).join('')}</div></div>` : ''}
       ${GROUPS.map(chipGroup).join('')}
       <div class="f-group"><div class="label"><span>Bolt pattern (PCD)</span></div><select class="select" id="f-pcd"><option value="">Any PCD</option>${['4x100', '4x108', '4x114.3', '5x100', '5x112', '5x114.3', '5x120', '5x130', '6x139.7'].map(p => `<option ${S.pcd === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
       <div class="f-group"><div class="label"><span>Offset (ET)</span></div><select class="select" id="f-et"><option value="">Any offset</option>${['15–25', '26–35', '36–45', '46–55'].map(p => `<option ${S.et === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
@@ -102,6 +106,7 @@
     const c = e.target.closest('[data-f]');
     if (c) { const k = c.dataset.f; let v = c.dataset.v; if (k === 'd' || k === 'w') v = +v; S[k].has(v) ? S[k].delete(v) : S[k].add(v); update(); return; }
     const cl = e.target.closest('[data-clear]'); if (cl) { S[cl.dataset.clear].clear(); update(); return; }
+    const vb = e.target.closest('[data-vt]'); if (vb) { S.vt = vb.dataset.vt === S.vt ? '' : vb.dataset.vt; update(); return; }
     if (e.target.closest('[data-close-filters]')) WF.closeLayer(fEl);
   });
   fEl.addEventListener('input', e => {
@@ -124,7 +129,7 @@
   (() => { const bar = $('#res-bar'), s0 = document.createElement('div'); s0.setAttribute('aria-hidden', 'true'); bar.before(s0); new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 120), { rootMargin: '-80px 0px 0px 0px' }).observe(s0); })();
   document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => { S.range = b.dataset.range; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); update(); }));
   document.addEventListener('click', e => { if (e.target.closest('[data-clear-filters]')) { clearAll(); } });
-  function clearAll() { ['brand', 'look', 'colour', 'build', 'd', 'w'].forEach(k => S[k].clear()); S.pcd = S.et = S.cb = ''; S.price = null; S.range = 'all'; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x.dataset.range === 'all')); update(); }
+  function clearAll() { ['brand', 'look', 'colour', 'build', 'd', 'w'].forEach(k => S[k].clear()); S.pcd = S.et = S.cb = S.vt = ''; S.price = null; S.range = 'all'; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x.dataset.range === 'all')); update(); }
 
   /* ---------------- Sort & grid ---------------- */
   const buildScore = { Forged: 4, 'Multi-piece': 3, 'Flow-formed': 2, Cast: 1 };
@@ -159,6 +164,7 @@
   }
   function renderActive() {
     const chips = [];
+    if (S.vt) chips.push(['vt', S.vt, 'Vehicle type: ' + VT.byId(S.vt).label]);
     ['brand', 'look', 'colour', 'build'].forEach(k => S[k].forEach(v => chips.push([k, v, v])));
     S.d.forEach(v => chips.push(['d', v, v + '"'])); S.w.forEach(v => chips.push(['w', v, v + 'J']));
     if (S.pcd) chips.push(['pcd', S.pcd, S.pcd]); if (S.et) chips.push(['et', S.et, 'ET ' + S.et]); if (S.cb) chips.push(['cb', S.cb, 'CB ' + S.cb]);

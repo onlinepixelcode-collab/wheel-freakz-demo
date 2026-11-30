@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages/shop.css">
+<link rel="stylesheet" href="assets/css/pages/pdp.css">
 <style>
   .tpd-title { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.2rem, 4.6vw, 4rem); color: var(--red-ink); margin: 8px 0 10px; }
   .mixer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
@@ -32,67 +33,76 @@
   .match-ring .num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
   .match-ring .num b { display: block; font-family: var(--f-display); font-size: clamp(2.6rem, 6vw, 4rem); color: var(--text); line-height: 1; }
   .radar { width: 100%; max-width: 380px; margin: 0 auto; display: block; }
-  .buy-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(20px, 2.6vw, 32px); box-shadow: var(--shadow); }
-  .buy-total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0; }
-  .buy-total .price { font-size: 2rem; }
 </style>
 </head>
-<body class="page-tyre">
+<body class="page-tyre page-pdp">
 <div id="wf-header"></div>
 <main id="main">
-  <section class="section" style="padding-top:clamp(28px,4vw,60px)">
-    <div class="container">
-      <nav class="crumbs small muted mb-3"><a href="tyres.html">Tyres</a> / <span id="crumb"></span></nav>
-      <div class="tpd">
-        <div class="tpd-media">
-          <div class="studio-lg" id="t-studio" data-reveal="scale"></div>
-          <div class="tread-zoom" id="t-tread" data-reveal></div>
-          <div class="rbars card" id="t-bars" data-reveal></div>
+  <nav class="container pd-crumbs" aria-label="Breadcrumb"><ol id="crumbs"><li><a href="index.html">Home</a></li><li><a href="tyres.html">Tyres</a></li></ol></nav>
+
+  <section class="container pd">
+    <div class="pd-grid">
+      <div class="pd-gallery" data-reveal="scale">
+        <div class="pd-stage" id="pd-stage" data-mode="studio">
+          <div class="pd-sq" id="t-studio"></div>
+          <div class="pd-tread" id="t-tread"></div>
+          <div class="pd-badges" id="pd-badges"></div>
+          <div class="pd-tools" id="pd-tools"></div>
+          <div class="pd-hint" id="pd-hint" aria-hidden="true">Drag to spin</div>
         </div>
-        <div class="tpd-buy"><div class="buy-box" id="buy"></div></div>
+        <div class="pd-views" role="group" aria-label="Tyre view" id="pd-views"></div>
+      </div>
+
+      <aside class="pd-buy" id="buy" aria-label="Choose size and add to quote" data-lenis-prevent></aside>
+
+      <div class="pd-info">
+        <div class="pd-trust" id="pd-trust" data-stagger></div>
+
+        <section class="pd-sec" aria-labelledby="h-rate">
+          <span class="eyebrow"><span class="num">01</span> Freakz rating</span>
+          <h2 class="pd-h" id="h-rate">How it drives</h2>
+          <p class="pd-lead" id="t-desc"></p>
+          <div class="pd-ratings" id="t-bars" data-reveal></div>
+        </section>
+
+        <section class="pd-sec" aria-labelledby="h-spec" data-reveal>
+          <span class="eyebrow"><span class="num">02</span> Specifications</span>
+          <h2 class="pd-h" id="h-spec">Size <span class="mono" id="spec-size"></span></h2>
+          <dl class="pd-dl" id="spec-tbl"></dl>
+          <p class="demo-note pd-dl-foot">Load and speed shown are the typical rating for this size (demo data) — the exact rating is confirmed on your quote.</p>
+        </section>
+
+        <section class="pd-sec pd-sizes pd-wide" aria-labelledby="h-sizes" data-reveal>
+          <div class="pd-sec-head"><div><span class="eyebrow"><span class="num">03</span> Popular sizes</span><h2 class="pd-h" id="h-sizes">Sizes cars actually run</h2></div></div>
+          <div class="table-wrap" style="max-height:440px;overflow:auto" data-lenis-prevent><table class="tbl" id="size-tbl"><caption class="sr-only">Popular sizes of this tyre with demo price each</caption><thead><tr><th scope="col">Size</th><th scope="col">Load / speed</th><th scope="col">Price each</th><th scope="col"><span class="sr-only">Select</span></th></tr></thead><tbody></tbody></table></div>
+        </section>
       </div>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">01</span> Match it to how you drive</span><h2 class="h2 split">Your match score</h2><p class="lead">Slide to describe your driving. We weigh this tyre’s ratings to show how well it suits you.</p></div></div>
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> Match it to how you drive</span><h2 class="h2 split">Your match score</h2><p class="lead">Slide to describe your driving. We weigh this tyre’s ratings to show how well it suits you.</p></div></div>
       <div class="mixer" id="mixer"></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid g-2" style="align-items:start">
-      <div>
-        <span class="eyebrow"><span class="num">02</span> Specs</span>
-        <h2 class="h3 mb-3">Size <span id="spec-size"></span></h2>
-        <div class="table-wrap"><table class="tbl" id="spec-tbl"><tbody></tbody></table></div>
-        <p class="small mt-2" id="t-desc"></p>
-      </div>
-      <div>
-        <span class="eyebrow"><span class="num">03</span> Popular sizes</span>
-        <h2 class="h3 mb-3">Available sizes</h2>
-        <div class="table-wrap" style="max-height:440px;overflow:auto"><table class="tbl" id="size-tbl"><thead><tr><th>Size</th><th>Load / speed</th><th>Price each</th><th></th></tr></thead><tbody></tbody></table></div>
-        <p class="demo-note mt-2">Demo pricing per tyre, fitted &amp; balanced.</p>
-      </div>
+  <section class="section" aria-labelledby="h-similar">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">05</span> Compare with</span><h2 class="h2 split" id="h-similar">Similar tyres</h2></div><div class="pd-rail-nav" data-rail-nav="similar"></div></div>
+      <div class="pd-rail" id="similar" aria-label="Similar tyres"></div>
     </div>
   </section>
 
-  <section class="section-sm section-alt">
-    <div class="container grid g-3" data-stagger>
-      <div class="card"><div class="wall" style="color:var(--red-ink)">Included</div><p class="small mt-1 mb-0">Fitting, computer balancing, new valves and torque check.</p></div>
-      <div class="card"><div class="wall" style="color:var(--red-ink)">Warranty</div><p class="small mt-1 mb-0" id="t-warranty"></p></div>
-      <div class="card"><div class="wall" style="color:var(--red-ink)">Book a bay</div><p class="small mt-1 mb-0">Pick a time online — <a class="text-link" href="book.html">book a fitment</a>. Walk-ins welcome when a bay is free.</p></div>
+  <section class="section section-alt" id="recent-sec" aria-labelledby="h-recent" hidden>
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow">Picking up where you left off</span><h2 class="h2" id="h-recent">Recently viewed</h2></div><div class="pd-rail-nav" data-rail-nav="recent"></div></div>
+      <div class="pd-rail" id="recent" aria-label="Recently viewed"></div>
     </div>
   </section>
-
-  <section class="section">
-    <div class="container container-wide">
-      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> Compare with</span><h2 class="h2 split">Similar tyres</h2></div></div>
-      <div class="shop-grid" id="similar"></div>
-    </div>
-  </section>
+  <div class="pd-mbar-spacer" aria-hidden="true"></div>
 </main>
+<div class="pd-mbar" id="pd-mbar" aria-hidden="true"></div>
 <div id="wf-footer"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

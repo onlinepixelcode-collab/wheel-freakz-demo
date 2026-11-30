@@ -348,6 +348,7 @@
 @keyframes vtPulse { 0% { box-shadow: 0 0 0 0 rgba(14,138,62,.45); } 80%, 100% { box-shadow: 0 0 0 8px rgba(14,138,62,0); } }
 .vt-ctas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .vt-ctas .btn { flex: 1 1 140px; --bh: 48px; padding: 0 18px; font-size: 1rem; }
+.vt-ctas .btn-ghost { background: var(--card); }
 .vt-exact { font-size: .92rem; }
 .vt-note { margin: 10px 0 0; font-size: .8rem; color: var(--text-3); line-height: 1.45; }
 
@@ -365,7 +366,7 @@
   .vt-ex, .vt-n { display: none; }
   .vt-stage { min-height: 0; overflow: visible; background: none; border-radius: 0; }
   .vt-photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #141518; }
-  .vt-swipe { display: block; position: absolute; z-index: 2; right: 16px; bottom: 14px; color: #fff; font-family: var(--f-wall); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; opacity: .85; }
+  .vt-swipe { display: block; position: absolute; z-index: 2; right: 16px; bottom: 40px; color: #fff; font-family: var(--f-wall); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; opacity: .85; }
   .vt-swipe::after { content: " ←→"; letter-spacing: 0; }
   .vt-info { position: relative; right: auto; bottom: auto; width: auto; margin: -28px 10px 0; background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line); box-shadow: var(--shadow); }
 }

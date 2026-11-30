@@ -11,9 +11,10 @@
 
   /* ---------- state ---------- */
   const c0 = car();
-  let front = F.parseTyre(q.get('size') || (c0 && c0.front.tyre) || '225/40 R18');
-  let rear = q.get('rear') ? F.parseTyre(q.get('rear')) : (!q.get('size') && c0 && c0.staggered ? F.parseTyre(c0.rear.tyre) : null);
-  const S = { brand: new Set(q.get('brand') ? [q.get('brand')] : []), type: new Set(q.get('type') ? [q.get('type')] : []), price: null, min: [0, 0, 0, 0, 0], rft: q.get('rft') === '1' ? '1' : q.get('rft') === 'std' ? 'std' : '', today: false, sort: 'rec' };
+  const VT = window.WF_VT; let vt = VT ? VT.byId(q.get('vt')) : null;   // ?vt= preset from Shop by vehicle type
+  let front = F.parseTyre(q.get('size') || (vt && vt.size) || (c0 && c0.front.tyre) || '225/40 R18');
+  let rear = q.get('rear') ? F.parseTyre(q.get('rear')) : (!q.get('size') && !vt && c0 && c0.staggered ? F.parseTyre(c0.rear.tyre) : null);
+  const S = { brand: new Set(q.get('brand') ? [q.get('brand')] : []), type: new Set(q.get('type') ? [q.get('type')] : vt ? vt.tyreTypes : []), price: null, min: [0, 0, 0, 0, 0], rft: q.get('rft') === '1' ? '1' : q.get('rft') === 'std' ? 'std' : '', today: false, sort: 'rec' };
 
   /* ---------- size pickers ---------- */
   const fill = (id, arr, v, suf = '') => { $(id).innerHTML = arr.map(x => `<option value="${x}" ${x === v ? 'selected' : ''}>${x}${suf}</option>`).join(''); };
@@ -29,7 +30,7 @@
   $('#s-stag').addEventListener('change', e => { $('#rear-pick').hidden = !e.target.checked; rear = e.target.checked ? readSize('#r') : null; });
   $('#s-go').addEventListener('click', () => { front = readSize('#s'); rear = $('#s-stag').checked ? readSize('#r') : null; pushUrl(); update(); scrollRes(); });
   function scrollRes() { document.getElementById('results').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
-  function pushUrl() { const u = new URLSearchParams(); u.set('size', front.str); if (rear) u.set('rear', rear.str); history.replaceState(null, '', '?' + u); }
+  function pushUrl() { const u = new URLSearchParams(); if (vt) u.set('vt', vt.id); u.set('size', front.str); if (rear) u.set('rear', rear.str); history.replaceState(null, '', '?' + u); }
 
   /* ---------- vehicle tab ---------- */
   function renderCarPanel() {
@@ -116,7 +117,7 @@
   fEl.addEventListener('change', e => { if (e.target.id === 'f-today') { S.today = e.target.checked; update(); } if (e.target.name === 'f-rft') { S.rft = e.target.value; update(); } });
   $('#open-filters').addEventListener('click', () => WF.openLayer(fEl));
   $('#sort').addEventListener('change', e => { S.sort = e.target.value; renderGrid(); });
-  $('#reset-f').addEventListener('click', () => { S.brand.clear(); S.type.clear(); S.price = null; S.min = [0, 0, 0, 0, 0]; S.rft = ''; S.today = false; update(); });
+  $('#reset-f').addEventListener('click', () => { vt = null; S.brand.clear(); S.type.clear(); S.price = null; S.min = [0, 0, 0, 0, 0]; S.rft = ''; S.today = false; update(); });
 
   /* ---------- sort + grid ---------- */
   const tierR = { premium: 0, performance: 1, value: 2 };
@@ -161,8 +162,15 @@
     WF.quote.add({ key: `tyre:${t.id}:${p.r}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.r} (rear)`, price: p.pr, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Rear axle · fitted & balanced' });
     WF.toast('Staggered set of 4 added to your quote', { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
   });
-  function update() { renderFilters(); renderGrid(); }
+  /* ---------- vehicle-type chip (removable) ---------- */
+  const vtBox = document.createElement('div'); vtBox.className = 'active-filters'; document.querySelector('#results .res-head').after(vtBox);
+  function renderVt() {
+    vtBox.hidden = !vt;
+    vtBox.innerHTML = vt ? `<button class="chip" data-vt-off aria-label="Remove vehicle type ${esc(vt.label)}">Vehicle type: ${esc(vt.label)} ${icon('x')}</button><span class="small muted" style="align-self:center">${esc(vt.tyreText)} · typical size ${esc(vt.size)}</span>` : '';
+  }
+  vtBox.addEventListener('click', e => { if (!e.target.closest('[data-vt-off]')) return; vt = null; S.type.clear(); pushUrl(); update(); });
+  function update() { renderFilters(); renderGrid(); renderVt(); }
   renderCarPanel(); update();
   document.addEventListener('wf:car', () => { renderCarPanel(); });
-  if (q.get('size') || q.get('type') || q.get('brand')) window.addEventListener('load', () => document.getElementById('results').scrollIntoView());
+  if (q.get('size') || q.get('type') || q.get('brand') || vt) window.addEventListener('load', () => document.getElementById('results').scrollIntoView());
 })();
