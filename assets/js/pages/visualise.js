@@ -191,13 +191,16 @@
     }
     st.pos.forEach((p, i) => {
       // new tyre (keeps overall diameter), covers the original wheel
-      const R = p.r * 1.035;
+      const R = p.r * 1.01;
       const g = c.createRadialGradient(p.x, p.y, R * 0.55, p.x, p.y, R);
       g.addColorStop(0, '#0d0d0f'); g.addColorStop(0.85, '#18181b'); g.addColorStop(1, '#09090a');
       c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, R, 0, Math.PI * 2); c.fill();
       c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = Math.max(1, R * 0.02); c.beginPath(); c.arc(p.x, p.y, R * 0.9, 0, Math.PI * 2); c.stroke();
       if (!wheel || !wimg) return;
-      const rimR = Math.min(R * 0.9, R * (st.size * 25.4) / ODmm * 1.04);
+      /* visible wheel face = rim diameter + ~1.1" of lip/flange; cut-outs carry ~3% transparent padding.
+         Keep the sidewall in a realistic low-profile band (wheel face 80–90% of the tyre). */
+      const face = Math.max(0.8, Math.min(0.9, ((st.size + 1.1) * 25.4) / ODmm));
+      const rimR = (R * face) / 0.97;
       c.save(); c.translate(p.x, p.y); c.scale(0.97, 1);
       c.rotate((i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5);
       c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = R * 0.08;

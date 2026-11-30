@@ -315,6 +315,16 @@
   /* New in store — real stock photos from the Wheel Freakz gallery (sizes/PCD/price confirmed on request) */
   const NA = d => 'Just landed in store. ' + d + ' Ask for available sizes, PCD and a quote.';
   const newArrivals = [
+    { id: 's01', img: 'assets/img/wheels/new/s01.webp', title: 'Work Emotion · polished lip', desc: NA('Work Emotion two-piece in a polished finish with a deep stepped lip.') },
+    { id: 's02', img: 'assets/img/wheels/new/s02.webp', title: 'Lenso Conquista · flow-formed', desc: NA('Lenso Conquista flow-formed five-spoke in silver with a machined face.') },
+    { id: 's03', img: 'assets/img/wheels/new/s03.webp', title: 'SEVENK Super Fin · gold rivets', desc: NA('SEVENK Super Fin turbofan face, polished lip and gold rivets.') },
+    { id: 's04', img: 'assets/img/wheels/new/s04.webp', title: 'Work VS · mesh, step lip', desc: NA('Work VS mesh centre in hyper silver with a polished step lip.') },
+    { id: 's05', img: 'assets/img/wheels/new/s05.webp', title: 'Rotiform · multi-spoke gunmetal', desc: NA('Rotiform multi-spoke mesh in satin gunmetal.') },
+    { id: 's06', img: 'assets/img/wheels/new/s06.webp', title: 'Work · star, black machined', desc: NA('Work two-piece star design, black with machined spokes and a polished lip.') },
+    { id: 's07', img: 'assets/img/wheels/new/s07.webp', title: 'Silver split-spoke', desc: NA('Clean split-spoke design in bright silver.') },
+    { id: 's08', img: 'assets/img/wheels/new/s08.webp', title: 'Silver Y-spoke · 8.5J×19', desc: NA('Classic Y-spoke in silver, 8.5J × 19 as stamped on the wheel.') },
+    { id: 's09', img: 'assets/img/wheels/new/s09.webp', title: 'Silver mesh-spoke · machined', desc: NA('Organic mesh-spoke design with a machined silver face.') },
+    { id: 's10', img: 'assets/img/wheels/new/s10.webp', title: 'Gold multi-spoke · polished lip', desc: NA('Gold 16-spoke two-piece look with a polished outer lip.') },
     { id: 'n01', img: 'assets/img/wheels/new/n01.webp', title: 'White mesh · polished lip', desc: NA('Classic cross-spoke mesh in gloss white with a deep polished lip.') },
     { id: 'n02', img: 'assets/img/wheels/new/n02.webp', title: 'Gold multi-spoke · polished lip', desc: NA('Retro multi-spoke face in gold with a polished step lip.') },
     { id: 'n03', img: 'assets/img/wheels/new/n03.webp', title: 'Silver split 5-spoke', desc: NA('Sharp split five-spoke in hyper silver.') },
