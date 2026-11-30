@@ -204,7 +204,7 @@
       ['accessories.html', 'spacer', 'Spacers & Accessories', 'Hub-centric spacers, TPMS, nuts'],
       ['brands.html', 'tag', 'Brands', 'Rotiform, BBS, Work, Vossen…'],
       ['deals.html', 'bolt', 'Deals', 'Limited offers & countdowns'],
-      ['sale.html', 'tag', 'Sale', 'Was/now demo prices on selected items'],
+      ['promotions.html', 'tag', 'Promotions', 'Was/now demo prices on selected items'],
     ],
     tools: [
       ['wheels.html#finder', 'fitment', 'Find My Fitment', 'Search by vehicle, size, specs or brand'],
@@ -314,7 +314,7 @@
           ${mgRow('accessories.html', 'spacer', 'Spacers & Accessories', 'Hub-centric spacers, TPMS, nuts')}
           ${mgRow('brands.html', 'tag', 'Brands', `${(D.brands || []).length} wheel & tyre brands`)}
           ${mgRow('deals.html', 'bolt', 'Deals', live ? `${live} live offers` : 'Limited offers & countdowns', live ? 'is-hot' : '')}
-          ${mgRow('sale.html', 'tag', 'Sale', 'Was/now demo prices on selected items', 'is-sale')}
+          ${mgRow('promotions.html', 'tag', 'Promotions', 'Was/now demo prices on selected items', 'is-sale')}
         </ul>
       </div>
       ${featuredWheelHTML()}
@@ -441,7 +441,7 @@
     const panel = (id, label) => `<div class="mega" id="mega-${id}" role="region" aria-label="${label}"><div class="mega-in"></div></div>`;
     const isCur = h => here === h ? 'aria-current="page"' : '';
     const b = D.business || {};
-    const SHOWROOM_PAGES = NAV.shop.map(x => x[0]).concat(['wheel.html', 'tyre.html', 'brand.html', 'sale.html']);
+    const SHOWROOM_PAGES = NAV.shop.map(x => x[0]).concat(['wheel.html', 'tyre.html', 'brand.html', 'promotions.html', 'sale.html']);
     const TOOL_PAGES = ['visualise.html', 'build.html', 'fitment-guide.html', 'compare.html', 'cars.html', 'car.html', 'quote.html'];
     const grpCur = id => ({ shop: SHOWROOM_PAGES.includes(here), tools: TOOL_PAGES.includes(here), builds: here === 'build-wall.html', services: here === 'services.html' })[id] ? ' is-current' : '';
     el.outerHTML = `
@@ -670,7 +670,7 @@
     const b = D.business;
     const A = (h, t, extra = '') => `<li><a href="${BASE}${h}"${extra}>${t}</a></li>`;
     const cols = [
-      ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('sale.html', 'Sale'), A('brands.html', 'Brands A–Z'), A('accessories.html', 'Accessories')]],
+      ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('promotions.html', 'Promotions'), A('brands.html', 'Brands A–Z'), A('accessories.html', 'Accessories')]],
       ['Tools', [A('wheels.html#finder', 'Find my fitment'), A('visualise.html', 'Visualise on my car'), A('build.html', 'Build your set'), A('fitment-guide.html', 'Fitment guide'), A('compare.html', 'Compare'), A('cars.html', 'Shop by car'), `<li><a href="#ai" data-open-ai>Ask Freakz</a></li>`]],
       ['Services', [A('services.html', 'All services'), A('suspension.html', 'Suspension &amp; lowering'), A('brakes.html', 'Brakes'), A('book.html', 'Book a fitment')]],
       ['Company', [A('about.html', 'About us'), A('build-wall.html', 'Build Wall'), A('contact.html', 'Contact'), A('garage.html', 'My Garage')]],
@@ -983,7 +983,7 @@
     const bars = ['Mileage', 'Dry', 'Wet', 'Low noise', 'Comfort'].map((k, i) => `<div class="rbar"><span>${k}</span><span class="track"><span class="fill" style="width:${t.r[i] * 10}%"></span></span><span class="val">${t.r[i]}</span></div>`).join('');
     return `<article class="p-card tc" data-id="${t.id}">
       <div class="p-media">${studio(`assets/img/renders/tyre-${t.id}.png`, `${t.brand} ${t.name} tyre`, 'assets/img/renders/tyre-generic.png', 'is-tyre')}
-        <div class="p-tags"><span class="badge ${stock.k === 'today' ? 'badge-fit' : stock.k === 'low' ? 'badge-warn' : ''}">${stock.t}</span>${t.rft ? '<span class="badge">Run-flat options</span>' : ''}${opts.deal ? `<span class="badge badge-red">${esc(opts.deal)}</span>` : ''}</div>
+        <div class="p-tags"><span class="badge ${stock.k === 'today' ? 'badge-fit' : stock.k === 'low' ? 'badge-warn' : ''}">${stock.t}</span>${t.type === 'run-flat' ? '<span class="badge badge-rft">Run-flat</span>' : t.rft ? '<span class="badge badge-rft">Run-flat available</span>' : ''}${opts.deal ? `<span class="badge badge-red">${esc(opts.deal)}</span>` : ''}</div>
       </div>
       <div class="p-body">
         <span class="p-brand">${esc(t.brand)}</span>
@@ -1031,7 +1031,7 @@
     ['Wheels', 'wheels.html', 'wheel'], ['Tyres', 'tyres.html', 'tyre'], ['Book a fitment', 'book.html', 'calendar'], ['Visualise On My Car', 'visualise.html', 'camera'],
     ['Build Your Set (3D)', 'build.html', 'wheel'], ['Fitment Guide — PCD, offset, tyre sizes', 'fitment-guide.html', 'ruler'], ['The Build Wall', 'build-wall.html', 'grid'],
     ['Services', 'services.html', 'service'], ['Suspension — springs & coilovers', 'suspension.html', 'spring'], ['Brakes — big brake kits', 'brakes.html', 'brake'],
-    ['Spacers & accessories', 'accessories.html', 'spacer'], ['Wheel & tyre packages', 'packages.html', 'package'], ['Deals', 'deals.html', 'bolt'], ['Sale — was/now prices', 'sale.html', 'tag'], ['Brands', 'brands.html', 'tag'],
+    ['Spacers & accessories', 'accessories.html', 'spacer'], ['Wheel & tyre packages', 'packages.html', 'package'], ['Deals', 'deals.html', 'bolt'], ['Promotions — was/now prices', 'promotions.html', 'tag'], ['Brands', 'brands.html', 'tag'],
     ['About — since 2001', 'about.html', 'info'], ['Contact & directions', 'contact.html', 'pin'], ['FAQ', 'faq.html', 'info'], ['My Garage', 'garage.html', 'car'], ['Get a quote', 'quote.html', 'tag'],
     ['Cars A–Z — OEM specs', 'cars.html', 'car'], ['Compare', 'compare.html', 'compare'],
   ];

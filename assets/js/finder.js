@@ -41,16 +41,16 @@
         <div class="sidewall">
           <div class="sw-arc" aria-hidden="true"></div>
           <div class="sw-row">
-            <select aria-label="Tyre width" data-sw="w">${opts(POP_W, ALL_W, 225)}</select><span class="sw-sep">/</span>
-            <select aria-label="Tyre profile" data-sw="p">${opts(POP_P, ALL_P, 40)}</select><span class="sw-sep">R</span>
-            <select aria-label="Rim diameter" data-sw="r">${opts(POP_R, ALL_R, 18)}</select>
+            <label class="sw-field"><span class="sw-cap">Width <em>mm</em></span><select aria-label="Tyre width in millimetres" data-sw="w">${opts(POP_W, ALL_W, 225)}</select></label><span class="sw-sep" aria-hidden="true">/</span>
+            <label class="sw-field"><span class="sw-cap">Profile <em>% of width</em></span><select aria-label="Tyre profile, sidewall height as a percentage of width" data-sw="p">${opts(POP_P, ALL_P, 40)}</select></label><span class="sw-sep" aria-hidden="true">R</span>
+            <label class="sw-field"><span class="sw-cap">Rim size <em>inches</em></span><select aria-label="Rim diameter in inches" data-sw="r">${opts(POP_R, ALL_R, 18)}</select></label>
           </div>
-          <div class="sw-tip" data-sw-tip>Hover or change a number to see what it means.</div>
+          <div class="sw-tip" data-sw-tip>Find these three numbers on your tyre’s sidewall, e.g. 225/40 R18. Change one to see what it means.</div>
         </div>
         <div class="flex flex-wrap mt-2" style="justify-content:space-between">
           <div class="flex flex-wrap">
             <select class="select" style="width:auto" data-sw="type" aria-label="Tyre type"><option value="">Any type</option><option value="performance">Performance</option><option value="touring">Comfort / touring</option><option value="all-season">All-season</option><option value="all-terrain">All-terrain</option><option value="mud-terrain">Mud-terrain</option><option value="run-flat">Run-flat</option></select>
-            <label class="check" style="align-items:center"><input type="checkbox" data-sw="rft"> Run-flat only</label>
+            <div class="rft-seg" role="radiogroup" aria-label="Tyre construction"><span class="rft-lbl">Construction</span><label><input type="radio" name="${uid}-rft" value="" checked><span>Either</span></label><label><input type="radio" name="${uid}-rft" value="std"><span>Standard</span></label><label><input type="radio" name="${uid}-rft" value="1"><span>Run-flat</span></label><button type="button" class="rft-help" aria-label="Run-flat or standard — which do I need?" data-rft-help>?</button></div>
           </div>
           <button class="btn btn-primary" data-sw-go>Show tyres</button>
         </div>
@@ -118,6 +118,7 @@
 
     // sidewall
     const tip = el.querySelector('[data-sw-tip]');
+    el.querySelectorAll('[data-rft-help]').forEach(btn => btn.addEventListener('click', () => WF.modal ? WF.modal(`<h3 class="h4">Run-flat or standard?</h3><p><strong>Run-flat (RFT/RSC/ZP)</strong> tyres have stiff reinforced sidewalls so you can keep driving about 80 km at up to 80 km/h after a puncture. Many BMWs, MINIs and some Mercedes, Lexus and Audi models come with run-flats and <em>no spare wheel</em>.</p><p><strong>Standard</strong> tyres ride softer and quieter and cost less, but if your car has no spare you’ll want a tyre repair kit or space-saver in the boot.</p><p>Run-flats need a car with tyre-pressure monitoring (TPMS). Don’t mix run-flat and standard tyres on the same axle. Not sure what’s on your car now? The sidewall shows RFT, RSC, ZP, SSR or a ★/MOE marking — or ask us.</p>`) : null));
     el.querySelectorAll('.sidewall select').forEach(s => {
       const k = s.dataset.sw; const say = () => tip.textContent = TIPS[k](s.value);
       s.addEventListener('mouseenter', say); s.addEventListener('focus', say); s.addEventListener('change', say);
@@ -125,7 +126,7 @@
     el.querySelector('[data-sw-go]').addEventListener('click', () => {
       const g = k => el.querySelector(`[data-sw=${k}]`);
       const size = `${g('w').value}/${g('p').value} R${g('r').value}`;
-      const q = new URLSearchParams({ size }); if (g('type').value) q.set('type', g('type').value); if (g('rft').checked) q.set('rft', '1');
+      const q = new URLSearchParams({ size }); if (g('type').value) q.set('type', g('type').value); { const rv = el.querySelector(`input[name="${uid}-rft"]:checked`); if (rv && rv.value) q.set('rft', rv.value); }
       location.href = `${BASE()}tyres.html?${q}`;
     });
     // wheel specs

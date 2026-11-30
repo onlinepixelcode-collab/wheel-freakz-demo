@@ -13,7 +13,7 @@
   const c0 = car();
   let front = F.parseTyre(q.get('size') || (c0 && c0.front.tyre) || '225/40 R18');
   let rear = q.get('rear') ? F.parseTyre(q.get('rear')) : (!q.get('size') && c0 && c0.staggered ? F.parseTyre(c0.rear.tyre) : null);
-  const S = { brand: new Set(q.get('brand') ? [q.get('brand')] : []), type: new Set(q.get('type') ? [q.get('type')] : []), price: null, min: [0, 0, 0, 0, 0], rft: q.get('rft') === '1', today: false, sort: 'rec' };
+  const S = { brand: new Set(q.get('brand') ? [q.get('brand')] : []), type: new Set(q.get('type') ? [q.get('type')] : []), price: null, min: [0, 0, 0, 0, 0], rft: q.get('rft') === '1' ? '1' : q.get('rft') === 'std' ? 'std' : '', today: false, sort: 'rec' };
 
   /* ---------- size pickers ---------- */
   const fill = (id, arr, v, suf = '') => { $(id).innerHTML = arr.map(x => `<option value="${x}" ${x === v ? 'selected' : ''}>${x}${suf}</option>`).join(''); };
@@ -82,7 +82,8 @@
     if (!avail(t)) return false;
     if (skip !== 'brand' && S.brand.size && !S.brand.has(t.brand)) return false;
     if (skip !== 'type' && !typeOK(t)) return false;
-    if (S.rft && !t.rft) return false;
+    if (S.rft === '1' && !t.rft) return false;
+    if (S.rft === 'std' && t.type === 'run-flat') return false;
     if (S.today && F.tyreStock(t, front.str).k !== 'today') return false;
     if (S.price && F.tyrePrice(t, front) > S.price) return false;
     if (S.min.some((m, i) => t.r[i] < m)) return false;
@@ -95,7 +96,7 @@
     const maxP = Math.max(...base.map(t => F.tyrePrice(t, front)), 2000);
     fEl.innerHTML = `
       <div class="f-sheet-head"><span class="h4">Filters</span><button class="icon-btn" data-close-filters aria-label="Close filters">${icon('x')}</button></div>
-      <div class="f-group"><label class="toggle"><span>Fit today only</span><input type="checkbox" id="f-today" ${S.today ? 'checked' : ''}></label><label class="toggle mt-1"><span>Run-flat only</span><input type="checkbox" id="f-rft" ${S.rft ? 'checked' : ''}></label></div>
+      <div class="f-group"><label class="toggle"><span>Fit today only</span><input type="checkbox" id="f-today" ${S.today ? 'checked' : ''}></label><div class="rft-seg rft-seg-f mt-1" role="radiogroup" aria-label="Tyre construction"><span class="rft-lbl">Construction</span>${[['', 'Either'], ['std', 'Standard'], ['1', 'Run-flat']].map(([v, l]) => `<label><input type="radio" name="f-rft" value="${v}" ${S.rft === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>
       <div class="f-group"><div class="label"><span>Price per tyre (max)</span><output id="p-out">${S.price ? money(S.price) : 'Any'}</output></div><input class="range" type="range" id="f-price" min="1000" max="${Math.ceil(maxP / 500) * 500}" step="100" value="${S.price || Math.ceil(maxP / 500) * 500}" aria-label="Maximum price per tyre"></div>
       <div class="f-group"><div class="label"><span>Brand</span></div><div class="f-chips">${brands.map(b => { const n = D.tyres.filter(t => t.brand === b && pass(t, 'brand')).length; const on = S.brand.has(b); return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-fb="${esc(b)}" ${!n && !on ? 'disabled style="opacity:.4"' : ''}>${esc(b)} <span class="count">${n}</span></button>`; }).join('')}</div></div>
       <div class="f-group"><div class="label"><span>Type</span></div><div class="f-chips">${TYPES.map(([k, l]) => { const on = S.type.has(k); return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-ft="${k}">${l}</button>`; }).join('')}</div></div>
@@ -112,10 +113,10 @@
     if (e.target.id === 'f-price') { const v = +e.target.value; S.price = v >= +e.target.max ? null : v; $('#p-out').textContent = S.price ? money(S.price) : 'Any'; renderGrid(); }
     if (e.target.dataset.min != null) { const i = +e.target.dataset.min; S.min[i] = +e.target.value; $('#rv' + i).textContent = S.min[i] || 'Any'; renderGrid(); }
   });
-  fEl.addEventListener('change', e => { if (e.target.id === 'f-today') { S.today = e.target.checked; update(); } if (e.target.id === 'f-rft') { S.rft = e.target.checked; update(); } });
+  fEl.addEventListener('change', e => { if (e.target.id === 'f-today') { S.today = e.target.checked; update(); } if (e.target.name === 'f-rft') { S.rft = e.target.value; update(); } });
   $('#open-filters').addEventListener('click', () => WF.openLayer(fEl));
   $('#sort').addEventListener('change', e => { S.sort = e.target.value; renderGrid(); });
-  $('#reset-f').addEventListener('click', () => { S.brand.clear(); S.type.clear(); S.price = null; S.min = [0, 0, 0, 0, 0]; S.rft = S.today = false; update(); });
+  $('#reset-f').addEventListener('click', () => { S.brand.clear(); S.type.clear(); S.price = null; S.min = [0, 0, 0, 0, 0]; S.rft = ''; S.today = false; update(); });
 
   /* ---------- sort + grid ---------- */
   const tierR = { premium: 0, performance: 1, value: 2 };

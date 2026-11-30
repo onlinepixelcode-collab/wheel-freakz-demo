@@ -59,7 +59,7 @@
   let timer;
   function tick() {
     const left = end - Date.now();
-    if (!(left > 0)) { cd.innerHTML = `<p class="sl-cd-off">Sale dates are set by the team. Ask in store or on WhatsApp for what’s on now.</p>`; clearInterval(timer); return; }
+    if (!(left > 0)) { cd.innerHTML = `<p class="sl-cd-off">Promotion dates are set by the team. Ask in store or on WhatsApp for what’s on now.</p>`; clearInterval(timer); return; }
     const p = { d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60 };
     cd.querySelectorAll('[data-u]').forEach(el => { const v = pad(p[el.dataset.u]); if (el.textContent !== v) el.textContent = v; });
   }
@@ -77,7 +77,7 @@
 
   const card = i => {
     const inQ = WF.quote.has(i.key);
-    const q = { key: i.key, type: i.kind === 'accessory' ? 'part' : i.kind, name: `${i.kind === 'package' ? '' : i.brand + ' '}${i.name}`.trim(), price: i.now, qty: 1, img: i.img, meta: `Sale · ${i.meta} · demo price (was ${money(i.was)})` };
+    const q = { key: i.key, type: i.kind === 'accessory' ? 'part' : i.kind, name: `${i.kind === 'package' ? '' : i.brand + ' '}${i.name}`.trim(), price: i.now, qty: 1, img: i.img, meta: `Promotion · ${i.meta} · demo price (was ${money(i.was)})` };
     return `<article class="sl-card" data-kind="${i.kind}">
       <div class="sl-media">${i.media}<span class="sl-off" aria-label="${i.pct}% off">-${i.pct}%</span><span class="sl-kind">${LABEL[i.kind]}</span></div>
       <div class="sl-body">
@@ -93,7 +93,7 @@
   function render() {
     const list = items.filter(i => kind === 'all' || i.kind === kind).sort((a, b) => sort === 'pct' ? b.pct - a.pct || b.save - a.save : sort === 'save' ? b.save - a.save : a.now - b.now);
     grid.innerHTML = list.map(card).join('');
-    live.textContent = `${list.length} sale item${list.length === 1 ? '' : 's'}${kind === 'all' ? '' : ' in ' + KINDS.find(k => k[0] === kind)[1].toLowerCase()}`;
+    live.textContent = `${list.length} promotion${list.length === 1 ? '' : 's'}${kind === 'all' ? '' : ' in ' + KINDS.find(k => k[0] === kind)[1].toLowerCase()}`;
     if (window.gsap && !WF.reduce) gsap.from(grid.children, { y: 24, opacity: 0, duration: .55, stagger: .04, ease: 'power3.out', clearProps: 'all' });
   }
   render();

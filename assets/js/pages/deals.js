@@ -28,7 +28,7 @@
       <div class="dl-count" aria-live="off" aria-label="Time left">${['d', 'h', 'm', 's'].map(k => `<div class="dl-unit"><div class="dl-flip" data-u="${k}"><b>00</b></div><span>${{ d: 'Days', h: 'Hours', m: 'Min', s: 'Sec' }[k]}</span></div>`).join('')}</div>
       <div class="dl-f-actions"><a class="btn btn-primary btn-lg" href="${f.p.link}" data-magnetic>Claim the deal</a><button class="btn btn-ghost btn-lg" data-remind="${f.id}">${icon('clock')} ${reminders.has(f.id) ? 'Reminder set' : 'Remind me'}</button></div>
       <p class="demo-note mt-2">Demo offer — confirm in store</p>
-      <p class="small mt-2 mb-0"><a class="text-link" href="sale.html">Looking for clearance prices? Browse the Sale →</a></p>
+      <p class="small mt-2 mb-0"><a class="text-link" href="promotions.html">Looking for promotion prices? Browse Promotions →</a></p>
     </div>`;
 
   /* filter + list */
