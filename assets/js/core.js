@@ -412,7 +412,7 @@
   /* bottom bar uses its own minimal line icons (one stroke weight, 24px grid) */
   const TBI = {
     home: '<path d="M4 10.5 12 4l8 6.5V20h-5v-5.5h-6V20H4z"/>',
-    fit: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',
+    fit: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L4 16.7a1.9 1.9 0 0 0 2.7 2.7l5.3-5.3a4 4 0 0 0 5.1-5.4l-2.4 2.4-2.3-.4-.4-2.3z"/>',
     ask: '<path d="M4.5 18.5V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H8z"/><path d="M12 8.3v4.4M9.8 10.5h4.4"/>',
     car: '<path d="M4.5 17v-4.4L6.7 7.6a1.8 1.8 0 0 1 1.7-1.1h7.2a1.8 1.8 0 0 1 1.7 1.1l2.2 5V17z"/><path d="M4.5 12.6h15M7.5 17v2M16.5 17v2"/>',
     garage: '<path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7h10v7M7 15.5h10M7 18h10"/>',
@@ -425,7 +425,7 @@
     return `<nav class="thumb-bar" aria-label="Quick actions">
       <a href="${BASE}index.html"${cur('index.html')}>${tbIcon('home')}<span>Home</span></a>
       <a href="${BASE}wheels.html#finder"${cur('wheels.html')}>${tbIcon('fit')}<span>Fitment</span></a>
-      <button type="button" class="tb-ai" data-open-ai aria-label="Ask Freakz: fitment answers for your car"><span class="tb-orb" aria-hidden="true">${tbIcon('ask')}</span><span>Ask Freakz</span></button>
+      <button type="button" class="tb-ai" data-open-ai aria-label="Ask Freakz: fitment answers for your car"><span class="tb-orb" aria-hidden="true">${rimSVG(5)}</span><span>Ask Freakz</span></button>
       <a href="${BASE}garage.html" class="tb-garage"${cur('garage.html')}><span class="tb-ic">${tbIcon('garage')}<i class="tb-dot" aria-hidden="true"></i></span><span class="tb-gl">My Garage</span></a>
       <a href="${BASE}book.html"${cur('book.html')}>${tbIcon('cal')}<span>Book</span></a>
     </nav>`;

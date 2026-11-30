@@ -660,7 +660,9 @@ html.wf-lock, html.wf-lock body { overflow: hidden; }
 .thumb-bar .tb-ai { justify-content: flex-end; padding-bottom: 9px; color: var(--text); }
 .thumb-bar .tb-orb { position: absolute; top: -24px; left: 50%; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: radial-gradient(120% 90% at 30% 12%, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 55%), var(--red); box-shadow: 0 0 0 5px var(--bg), 0 14px 26px -10px rgba(225, 6, 0, .75); transition: transform .35s var(--ease); }
 .thumb-bar .tb-orb::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--red); animation: tbPing 2.8s var(--ease) infinite; }
-.thumb-bar .tb-orb svg { width: 26px; height: 26px; }
+.thumb-bar .tb-orb svg { width: 32px; height: 32px; color: #fff; animation: tbSpin 9s linear infinite; }
+@keyframes tbSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .thumb-bar .tb-orb svg { animation: none; } }
 .thumb-bar .tb-ai:active .tb-orb { transform: scale(.94) rotate(-25deg); }
 @keyframes tbPing { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.4); opacity: 0; } }
 @media (max-width: 760px) {
