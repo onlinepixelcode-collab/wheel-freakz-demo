@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact & Directions | Wheel Freakz Randburg</title>
+<meta name="description" content="Call 082 349 9874 or 011 838 7852, WhatsApp, or visit Wheel Freakz at 65 Beyers Naudé Drive, Franklin Roosevelt Park, Randburg.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Contact &amp; Directions | Wheel Freakz Randburg">
+<meta property="og:description" content="Call 082 349 9874 or 011 838 7852, WhatsApp, or visit Wheel Freakz at 65 Beyers Naudé Drive, Franklin Roosevelt Park, Randburg.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/contact.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/content.css">
+</head>
+<body class="page-contact">
+<div id="wf-header"></div>
+<main id="main">
+
+<section class="ct-wrap">
+  <div class="ct-left">
+    <div>
+      <nav class="crumbs ce-kicker" aria-label="Breadcrumb" style="margin-bottom:18px"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav>
+      <h1 class="h1 ct-h1 split">Pull in.<br>We’re open.</h1>
+      <div class="flex flex-wrap mt-3" data-reveal><span class="ce-pill" id="ct-status"><span class="dot"></span><span>Checking hours…</span></span></div>
+    </div>
+    <div class="ct-lines" data-stagger>
+      <a class="ct-line" href="tel:+27823499874"><span class="ce-kicker k">Mobile / WhatsApp</span><span class="v mono">082 349 9874<small>Call or message the team</small></span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></a>
+      <a class="ct-line" href="tel:+27118387852"><span class="ce-kicker k">Landline</span><span class="v mono">011 838 7852<small>Mon–Fri 09:00–17:00 · Sat 09:00–15:00</small></span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></a>
+      <a class="ct-line" id="ct-wa" href="https://wa.me/27823499874" target="_blank" rel="noopener"><span class="ce-kicker k">WhatsApp</span><span class="v">Chat on WhatsApp<small>Send a photo of your car or tyre</small></span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg></span></a>
+      <a class="ct-line" id="ct-dir" href="#" target="_blank" rel="noopener"><span class="ce-kicker k">Visit</span><span class="v">65 Beyers Naudé Dr<small>Franklin Roosevelt Park, Randburg, 2195</small></span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span></a>
+    </div>
+    <div data-reveal>
+      <div class="label mb-2">Trading hours</div>
+      <div class="hours-grid" id="ct-hours"></div>
+    </div>
+  </div>
+  <div class="ct-right">
+    <iframe id="ct-map" title="Map to Wheel Freakz, 65 Beyers Naudé Drive, Randburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="ct-map-card glass">
+      <div class="label">Drive time estimate</div>
+      <p class="small mb-2">Pick where you’re coming from — rough off-peak drive times.</p>
+      <div class="seg" id="ct-from" role="group" aria-label="Coming from"></div>
+      <p class="h4 mt-2 mb-0" id="ct-eta" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ct-form-wrap">
+    <div>
+      <span class="eyebrow"><span class="num">02</span> Send a message</span>
+      <h2 class="h2 split">Tell us about your car.</h2>
+      <p class="mt-3">Questions, quotes or fitment checks — the team replies on your preferred channel. For a fixed time, <a class="text-link" href="book.html">book a fitment</a> instead.</p>
+      <div class="flex flex-wrap mt-3"><button class="btn btn-dark btn-sm" data-open-ai="I need help with fitment">Ask Freakz now</button><a class="btn btn-ghost btn-sm" href="faq.html">Read the FAQ</a></div>
+    </div>
+    <form class="ct-form" id="ct-form" novalidate data-reveal>
+      <div class="form-grid">
+        <div class="field"><label for="cf-name">Name</label><input class="input" id="cf-name" name="name" autocomplete="name" required><span class="err" data-err="name"></span></div>
+        <div class="field"><label for="cf-phone">Mobile</label><input class="input" id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="082 000 0000" required><span class="err" data-err="phone"></span></div>
+        <div class="field full"><label for="cf-email">Email</label><input class="input" id="cf-email" name="email" type="email" autocomplete="email"><span class="err" data-err="email"></span></div>
+        <div class="field full"><label>Topic</label><div class="seg" id="cf-topic" role="group" aria-label="Topic"><button type="button" aria-pressed="true">Wheels</button><button type="button" aria-pressed="false">Tyres</button><button type="button" aria-pressed="false">Suspension</button><button type="button" aria-pressed="false">Brakes</button><button type="button" aria-pressed="false">Other</button></div></div>
+        <div class="field full"><label for="cf-car">Your car</label><input class="input" id="cf-car" name="car" placeholder="e.g. 2019 VW Golf 7 GTI"></div>
+        <div class="field full"><label for="cf-msg">Message</label><textarea class="textarea" id="cf-msg" name="msg" required maxlength="800"></textarea><div class="flex between"><span class="err" data-err="msg"></span><span class="tiny muted mono" id="cf-count">0 / 800</span></div></div>
+        <div class="field full"><label>Reply by</label><div class="seg" id="cf-pref" role="group" aria-label="Preferred contact"><button type="button" aria-pressed="true">WhatsApp</button><button type="button" aria-pressed="false">Call</button><button type="button" aria-pressed="false">Email</button></div></div>
+        <label class="check full"><input type="checkbox" id="cf-popia" required> <span>I agree that Wheel Freakz may use these details to reply to me, as set out in the <a class="text-link" href="privacy.html">privacy notice</a>.</span></label>
+        <span class="err full" data-err="popia"></span>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block mt-3" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/content-fx.js" defer></script>
+<script src="assets/js/pages/contact.js" defer></script>
+</body>
+</html>

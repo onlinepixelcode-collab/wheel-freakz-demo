@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheel — Wheel Freakz</title>
+<meta name="description" content="Wheel details, sizes, PCD and offset per size, fitment check for your car, tyre packages and fitment booking at Wheel Freakz, Randburg.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Wheel — Wheel Freakz">
+<meta property="og:description" content="Wheel details, sizes, PCD and offset per size, fitment check for your car, tyre packages and fitment booking at Wheel Freakz, Randburg.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/wheel.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/shop.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+  .poke { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(20px, 3vw, 44px); align-items: center; }
+  @media (max-width: 860px) { .poke { grid-template-columns: 1fr; } }
+  .poke svg { width: 100%; height: auto; }
+  .poke-out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .poke-out .spec .v { font-size: 1.3rem; }
+  .poke-verdict { margin-top: 12px; padding: 12px 14px; border-radius: var(--r); font-weight: 700; color: var(--text); background: var(--bg-2); }
+  .extra-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: .95rem; }
+  :root[data-theme="light"] .extra-row { border-bottom-color: var(--line); }
+  .extra-row .check { color: inherit; font-weight: 600; }
+  .extra-row .mono { color: inherit; opacity: .85; }
+  .calc-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; }
+  .calc-total .price { font-size: 1.6rem; color: #fff; }
+  :root[data-theme="light"] .calc-total .price { color: var(--text); }
+  .pdp-info .demo-note { color: #9aa0a8; }
+  :root[data-theme="light"] .pdp-info .demo-note { color: var(--text-3); }
+</style>
+</head>
+<body class="page-wheel">
+<div id="wf-header"></div>
+<main id="main" class="no-pad">
+  <section class="pdp-hero" id="pdp-hero">
+    <div class="pdp-grid">
+      <div class="pdp-visual mode-studio" id="pdp-visual">
+        <div class="pdp-rail" role="group" aria-label="View">
+          <button aria-pressed="true" data-mode="studio" aria-label="Studio view" title="Studio"></button>
+          <button aria-pressed="false" data-mode="3d" aria-label="3D view — drag to spin" title="3D view"></button>
+          <button aria-pressed="false" data-mode="photo" aria-label="Actual stock photo" title="Stock photo"></button>
+        </div>
+        <div class="studio-lg" id="pdp-studio"></div>
+        <div class="pdp-3d" id="pdp-3d"></div>
+        <div class="pdp-photo" id="pdp-photo"></div>
+        <div class="drag-hint" id="drag-hint">Drag to spin · scroll to zoom</div>
+        <div class="giant" id="pdp-giant" aria-hidden="true"></div>
+      </div>
+      <div class="pdp-info" id="pdp-info"></div>
+    </div>
+    <div class="pdp-scroll" aria-hidden="true">Fitted &amp; balanced in Randburg</div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container"><div class="spec-strip" id="spec-strip" data-reveal></div></div>
+  </section>
+
+  <section class="section" id="sizes" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">01</span> Sizes &amp; fitment</span><h2 class="h2 split">Every size, checked against your car</h2></div><button class="btn btn-ghost btn-sm" data-open-garage id="size-car-btn">Add your car</button></div>
+      <div class="table-wrap" data-reveal><table class="tbl" id="size-table"><thead><tr><th>Size</th><th>PCD</th><th>Offset</th><th>Centre bore</th><th>Set of 4</th><th>Your car</th></tr></thead><tbody></tbody></table></div>
+      <p class="demo-note mt-2">Per-size specs and prices are demo catalogue data — confirmed on quote. Tap a row to select that size.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">02</span> Offset &amp; poke calculator</span><h2 class="h2 split">See where it sits before you buy</h2><p class="lead">Compare your current wheel with this one. We show how far the face moves out (poke) and how much closer the barrel gets to your suspension.</p></div></div>
+      <div class="poke" id="poke"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">03</span> Make it a package</span><h2 class="h2 split">Tyres that suit this wheel</h2><p class="lead" id="pkg-lead">Pick a tier — we mount, balance and fit the set.</p></div></div>
+      <div class="pkg-tyres" id="pkg-tyres" data-stagger></div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container container-wide">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> You may also like</span><h2 class="h2 split">Related wheels</h2></div><a class="link-arrow" href="wheels.html">All wheels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="shop-grid" id="related"></div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/shop-fx.js" defer></script>
+<script type="module" src="assets/js/pages/wheel.js"></script>
+</body>
+</html>

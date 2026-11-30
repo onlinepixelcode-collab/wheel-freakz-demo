@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spacers & Accessories — Hub-centric Spacers, Locking Nuts, TPMS | Wheel Freakz</title>
+<meta name="description" content="Hub-centric wheel spacers, extended bolts, locking nuts, hub rings, centre caps, TPMS sensors and valves — fitted by Wheel Freakz. Work out your flush fitment with our spacer calculator.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Spacers &amp; Accessories — Hub-centric Spacers, Locking Nuts, TPMS | Wheel Freakz">
+<meta property="og:description" content="Hub-centric wheel spacers, extended bolts, locking nuts, hub rings, centre caps, TPMS sensors and valves — fitted by Wheel Freakz. Work out your flush fitment with our spacer calculator.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/accessories.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/accessories.css">
+</head>
+<body class="page-accessories">
+<div id="wf-header"></div>
+<main id="main">
+  <section class="ac-hero" aria-labelledby="ac-h">
+    <div class="container container-wide">
+      <span class="eyebrow"><span class="num">mm</span> Spacers &amp; accessories</span>
+      <h1 class="ac-title split" id="ac-h">The millimetres<br>that make it <span class="red">flush.</span></h1>
+    </div>
+    <div class="container container-wide ac-calc" id="calc">
+      <div class="ac-calc-viz">
+        <svg id="ac-viz" viewBox="0 0 560 460" role="img" aria-label="Cross-section of wheel, tyre and fender showing poke"></svg>
+        <div class="ac-status" id="ac-status" aria-live="polite"></div>
+      </div>
+      <div class="ac-calc-ctrl">
+        <div class="ac-big"><span class="label">Spacer</span><output class="mono" id="ac-sp-o">15 mm</output></div>
+        <input type="range" class="range" id="ac-sp" min="0" max="25" step="1" value="15" aria-label="Spacer thickness in millimetres">
+        <div class="ac-presets" id="ac-presets"><button class="chip" data-v="5">5 mm</button><button class="chip" data-v="10">10 mm</button><button class="chip is-active" data-v="15">15 mm</button><button class="chip" data-v="20">20 mm</button><button class="chip" data-v="25">25 mm</button></div>
+        <div class="form-grid mt-3">
+          <div class="field"><label for="ac-et">Wheel offset (ET)</label><input class="input mono" id="ac-et" type="number" inputmode="numeric" value="45" min="-20" max="70"></div>
+          <div class="field"><label for="ac-w">Wheel width (J)</label><select class="select" id="ac-w"></select></div>
+          <div class="field full"><label for="ac-gap">Gap: tyre to fender lip, today</label><div class="ac-gap-row"><input type="range" class="range" id="ac-gap" min="0" max="40" value="20" aria-label="Current gap to fender lip in millimetres"><output class="mono" id="ac-gap-o">20 mm</output></div></div>
+        </div>
+        <div class="ac-results">
+          <div><span class="label">New effective offset</span><b class="mono" id="ac-new-et">ET30</b></div>
+          <div><span class="label">Wheel moves out</span><b class="mono" id="ac-out">15 mm</b></div>
+          <div><span class="label">Gap left</span><b class="mono" id="ac-left">5 mm</b></div>
+        </div>
+        <p class="small mt-2 mb-0" id="ac-advice"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink ac-hc" aria-labelledby="ac-hc-h">
+    <div class="container container-wide ac-hc-grid">
+      <div>
+        <span class="eyebrow" style="color:#A7ABB2"><span class="num">01</span> Why hub-centric</span>
+        <h2 class="h2" id="ac-hc-h">Centred on the hub, not the bolts</h2>
+        <p class="lead" style="color:#A7ABB2">A hub-centric spacer has a lip that locates the wheel on the hub — exactly like the factory. Lug-centric spacers rely on the bolts alone, which can cause vibration.</p>
+        <div class="seg ac-seg" role="group" aria-label="Spacer type"><button aria-pressed="true" data-m="hub">Hub-centric</button><button aria-pressed="false" data-m="lug">Lug-centric</button></div>
+        <ul class="ac-hc-list" id="ac-hc-list"></ul>
+      </div>
+      <div class="ac-hc-viz"><svg id="ac-hcviz" viewBox="0 0 520 420" role="img" aria-label="Hub-centric versus lug-centric spacer diagram"></svg></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ac-shop-h">
+    <div class="container container-wide">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">02</span> The parts bin</span><h2 class="h2" id="ac-shop-h">Spacers, nuts, rings & sensors</h2></div>
+        <div class="flex flex-wrap" id="ac-cats" role="group" aria-label="Filter accessories"></div>
+      </div>
+      <div class="ac-grid" id="ac-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="ac-seat-h">
+    <div class="container container-wide ac-seat">
+      <div>
+        <span class="eyebrow"><span class="num">03</span> Bolt seats</span>
+        <h2 class="h2" id="ac-seat-h">The right bolt, every time</h2>
+        <p class="lead">Wheel bolts and nuts come with different seats. Fit the wrong one and the wheel can work loose. We match the seat, thread and length to your wheel and car.</p>
+      </div>
+      <div class="ac-seats" data-stagger>
+        <article class="ac-seatc" data-tilt="8"><svg viewBox="0 0 120 160"><rect x="40" y="10" width="40" height="40" rx="4" class="hd"/><path d="M40 50 L80 50 L66 76 L54 76 Z" class="st"/><rect x="54" y="76" width="12" height="74" class="th"/></svg><h3>60° conical</h3><p>The most common seat on aftermarket wheels.</p></article>
+        <article class="ac-seatc" data-tilt="8"><svg viewBox="0 0 120 160"><rect x="40" y="10" width="40" height="40" rx="4" class="hd"/><path d="M40 50 Q60 92 80 50 Z" class="st"/><rect x="54" y="72" width="12" height="78" class="th"/></svg><h3>Ball / radius</h3><p>Used on some factory wheels — never swap onto conical wheels.</p></article>
+        <article class="ac-seatc" data-tilt="8"><svg viewBox="0 0 120 160"><rect x="40" y="10" width="40" height="40" rx="4" class="hd"/><rect x="34" y="50" width="52" height="8" class="st"/><rect x="54" y="58" width="12" height="92" class="th"/></svg><h3>Flat / washer</h3><p>Found on some multi-piece and OEM-style wheels.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ac-cta">
+    <div class="container container-wide ac-cta-in" data-reveal>
+      <div><h2 class="h2">Get it flush — properly</h2><p class="lead mb-0">Spacers fitted with the correct extended bolts and torqued to spec. Free hub rings with every wheel set.</p></div>
+      <div class="flex flex-wrap"><a class="btn btn-primary btn-lg" href="book.html?service=spacers">Book spacer fitment</a><a class="btn btn-ghost btn-lg" href="fitment-guide.html">Offset explained</a></div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/svc-fx.js" defer></script>
+<script src="assets/js/pages/accessories.js" defer></script>
+</body>
+</html>

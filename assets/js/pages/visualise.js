@@ -1,0 +1,327 @@
+/* Visualise On My Car — photo try-on */
+(function () {
+  const WF = window.WF, F = window.WFFit, D = window.WF_DATA;
+  const $ = s => document.querySelector(s);
+  const esc = WF.esc;
+
+  // Real side-profile photos from the Wheel Freakz bays; wheel centres/radii hand-measured (% of width / height)
+  const SAMPLES = [
+    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', w: [{ x: 19.5, y: 64, r: 7 }, { x: 83, y: 63.5, r: 7 }] },
+    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', w: [{ x: 27, y: 62, r: 6.5 }, { x: 79.5, y: 62.3, r: 6.5 }] },
+    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series F20', label: 'BMW 1 Series', w: [{ x: 27, y: 61, r: 6.25 }, { x: 80.5, y: 60.8, r: 6.5 }] },
+    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', w: [{ x: 24.5, y: 57.7, r: 6.3 }, { x: 81.5, y: 56.8, r: 6.5 }] },
+    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', w: [{ x: 24.5, y: 60.7, r: 5.75 }, { x: 74.5, y: 60.5, r: 5.5 }] },
+  ];
+  const RIDE = [{ mm: 0, t: 'Stock' }, { mm: 35, t: 'Springs −35 mm' }, { mm: 60, t: 'Coilovers −60 mm' }];
+
+  const st = { photo: null, W: 0, H: 0, pos: [], car: null, list: [], wheel: null, wimg: null, size: 19, ride: 0, edit: false, ba: false, baPos: 50, look: 'All', sample: null };
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  const imgCache = new Map();
+  const loadImg = src => { if (!imgCache.has(src)) imgCache.set(src, new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; })); return imgCache.get(src); };
+
+  /* ---------- steps ---------- */
+  const HINTS = ['Add a side photo of your car', 'Check the wheel circles', 'Pick a wheel that fits', 'Tune it, save it, book it'];
+  function step(n) {
+    $('#stepNum').textContent = '0' + n; $('#stepHint').textContent = HINTS[n - 1];
+    $('#pb').style.width = (n / 4 * 100) + '%'; $('#pbU').style.width = Math.min(100, (n + 1) / 4 * 100) + '%';
+  }
+
+  /* ---------- samples ---------- */
+  $('#sampleRow').innerHTML = SAMPLES.map(s => `<button class="vz-sample" type="button" data-sample="${s.id}" aria-label="Try with ${esc(s.label)} photo"><img src="${s.sm}" alt="${esc(s.label)} side profile in the Wheel Freakz bay" loading="lazy"><span>${esc(s.label)}</span></button>`).join('');
+  $('#sampleRow').addEventListener('click', e => { const b = e.target.closest('[data-sample]'); if (b) useSample(SAMPLES.find(s => s.id === b.dataset.sample)); });
+
+  async function useSample(s) {
+    document.querySelectorAll('.vz-sample').forEach(b => b.classList.toggle('is-active', b.dataset.sample === s.id));
+    st.sample = s;
+    const img = await loadImg(s.img);
+    setPhoto(img);
+    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.r / 100 * st.W }));
+    const car = F.parse(s.car);
+    setCar(car && !car.partial ? car : WF.garage.get(), true);
+    afterPositions();
+  }
+
+  /* ---------- photo input ---------- */
+  const file = $('#file'), drop = $('#drop');
+  file.addEventListener('change', () => { if (file.files[0]) readFile(file.files[0]); file.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) readFile(f); });
+  function readFile(f) { const r = new FileReader(); r.onload = () => loadFromURL(r.result); r.readAsDataURL(f); }
+  async function loadFromURL(url) {
+    const img = await loadImg(url);
+    st.sample = null; document.querySelectorAll('.vz-sample').forEach(b => b.classList.remove('is-active'));
+    setPhoto(img);
+    $('#scan').hidden = false;
+    await new Promise(r => setTimeout(r, 900));
+    st.pos = detect(img);
+    $('#scan').hidden = true;
+    setCar(st.car || WF.garage.get(), false);
+    afterPositions();
+    if (!st.car) WF.toast('Which car is this? Pick it so we only show wheels that fit.', { icon: 'car' });
+    setEdit(true);
+    WF.toast('Drag the circles onto your wheels if they’re off', { icon: 'info' });
+  }
+
+  function setPhoto(img) {
+    const max = 1600, k = Math.min(1, max / img.naturalWidth);
+    st.photo = img; st.W = Math.round(img.naturalWidth * k); st.H = Math.round(img.naturalHeight * k);
+    cv.width = st.W; cv.height = st.H; cv.hidden = false;
+    $('#stage').style.aspectRatio = `${st.W} / ${st.H}`;
+    drop.hidden = true; $('#handles').hidden = false;
+    step(2);
+  }
+
+  /* ---------- wheel auto-detect (darkness heuristic) ---------- */
+  function detect(img) {
+    const w = 240, h = Math.round(img.naturalHeight / img.naturalWidth * w);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data;
+    const dark = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) { const l = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]; dark[i] = l < 60 ? 1 : l < 90 ? 0.4 : 0; }
+    const y0 = Math.round(h * 0.42), y1 = Math.round(h * 0.92);
+    const col = new Float32Array(w);
+    for (let xx = 0; xx < w; xx++) for (let yy = y0; yy < y1; yy++) col[xx] += dark[yy * w + xx];
+    const win = Math.round(w * 0.12), sm = new Float32Array(w);
+    for (let xx = 0; xx < w; xx++) { let s = 0; for (let k = -win >> 1; k <= win >> 1; k++) s += col[Math.min(w - 1, Math.max(0, xx + k))]; sm[xx] = s; }
+    const peak = (a, b) => { let bi = a, bv = -1; for (let xx = a; xx < b; xx++) if (sm[xx] > bv) { bv = sm[xx]; bi = xx; } return bi; };
+    const out = [];
+    [[0.06, 0.48], [0.52, 0.94]].forEach(([a, b]) => {
+      const cx = peak(Math.round(w * a), Math.round(w * b));
+      const row = new Float32Array(h);
+      for (let yy = y0; yy < y1; yy++) for (let k = -6; k <= 6; k++) row[yy] += dark[yy * w + Math.min(w - 1, Math.max(0, cx + k))];
+      let sy = 0, sw = 0; for (let yy = y0; yy < y1; yy++) { sy += yy * row[yy]; sw += row[yy]; }
+      const cy = sw ? sy / sw : h * 0.62;
+      const rr = Math.round(cy); let L = cx, R = cx;
+      while (L > cx - w * 0.12 && (dark[rr * w + L] > 0 || dark[rr * w + L - 1] > 0 || dark[rr * w + L - 3] > 0)) L--;
+      while (R < cx + w * 0.12 && (dark[rr * w + R] > 0 || dark[rr * w + R + 1] > 0 || dark[rr * w + R + 3] > 0)) R++;
+      let r = (R - L) / 2; r = Math.max(w * 0.045, Math.min(w * 0.1, r || w * 0.065));
+      const k = st.W / w;
+      out.push({ x: cx * k, y: cy * k, r: r * k });
+    });
+    return out;
+  }
+
+  /* ---------- car ---------- */
+  function setCar(car, fromSample) {
+    st.car = car || null;
+    const line = $('#carLine');
+    if (!car) { line.innerHTML = `<span class="muted">No car picked yet.</span>`; $('#pickCar').textContent = 'Pick my car'; buildList(); return; }
+    line.innerHTML = `${esc(car.label)}<small>${esc(car.gen)} · ${esc(car.pcd)} · CB ${car.cb} · ${esc(car.front.tyre)}${fromSample ? ' · sample photo' : ''}</small>`;
+    $('#pickCar').textContent = 'Change car';
+    const b = $('#carBadge'); b.hidden = false; b.innerHTML = `<i></i>${esc(car.short)}`;
+    const dmin = Math.max(15, Math.min(car.dia[0], 23)), dmax = Math.max(dmin, Math.min(car.dia[1], 23));
+    const sz = $('#size'); sz.min = dmin; sz.max = dmax;
+    st.size = Math.min(dmax, Math.max(dmin, car.front.d + (car.front.d < dmax ? 1 : 0)));
+    sz.value = st.size; $('#sizeVal').textContent = st.size + '"';
+    buildList();
+  }
+  $('#pickCar').addEventListener('click', () => WF.openGarage(car => { setCar(car, false); render(); }));
+
+  /* ---------- wheel list (only real in-store wheels with cut-outs) ---------- */
+  function nearMiss(w, car) {
+    const f = F.wheelFits(w, car); if (f.status === 'fits') return null;
+    const s = f.sizes.find(x => x.reasons.filter(r => !r.ok).every(r => r.k === 'Offset') && Math.min(Math.abs(x.size.et - car.et[0]), Math.abs(x.size.et - car.et[1])) <= 12);
+    return s ? s.size : null;
+  }
+  function buildList() {
+    const real = D.wheels.filter(w => w.real);
+    let list = [], near = false;
+    if (st.car) {
+      list = real.map(w => ({ w, fit: F.wheelFits(w, st.car) })).filter(x => x.fit.status === 'fits');
+      if (!list.length) { near = true; list = real.map(w => ({ w, near: nearMiss(w, st.car) })).filter(x => x.near); }
+    }
+    st.list = list;
+    const looks = ['All', ...new Set(list.map(x => x.w.look))];
+    if (!looks.includes(st.look)) st.look = 'All';
+    $('#lookSeg').innerHTML = looks.map(l => `<button type="button" aria-pressed="${l === st.look}" data-look="${esc(l)}">${esc(l)}</button>`).join('');
+    const shown = list.filter(x => st.look === 'All' || x.w.look === st.look);
+    $('#fitCount').textContent = st.car ? (near ? 'Stance options' : `${list.length} fit`) : '—';
+    $('#fitCount').className = 'badge ' + (near ? 'badge-warn' : list.length ? 'badge-fit' : '');
+    const lw = $('#wheelList');
+    if (!st.car) { lw.innerHTML = `<div class="vz-empty">Pick your car and we’ll only show wheels that fit it.</div>`; return; }
+    if (!list.length) { lw.innerHTML = `<div class="vz-empty">None of our in-store wheels pass the strict PCD, bore, size and offset check for a ${esc(st.car.short)}. Our team fits special-order wheels made to your exact spec — <a class="text-link" href="contact.html">chat to us</a> or <button class="text-link" data-open-ai="Wheels for my ${esc(st.car.label)}">Ask Freakz</button>.</div>`; return; }
+    lw.innerHTML = (near ? `<div class="vz-empty" style="grid-column:1/-1">No wheel sits inside the ${esc(st.car.short)}’s safe ET${st.car.et[0]}–${st.car.et[1]} range. These are within 12 mm — popular on stance builds, but our team must check arch clearance in person.</div>` : '') +
+      shown.map(x => `<button type="button" class="vz-wheel" role="option" aria-selected="${st.wheel && st.wheel.id === x.w.id}" data-wid="${x.w.id}"><img src="${x.w.render}" alt="${esc(x.w.name)} — ${esc(x.w.colour)}" loading="lazy">${x.near ? `<em class="near">ET${x.near.et}</em>` : ''}<span>${esc(x.w.name)}</span></button>`).join('');
+  }
+  $('#lookSeg').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; st.look = b.dataset.look; buildList(); });
+  $('#wheelList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-wid]'); if (!b) return;
+    await pickWheel(D.wheels.find(w => w.id === b.dataset.wid));
+  });
+  async function pickWheel(w) {
+    st.wheel = w; st.wimg = await loadImg(w.render);
+    document.querySelectorAll('.vz-wheel').forEach(x => x.setAttribute('aria-selected', x.dataset.wid === w.id));
+    const ok = st.car ? F.wheelFits(w, st.car).okSizes.map(s => s.size.d) : [];
+    const sizes = ok.length ? ok : w.sizes.map(s => s.d);
+    const sz = $('#size');
+    if (!sizes.includes(st.size)) { st.size = Math.max(+sz.min, Math.min(+sz.max, sizes[sizes.length - 1])); sz.value = st.size; $('#sizeVal').textContent = st.size + '"'; }
+    if (st.edit) setEdit(false);
+    updatePrice(); step(4); render(); spinIn();
+  }
+  function spinIn() { if (WF.reduce) return; const t0 = performance.now(); const go = t => { st.spin = Math.max(0, 1 - (t - t0) / 700); render(); if (st.spin > 0) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+
+  function offered(w, d) { return w.sizes.find(s => s.d === d); }
+  function updatePrice() {
+    if (!st.wheel) { $('#priceVal').textContent = '—'; return; }
+    const s = offered(st.wheel, st.size) || st.wheel.sizes[0];
+    $('#priceVal').textContent = WF.money(s.p * 4);
+    WFX.pop($('#priceVal'));
+    const q = new URLSearchParams({ service: 'wheel-fitment', wheel: st.wheel.id, size: st.size });
+    $('#bookBtn').href = `book.html?${q}`;
+  }
+
+  function afterPositions() { renderHandles(); render(); step(st.car ? 3 : 2); if (st.car) step(3); }
+
+  /* ---------- render ---------- */
+  function drawScene(c, wheel, wimg, opts = {}) {
+    const W = st.W, H = st.H; c.clearRect(0, 0, W, H);
+    c.drawImage(st.photo, 0, 0, W, H);
+    if (!st.pos.length) return;
+    const mm = RIDE[st.ride].mm;
+    const r0 = st.pos.reduce((a, p) => a + p.r, 0) / st.pos.length;
+    const ODmm = st.car ? F.tyreDiameter(F.parseTyre(st.car.front.tyre)) : 640;
+    const dropPx = mm * (r0 * 2) / ODmm;
+    if (dropPx > 0) {
+      const sill = Math.min(H, Math.max(...st.pos.map(p => p.y)) + r0 * 0.05);
+      c.drawImage(st.photo, 0, 0, st.photo.naturalWidth, st.photo.naturalHeight * sill / H, 0, dropPx, W, sill);
+    }
+    st.pos.forEach((p, i) => {
+      // new tyre (keeps overall diameter), covers the original wheel
+      const R = p.r * 1.035;
+      const g = c.createRadialGradient(p.x, p.y, R * 0.55, p.x, p.y, R);
+      g.addColorStop(0, '#0d0d0f'); g.addColorStop(0.85, '#18181b'); g.addColorStop(1, '#09090a');
+      c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, R, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = Math.max(1, R * 0.02); c.beginPath(); c.arc(p.x, p.y, R * 0.9, 0, Math.PI * 2); c.stroke();
+      if (!wheel || !wimg) return;
+      const rimR = Math.min(R * 0.9, R * (st.size * 25.4) / ODmm * 1.04);
+      c.save(); c.translate(p.x, p.y); c.scale(0.97, 1);
+      c.rotate((i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5);
+      c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = R * 0.08;
+      c.drawImage(wimg, -rimR, -rimR, rimR * 2, rimR * 2);
+      c.restore();
+      // subtle arch shadow on top of the tyre
+      const sg = c.createLinearGradient(p.x, p.y - R, p.x, p.y - R * 0.5);
+      sg.addColorStop(0, 'rgba(0,0,0,.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sg; c.beginPath(); c.arc(p.x, p.y, R, Math.PI, 0); c.fill();
+    });
+  }
+  function render() {
+    if (!st.photo) return;
+    drawScene(ctx, st.wheel, st.wimg);
+    if (st.ba && st.wheel) {
+      const x = st.W * st.baPos / 100;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, x, st.H); ctx.clip(); ctx.drawImage(st.photo, 0, 0, st.W, st.H); ctx.restore();
+      $('#baLine').style.left = st.baPos + '%';
+    }
+  }
+
+  /* ---------- handles (fine-tune circles) ---------- */
+  function renderHandles() {
+    const hv = $('#handles');
+    hv.innerHTML = st.pos.map((p, i) => `<div class="vz-handle" data-i="${i}" data-label="${i ? 'Front' : 'Rear'}" role="slider" aria-label="${i ? 'Front' : 'Rear'} wheel position" tabindex="0"><span class="rs" data-rs="${i}" aria-hidden="true"></span></div>`).join('');
+    placeHandles();
+  }
+  function placeHandles() {
+    document.querySelectorAll('.vz-handle').forEach(h => {
+      const p = st.pos[+h.dataset.i];
+      h.style.left = (p.x / st.W * 100) + '%'; h.style.top = (p.y / st.H * 100) + '%';
+      h.style.width = h.style.height = (p.r * 2.07 / st.W * 100) + '%';
+      h.style.display = st.edit ? '' : 'none';
+    });
+  }
+  function setEdit(on) { st.edit = on; $('#editBtn').setAttribute('aria-pressed', on); $('#handles').classList.toggle('dim', on); placeHandles(); }
+  $('#editBtn').addEventListener('click', () => { if (st.photo) setEdit(!st.edit); });
+  (function bindDrag() {
+    const hv = $('#handles'); let drag = null;
+    hv.addEventListener('pointerdown', e => {
+      const h = e.target.closest('.vz-handle'); if (!h) return;
+      const rect = hv.getBoundingClientRect(), k = st.W / rect.width;
+      drag = { i: +h.dataset.i, rs: !!e.target.closest('[data-rs]'), sx: e.clientX, sy: e.clientY, p: { ...st.pos[+h.dataset.i] }, k };
+      h.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    hv.addEventListener('pointermove', e => {
+      if (!drag) return; const p = st.pos[drag.i];
+      if (drag.rs) p.r = Math.max(st.W * 0.03, drag.p.r + (e.clientX - drag.sx) * drag.k);
+      else { p.x = drag.p.x + (e.clientX - drag.sx) * drag.k; p.y = drag.p.y + (e.clientY - drag.sy) * drag.k; }
+      placeHandles(); render();
+    });
+    hv.addEventListener('pointerup', () => { drag = null; });
+    hv.addEventListener('keydown', e => {
+      const h = e.target.closest('.vz-handle'); if (!h) return; const p = st.pos[+h.dataset.i]; const s = e.shiftKey ? 10 : 2;
+      const m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+      if (m) { e.preventDefault(); p.x += m[0]; p.y += m[1]; placeHandles(); render(); }
+      if (e.key === '+' || e.key === '=') { p.r += s; placeHandles(); render(); }
+      if (e.key === '-') { p.r = Math.max(10, p.r - s); placeHandles(); render(); }
+    });
+  })();
+
+  /* ---------- tune controls ---------- */
+  $('#size').addEventListener('input', e => {
+    st.size = +e.target.value; $('#sizeVal').textContent = st.size + '"';
+    if (st.wheel && !offered(st.wheel, st.size)) WF.toast(`${esc(st.wheel.name)} isn’t offered in ${st.size}" — preview only`, { icon: 'info', ms: 2200 });
+    updatePrice(); render();
+  });
+  $('#ride').addEventListener('input', e => { st.ride = +e.target.value; $('#rideVal').textContent = RIDE[st.ride].t; WFX.pop($('#rideVal')); render(); });
+  $('#baBtn').addEventListener('click', () => {
+    if (!st.wheel) { WF.toast('Pick a wheel first', { icon: 'info' }); return; }
+    st.ba = !st.ba; $('#baBtn').setAttribute('aria-pressed', st.ba); $('#ba').hidden = !st.ba; if (st.ba) setEdit(false); render();
+  });
+  $('#baRange').addEventListener('input', e => { st.baPos = +e.target.value; render(); });
+
+  /* ---------- actions ---------- */
+  function snapshot(maxW = 1200, type = 'image/jpeg', q = 0.86) {
+    const k = Math.min(1, maxW / st.W), c = document.createElement('canvas'); c.width = Math.round(st.W * k); c.height = Math.round(st.H * k);
+    const x = c.getContext('2d'); x.drawImage(cv, 0, 0, c.width, c.height);
+    // watermark
+    x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, c.height - 34, c.width, 34);
+    x.fillStyle = '#fff'; x.font = 'italic 700 16px "Barlow Condensed", sans-serif'; x.textBaseline = 'middle';
+    x.fillText(`WHEEL FREAKZ · ${st.wheel ? st.wheel.name.toUpperCase() + ' ' + st.size + '"' : ''} · DIGITAL PREVIEW`, 14, c.height - 17);
+    return c.toDataURL(type, q);
+  }
+  $('#saveBtn').addEventListener('click', () => {
+    if (!st.wheel) { WF.toast('Pick a wheel first', { icon: 'info' }); return; }
+    const a = WF.store.get('tryons', []);
+    a.unshift({ id: 'try-' + Date.now(), wheel: st.wheel.id, name: st.wheel.name, size: st.size, ride: RIDE[st.ride].t, car: st.car ? st.car.label : 'My car', thumb: snapshot(520, 'image/jpeg', 0.7), at: Date.now() });
+    try { WF.store.set('tryons', a.slice(0, 8)); WF.toast('Saved to your Garage', { icon: 'save', link: 'garage.html#tryons', linkText: 'Garage' }); }
+    catch (e) { WF.toast('Storage is full — remove an old try-on in your Garage', { icon: 'alert' }); }
+  });
+  $('#shareBtn').addEventListener('click', async () => {
+    if (!st.wheel) { WF.toast('Pick a wheel first', { icon: 'info' }); return; }
+    const url = snapshot(1600);
+    const blob = await (await fetch(url)).blob();
+    const f = new File([blob], `wheel-freakz-${st.wheel.id}-${st.size}.jpg`, { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'My Wheel Freakz preview', text: `${st.wheel.name} ${st.size}" on my ${st.car ? st.car.short : 'car'}` }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = url; a.download = f.name; a.click(); WF.toast('Image downloaded', { icon: 'check' });
+  });
+  $('#newBtn').addEventListener('click', () => file.click());
+
+  // compare
+  $('#cmpBtn').addEventListener('click', () => {
+    if (!st.wheel || st.list.length < 2) { WF.toast(st.wheel ? 'Only one wheel fits — nothing to compare yet' : 'Pick a wheel first', { icon: 'info' }); return; }
+    const sel = $('#selB'); sel.innerHTML = st.list.filter(x => x.w.id !== st.wheel.id).map(x => `<option value="${x.w.id}">${esc(x.w.name)} — ${esc(x.w.colour)}</option>`).join('');
+    $('#compare').hidden = false; drawCompare(); $('#compare').scrollIntoView({ behavior: WF.reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+  $('#selB').addEventListener('change', drawCompare);
+  $('#cmpClose').addEventListener('click', () => { $('#compare').hidden = true; });
+  async function drawCompare() {
+    const B = D.wheels.find(w => w.id === $('#selB').value); if (!B) return;
+    const bimg = await loadImg(B.render);
+    [['#cvA', st.wheel, st.wimg, '#capA'], ['#cvB', B, bimg, '#capB']].forEach(([id, w, im, cap]) => {
+      const c = $(id); c.width = st.W; c.height = st.H; const x = c.getContext('2d'); drawScene(x, w, im);
+      $(cap).innerHTML = `${esc(w.name)} <span class="muted">· ${st.size}" · ${esc(w.colour)} · from ${WF.money((offered(w, st.size) || w.sizes[0]).p * 4)}/set</span>`;
+    });
+  }
+
+  /* ---------- boot ---------- */
+  setCar(WF.garage.get(), false);
+  step(1);
+  WF.on('car', car => { if (!st.sample) { setCar(car, false); render(); } });
+  window.addEventListener('resize', placeHandles);
+  try { const p = sessionStorage.getItem('wf_vis_photo'); if (p) { sessionStorage.removeItem('wf_vis_photo'); loadFromURL(p); } } catch (e) { }
+  if (navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(ok => { if (ok) $('#xrNote').hidden = false; }).catch(() => { });
+  const q = new URLSearchParams(location.search);
+  if (q.get('sample')) { const s = SAMPLES.find(x => x.id === q.get('sample')); if (s) useSample(s); }
+  if (q.get('wheel')) { const w = D.wheels.find(x => x.id === q.get('wheel') && x.real); if (w) { const wait = setInterval(() => { if (st.photo && st.car) { clearInterval(wait); if (st.list.find(x => x.w.id === w.id)) pickWheel(w); } }, 300); setTimeout(() => clearInterval(wait), 20000); } }
+})();

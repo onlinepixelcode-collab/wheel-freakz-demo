@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tyre — Wheel Freakz</title>
+<meta name="description" content="Tyre ratings, sizes, load and speed ratings, and fitted pricing at Wheel Freakz, Randburg.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Tyre — Wheel Freakz">
+<meta property="og:description" content="Tyre ratings, sizes, load and speed ratings, and fitted pricing at Wheel Freakz, Randburg.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/tyre.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/shop.css">
+<style>
+  .tpd-title { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: clamp(2.2rem, 4.6vw, 4rem); color: var(--red-ink); margin: 8px 0 10px; }
+  .mixer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
+  @media (max-width: 860px) { .mixer { grid-template-columns: 1fr; } }
+  .match-ring { position: relative; width: min(280px, 70vw); aspect-ratio: 1; margin: 0 auto; }
+  .match-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .match-ring .num { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .match-ring .num b { display: block; font-family: var(--f-display); font-size: clamp(2.6rem, 6vw, 4rem); color: var(--text); line-height: 1; }
+  .radar { width: 100%; max-width: 380px; margin: 0 auto; display: block; }
+  .buy-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(20px, 2.6vw, 32px); box-shadow: var(--shadow); }
+  .buy-total { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0; }
+  .buy-total .price { font-size: 2rem; }
+</style>
+</head>
+<body class="page-tyre">
+<div id="wf-header"></div>
+<main id="main">
+  <section class="section" style="padding-top:clamp(28px,4vw,60px)">
+    <div class="container">
+      <nav class="crumbs small muted mb-3"><a href="tyres.html">Tyres</a> / <span id="crumb"></span></nav>
+      <div class="tpd">
+        <div class="tpd-media">
+          <div class="studio-lg" id="t-studio" data-reveal="scale"></div>
+          <div class="tread-zoom" id="t-tread" data-reveal></div>
+          <div class="rbars card" id="t-bars" data-reveal></div>
+        </div>
+        <div class="tpd-buy"><div class="buy-box" id="buy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">01</span> Match it to how you drive</span><h2 class="h2 split">Your match score</h2><p class="lead">Slide to describe your driving. We weigh this tyre’s ratings to show how well it suits you.</p></div></div>
+      <div class="mixer" id="mixer"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid g-2" style="align-items:start">
+      <div>
+        <span class="eyebrow"><span class="num">02</span> Specs</span>
+        <h2 class="h3 mb-3">Size <span id="spec-size"></span></h2>
+        <div class="table-wrap"><table class="tbl" id="spec-tbl"><tbody></tbody></table></div>
+        <p class="small mt-2" id="t-desc"></p>
+      </div>
+      <div>
+        <span class="eyebrow"><span class="num">03</span> Popular sizes</span>
+        <h2 class="h3 mb-3">Available sizes</h2>
+        <div class="table-wrap" style="max-height:440px;overflow:auto"><table class="tbl" id="size-tbl"><thead><tr><th>Size</th><th>Load / speed</th><th>Price each</th><th></th></tr></thead><tbody></tbody></table></div>
+        <p class="demo-note mt-2">Demo pricing per tyre, fitted &amp; balanced.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm section-alt">
+    <div class="container grid g-3" data-stagger>
+      <div class="card"><div class="wall" style="color:var(--red-ink)">Included</div><p class="small mt-1 mb-0">Fitting, computer balancing, new valves and torque check.</p></div>
+      <div class="card"><div class="wall" style="color:var(--red-ink)">Warranty</div><p class="small mt-1 mb-0" id="t-warranty"></p></div>
+      <div class="card"><div class="wall" style="color:var(--red-ink)">Book a bay</div><p class="small mt-1 mb-0">Pick a time online — <a class="text-link" href="book.html">book a fitment</a>. Walk-ins welcome when a bay is free.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-wide">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> Compare with</span><h2 class="h2 split">Similar tyres</h2></div></div>
+      <div class="shop-grid" id="similar"></div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/shop-fx.js" defer></script>
+<script src="assets/js/pages/tyre.js" defer></script>
+</body>
+</html>

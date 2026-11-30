@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare Wheels &amp; Tyres — Wheel Freakz</title>
+<meta name="description" content="Compare up to four wheels or tyres side by side: grip, mileage, noise, comfort, construction, sizes, price and whether they fit your car.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Compare Wheels &amp; Tyres — Wheel Freakz">
+<meta property="og:description" content="Compare up to four wheels or tyres side by side: grip, mileage, noise, comfort, construction, sizes, price and whether they fit your car.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/compare.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/commerce.css">
+<style>
+.page-compare .vs-hero { position: relative; padding: clamp(40px, 7vw, 100px) 0 clamp(20px, 3vw, 40px); overflow: hidden; }
+.page-compare .vs-big { position: absolute; right: -3vw; top: 46%; transform: translateY(-50%); font-family: var(--f-display); font-weight: 800; font-size: clamp(8rem, 30vw, 28rem); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--line); pointer-events: none; user-select: none; letter-spacing: -.06em; }
+.page-compare .vs-hero .lead { position: relative; }
+.page-compare .dial { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 18px 22px; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.page-compare .dial[hidden] { display: none; }
+.page-compare .dial .wall { font-size: .82rem; }
+.page-compare .dial input[type=range] { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; width: 100%; }
+.page-compare .dial input[type=range]::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: repeating-linear-gradient(115deg, var(--line-2) 0 8px, transparent 8px 12px), var(--bg-2); }
+.page-compare .dial input[type=range]::-moz-range-track { height: 14px; border-radius: 7px; background: var(--bg-2); }
+.page-compare .dial input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -10px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Cpath d='M12 4v5.5M12 14.5V20M4.4 9.5l5.2 1.7M14.4 12.8l5.2 1.7M7.3 18.5l3.2-4.4M13.5 9.9l3.2-4.4'/%3E%3C/svg%3E") center/22px no-repeat; box-shadow: 0 6px 16px -4px rgba(225,6,0,.7); cursor: grab; }
+.page-compare .dial input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--red); }
+.page-compare .dial-mode { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.page-compare .dial-read { font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red-ink); }
+.page-compare .duel { display: grid; gap: clamp(12px, 1.6vw, 22px); grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); margin-top: 28px; }
+@media (max-width: 900px) { .page-compare .duel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.page-compare .fighter { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column; }
+.page-compare .fighter.is-winner { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft), var(--shadow); }
+.page-compare .fighter .media { position: relative; aspect-ratio: 1; }
+.page-compare .fighter .body { padding: 16px 18px 20px; display: grid; gap: 6px; flex: 1; }
+.page-compare .fighter .rm { position: absolute; top: 12px; right: 12px; z-index: 4; }
+.page-compare .fighter .crown { position: absolute; top: 12px; left: 12px; z-index: 4; opacity: 0; transform: translateY(-8px) scale(.9); transition: all .45s cubic-bezier(.34,1.56,.64,1); }
+.page-compare .fighter.is-winner .crown { opacity: 1; transform: none; }
+.page-compare .ring { position: relative; width: 84px; height: 84px; flex: none; }
+.page-compare .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.page-compare .ring circle { fill: none; stroke-width: 7; }
+.page-compare .ring .bg { stroke: var(--bg-3); }
+.page-compare .ring .fg { stroke: var(--red); stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.22,1,.36,1); }
+.page-compare .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-display); font-size: 1.35rem; color: var(--text); }
+.page-compare .ring small { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; color: var(--text-3); }
+.page-compare .specs { margin-top: clamp(40px, 6vw, 72px); }
+.page-compare .specs .tbl { min-width: 640px; }
+.page-compare .specs .tbl th:first-child, .page-compare .specs .tbl td:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; color: var(--text); }
+.page-compare .specs .tbl thead th:first-child { background: var(--bg-2); }
+.page-compare .specs td.best { color: var(--text); font-weight: 800; background: var(--red-soft); }
+.page-compare .specs td.best::after { content: " ★"; color: var(--red); }
+.page-compare .specs tr.same { display: none; }
+.page-compare .specs.show-same tr.same { display: table-row; }
+.page-compare .specs .mini { display: grid; grid-template-columns: 1fr 26px; gap: 8px; align-items: center; }
+.page-compare .specs .mini .track { height: 6px; border-radius: 3px; background: var(--bg-3); overflow: hidden; }
+.page-compare .specs .mini .track { display: block; }
+.page-compare .specs td.best:has(.mini)::after { content: none; }
+.page-compare .specs .mini .fill { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--text), var(--red)); transform-origin: left; transition: transform 1s cubic-bezier(.22,1,.36,1); }
+.page-compare .cm-thumb-fill { position: absolute; inset: 0; }
+.page-compare .cm-thumb-fill .studio-type .st-model { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.page-compare .duels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 30px; }
+.page-compare .duel-pick { text-align: left; padding: 22px; border-radius: var(--r-lg); border: 1.5px solid var(--line); background: var(--card); display: grid; gap: 8px; transition: border-color .25s, transform .35s cubic-bezier(.22,1,.36,1); }
+.page-compare .duel-pick:hover { border-color: var(--red); transform: translateY(-4px); }
+.page-compare .duel-pick strong { font-family: var(--f-display); text-transform: uppercase; font-size: 1.1rem; color: var(--text); line-height: 1.1; }
+.page-compare .duel-pick span { font-size: .9rem; }
+</style>
+</head>
+<body class="page-compare">
+<div id="wf-header"></div>
+<main id="main">
+  <section class="vs-hero">
+    <div class="vs-big" aria-hidden="true">VS</div>
+    <div class="container">
+      <span class="eyebrow"><span class="num">01</span> Head to head</span>
+      <h1 class="h1 split">Spec duel</h1>
+      <p class="lead mt-2">Up to four wheels or tyres, side by side. Slide the dial to tell us how you drive — the scores re-rank live.</p>
+      <div class="dial mt-4" id="dial" hidden>
+        <span class="wall" id="dial-l">Comfort</span>
+        <input type="range" id="style" min="0" max="100" value="50" aria-label="Driving style">
+        <span class="wall" id="dial-r">Track</span>
+        <div class="dial-mode">
+          <span class="dial-read" id="dial-read" aria-live="polite">Balanced all-rounder</span>
+          <div class="flex flex-wrap" style="gap:18px">
+            <label class="cm-switch"><input type="checkbox" id="budget"><span class="tr"></span>Price matters</label>
+            <label class="cm-switch"><input type="checkbox" id="same"><span class="tr"></span>Show identical rows</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-sm" style="padding-top:0">
+    <div class="container" id="arena"></div>
+  </section>
+  <div data-tread class="container"></div>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/commerce.js" defer></script>
+<script src="assets/js/pages/compare.js" defer></script>
+</body>
+</html>

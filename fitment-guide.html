@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitment Guide — tyre sizes, PCD, offset & plus-sizing — Wheel Freakz</title>
+<meta name="description" content="Interactive wheel and tyre fitment guide: decode any tyre size, see PCD and offset explained, plus-size safely and diagnose irregular tyre wear.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Fitment Guide — tyre sizes, PCD, offset &amp; plus-sizing — Wheel Freakz">
+<meta property="og:description" content="Interactive wheel and tyre fitment guide: decode any tyre size, see PCD and offset explained, plus-size safely and diagnose irregular tyre wear.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/fitment-guide.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/guide.css">
+</head>
+<body class="page-guide">
+<div id="wf-header"></div>
+<main id="main">
+  <section class="g-hero">
+    <div class="tread-bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs small" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Fitment Guide</span></nav>
+      <span class="eyebrow"><span class="num">07</span> Chapters · interactive</span>
+      <h1 class="display split">Fitment,<br><span class="outline-text">decoded.</span></h1>
+      <p class="lead mt-3" data-reveal>Every number on your tyre and wheel, explained by the people who’ve fitted them since 2001. Type, drag and hover — the diagrams answer back.</p>
+      <div class="g-hero-size" data-reveal>
+        <label class="label" for="heroSize">Type any tyre size</label>
+        <div class="g-hero-input"><input id="heroSize" class="mono" value="255/35 R19 96Y" autocomplete="off" spellcheck="false" aria-describedby="heroOut"><a class="btn btn-primary" href="#decoder">Decode</a></div>
+        <div class="g-hero-out" id="heroOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container g-layout">
+    <nav class="g-toc" aria-label="Chapters">
+      <ol>
+        <li><a href="#decoder"><b>01</b>Tyre size</a></li>
+        <li><a href="#pcd"><b>02</b>PCD</a></li>
+        <li><a href="#offset"><b>03</b>Offset</a></li>
+        <li><a href="#bore"><b>04</b>Centre bore</a></li>
+        <li><a href="#plus"><b>05</b>Plus-sizing</a></li>
+        <li><a href="#ratings"><b>06</b>Load &amp; speed</a></li>
+        <li><a href="#wear"><b>07</b>Tyre wear</a></li>
+      </ol>
+      <div class="g-toc-bar"><span id="tocBar"></span></div>
+    </nav>
+
+    <div class="g-chapters">
+      <!-- 01 -->
+      <section class="g-ch" id="decoder" aria-labelledby="h-dec">
+        <span class="eyebrow"><span class="num">01</span> Tyre size decoder</span>
+        <h2 class="h2 split" id="h-dec">Read the sidewall</h2>
+        <p class="lead">Hover or tap each number. The cross-section redraws to your size, to scale.</p>
+        <div class="g-sidewall" id="swRow" role="group" aria-label="Tyre size parts"></div>
+        <div class="g-tip" id="swTip" aria-live="polite">Hover a number to see what it means.</div>
+        <div class="g-dec-grid">
+          <figure class="g-fig"><svg id="decSvg" viewBox="0 0 520 360" role="img" aria-label="Tyre and wheel cross-section"></svg><figcaption class="small muted">Cross-section, to scale</figcaption></figure>
+          <div class="spec-grid" id="decSpecs"></div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="g-ch" id="pcd" aria-labelledby="h-pcd">
+        <span class="eyebrow"><span class="num">02</span> Pitch circle diameter</span>
+        <h2 class="h2 split" id="h-pcd">PCD must match exactly</h2>
+        <p class="lead">PCD is the number of wheel bolts × the diameter of the circle they sit on. 5x112 means five bolts on a 112 mm circle. Close isn’t good enough — a 5x114.3 wheel will not safely bolt to a 5x112 hub.</p>
+        <div class="g-two">
+          <figure class="g-fig g-pcd-fig"><svg id="pcdSvg" viewBox="0 0 360 360" role="img" aria-label="Bolt pattern diagram"></svg></figure>
+          <div>
+            <div class="label mb-2">Bolts</div>
+            <div class="seg" role="group" aria-label="Number of bolts" id="pcdN"><button type="button" data-n="4">4</button><button type="button" data-n="5" aria-pressed="true">5</button><button type="button" data-n="6">6</button></div>
+            <div class="label mt-3 mb-2">Circle diameter</div>
+            <div class="flex flex-wrap" id="pcdD"></div>
+            <div class="g-callout mt-3" id="pcdOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="g-ch" id="offset" aria-labelledby="h-off">
+        <span class="eyebrow"><span class="num">03</span> Offset (ET)</span>
+        <h2 class="h2 split" id="h-off">Poke, flush or tuck</h2>
+        <p class="lead">Offset is how far the mounting face sits from the wheel’s centreline, in mm. Drag the sliders — lower ET pushes the wheel out to the arch, higher pulls it in towards the struts.</p>
+        <figure class="g-fig g-off-fig"><svg id="offSvg" viewBox="0 0 640 340" role="img" aria-label="Offset diagram"></svg></figure>
+        <div class="g-off-ctl">
+          <div class="vz-ctl"><div class="flex between"><span>Offset</span><b class="mono" id="etVal" data-scrub data-target="#et">ET35</b></div><input class="range" type="range" id="et" min="-10" max="60" value="35" aria-label="Offset in millimetres"></div>
+          <div class="vz-ctl"><div class="flex between"><span>Width</span><b class="mono" id="wVal" data-scrub data-target="#ow">8.5J</b></div><input class="range" type="range" id="ow" min="6" max="12" step="0.5" value="8.5" aria-label="Wheel width in inches"></div>
+          <div class="g-callout" id="offOut"></div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="g-ch" id="bore" aria-labelledby="h-bore">
+        <span class="eyebrow"><span class="num">04</span> Centre bore</span>
+        <h2 class="h2 split" id="h-bore">Hub-centric rings</h2>
+        <p class="lead">The centre bore is the big hole in the middle of the wheel. It must be equal to or bigger than your hub. Aftermarket wheels are bored large (often 73.1 mm) and we fit a hub-centric ring so the wheel centres on the hub, not the bolts — no vibration at speed.</p>
+        <div class="g-two">
+          <figure class="g-fig"><svg id="boreSvg" viewBox="0 0 360 360" role="img" aria-label="Centre bore and hub ring diagram"></svg></figure>
+          <div>
+            <div class="field"><label for="hubB">Your car’s hub</label><select class="select" id="hubB"><option value="57.1">57.1 mm — VW, Audi, Skoda, Seat</option><option value="66.6" selected>66.6 mm — Mercedes, BMW G-series, Audi (B8+)</option><option value="72.6">72.6 mm — BMW E/F-series, Land Rover</option><option value="64.1">64.1 mm — Honda</option><option value="60.1">60.1 mm — Toyota cars</option><option value="66.1">66.1 mm — Nissan</option><option value="93.1">93.1 mm — Ford Ranger</option><option value="106.1">106.1 mm — Toyota Hilux / Fortuner</option></select></div>
+            <div class="field mt-2"><label for="whlB">Wheel centre bore</label><select class="select" id="whlB"><option>57.1</option><option>66.6</option><option>72.6</option><option selected>73.1</option><option>74.1</option><option>106.1</option><option>110.1</option></select></div>
+            <div class="g-callout mt-3" id="boreOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="g-ch" id="plus" aria-labelledby="h-plus">
+        <span class="eyebrow"><span class="num">05</span> Plus-sizing</span>
+        <h2 class="h2 split" id="h-plus">Bigger wheels, same speedo</h2>
+        <p class="lead">Go up an inch in wheel, down in sidewall. Keep the overall diameter within about ±2.5% and your speedo, ABS and gearing stay happy.</p>
+        <div class="g-plus-in"><div class="field"><label for="plusBase">Factory size</label><input class="input mono" id="plusBase" value="225/45 R17"></div><button class="btn btn-dark" id="useCar" type="button">Use my car</button></div>
+        <div class="g-plus" id="plusOut"></div>
+      </section>
+
+      <!-- 06 -->
+      <section class="g-ch" id="ratings" aria-labelledby="h-rat">
+        <span class="eyebrow"><span class="num">06</span> Load &amp; speed</span>
+        <h2 class="h2 split" id="h-rat">The small print that matters</h2>
+        <p class="lead">Your new tyres must match or beat the factory load index and speed rating. Drag to look up any load index.</p>
+        <div class="g-load">
+          <div class="g-load-dial"><b id="liKg">710 kg</b><span>per tyre · <b id="liCar">2 840 kg</b> for four</span></div>
+          <div class="vz-ctl"><div class="flex between"><span>Load index</span><b class="mono" id="liVal" data-scrub data-target="#li">96</b></div><input class="range" type="range" id="li" min="70" max="125" value="96" aria-label="Load index"></div>
+        </div>
+        <div class="g-speed" id="speedRow" data-stagger></div>
+      </section>
+
+      <!-- 07 -->
+      <section class="g-ch" id="wear" aria-labelledby="h-wear">
+        <span class="eyebrow"><span class="num">07</span> Diagnose it</span>
+        <h2 class="h2 split" id="h-wear">Irregular tyre wear</h2>
+        <p class="lead">Your tread tells a story. Tap the pattern that matches your tyres.</p>
+        <div class="g-wear" id="wearGrid" role="list"></div>
+        <div class="g-wear-detail" id="wearDetail" aria-live="polite"></div>
+      </section>
+
+      <section class="g-end" data-reveal>
+        <h2 class="h3">Still not sure what fits?</h2>
+        <p>Tell Ask Freakz your car and it pulls the exact sizes, PCD and offsets — or bring it in and we’ll measure.</p>
+        <div class="flex flex-wrap"><button class="btn btn-primary" type="button" data-open-ai="What fits my car?">Ask Freakz</button><a class="btn btn-ghost" href="cars.html">Browse cars A–Z</a><a class="btn btn-ghost" href="book.html">Book a fitment</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/tools-fx.js" defer></script>
+<script src="assets/js/pages/diagrams.js" defer></script>
+<script src="assets/js/pages/guide.js" defer></script>
+</body>
+</html>

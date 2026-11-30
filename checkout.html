@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout — Wheel Freakz</title>
+<meta name="description" content="Check out in four quick steps: your details, a fitment slot in our Randburg bays or collection, how you'll pay, and confirm.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Checkout — Wheel Freakz">
+<meta property="og:description" content="Check out in four quick steps: your details, a fitment slot in our Randburg bays or collection, how you'll pay, and confirm.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/checkout.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/commerce.css">
+<style>
+.page-checkout { background: var(--bg-2); }
+.page-checkout .co { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(20px, 3vw, 40px); align-items: start; padding-bottom: var(--sec-y); }
+@media (max-width: 1000px) { .page-checkout .co { grid-template-columns: 1fr; } .page-checkout .co aside { order: -1; } }
+.page-checkout .track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 6px; }
+.page-checkout .track button { text-align: left; display: grid; gap: 2px; padding: 0; color: var(--text-3); }
+.page-checkout .track button b { font-family: var(--f-mono); color: inherit; font-size: .8rem; }
+.page-checkout .track button span { font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .92rem; }
+.page-checkout .track button.on { color: var(--text); }
+.page-checkout .track button.done b::after { content: " ✓"; color: var(--ok); }
+.page-checkout .track button:disabled { cursor: default; }
+.page-checkout .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(22px, 3.4vw, 44px); min-height: 420px; position: relative; overflow: hidden; }
+.page-checkout .step { display: none; }
+.page-checkout .step.on { display: block; animation: coIn .55s cubic-bezier(.22,1,.36,1); }
+@keyframes coIn { from { opacity: 0; transform: translateX(26px); } }
+.page-checkout .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.page-checkout .pay { display: grid; gap: 12px; }
+.page-checkout .pay .opt { grid-template-columns: 46px 1fr; align-items: center; column-gap: 16px; }
+.page-checkout .pay .opt .oi { grid-row: span 2; }
+.page-checkout .mini-items { display: grid; gap: 10px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.page-checkout .mini { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; font-size: .88rem; }
+.page-checkout .mini .cm-thumb { width: 56px; border-radius: 12px; }
+.page-checkout .mini strong { color: var(--text); display: block; line-height: 1.25; }
+.page-checkout .mini .q { position: absolute; }
+.page-checkout .err { color: var(--red-ink); font-size: .85rem; font-weight: 700; min-height: 1.2em; }
+.page-checkout .input.bad { border-color: var(--red); }
+.page-checkout .done-wrap { text-align: center; padding: 10px 0; }
+.page-checkout .done-wrap .ref { font-family: var(--f-mono); font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--text); letter-spacing: .04em; }
+.page-checkout .review dl { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; margin: 0; }
+.page-checkout .review dt { font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .82rem; color: var(--text-3); }
+.page-checkout .review dd { margin: 0; color: var(--text); font-weight: 600; }
+@media (max-width: 560px) { .page-checkout .review dl { grid-template-columns: 1fr; } .page-checkout .track span { font-size: .78rem; } }
+</style>
+</head>
+<body class="page-checkout">
+<div id="wf-header" data-solid="1"></div>
+<main id="main">
+  <div class="container">
+    <section class="cm-hero" style="padding-bottom:10px">
+      <span class="eyebrow"><span class="num">02</span> Checkout</span>
+      <h1 class="h2 split">Four steps to the bay</h1>
+      <div class="track" id="track" role="list">
+        <button role="listitem" data-go="0" class="on"><b>01</b><span>Details</span></button>
+        <button role="listitem" data-go="1" disabled><b>02</b><span>Fit or collect</span></button>
+        <button role="listitem" data-go="2" disabled><b>03</b><span>Payment</span></button>
+        <button role="listitem" data-go="3" disabled><b>04</b><span>Confirm</span></button>
+      </div>
+      <div class="tread-progress" aria-hidden="true"><div class="bar-under" id="pg2"></div><div class="bar" id="pg"></div></div>
+    </section>
+    <div class="co" id="co"></div>
+  </div>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/commerce.js" defer></script>
+<script src="assets/js/pages/checkout.js" defer></script>
+</body>
+</html>

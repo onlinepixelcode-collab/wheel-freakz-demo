@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suspension — Lowering Springs, Coilovers & Shocks | Wheel Freakz</title>
+<meta name="description" content="Lowering springs, coilovers and shocks from H&R, KW, JOM and FK, fitted and set up by Wheel Freakz in Randburg. Preview your stance with our ride-height slider.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Suspension — Lowering Springs, Coilovers &amp; Shocks | Wheel Freakz">
+<meta property="og:description" content="Lowering springs, coilovers and shocks from H&R, KW, JOM and FK, fitted and set up by Wheel Freakz in Randburg. Preview your stance with our ride-height slider.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/suspension.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/suspension.css">
+</head>
+<body class="page-suspension">
+<div id="wf-header"></div>
+<main id="main">
+  <section class="su-hero" aria-labelledby="su-h">
+    <div class="container container-wide su-hero-head">
+      <div>
+        <span class="eyebrow"><span class="num">H&amp;R · KW · JOM · FK</span> Suspension specialist</span>
+        <h1 class="display split" id="su-h">Set your<br><span class="outline-text">stance.</span></h1>
+      </div>
+      <p class="lead">Drag the slider. This is a real VW Jetta 3 we fitted on coilovers — raise it back to factory height and feel the difference a drop makes.</p>
+    </div>
+    <div class="container container-wide">
+      <div class="su-stage" id="su-stage">
+        <canvas id="su-canvas" role="img" aria-label="VW Jetta 3 side profile, ride height preview"></canvas>
+        <div class="su-readout" aria-live="polite"><div><span class="label">Setup</span><b id="su-setup">Coilovers</b></div><div><span class="label">Drop vs stock</span><b class="mono" id="su-drop">−55 mm</b></div><div><span class="label">Arch gap</span><b class="mono" id="su-gap">tucked</b></div></div>
+        <div class="su-gauge" aria-hidden="true"><i id="su-needle"></i></div>
+      </div>
+      <div class="su-control">
+        <input type="range" class="range su-range" id="su-range" min="0" max="100" value="100" step="1" aria-label="Ride height: from stock to coilovers" aria-valuetext="Coilovers, 55 mm lower than stock">
+        <div class="su-ticks"><button data-v="0">Stock</button><button data-v="55">Lowering springs</button><button data-v="100">Coilovers</button></div>
+        <p class="demo-note mt-2">Visual preview from a real photo — actual drop depends on your car and kit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="su-kits-h">
+    <div class="container container-wide">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">01</span> Kits we fit</span><h2 class="h2" id="su-kits-h">Springs, coilovers & shocks</h2></div>
+        <div class="seg" role="group" aria-label="Filter kits" id="su-filter"><button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="springs">Springs</button><button aria-pressed="false" data-k="coilovers">Coilovers</button><button aria-pressed="false" data-k="shocks">Shocks</button></div>
+      </div>
+      <div class="su-kits" id="su-kits"></div>
+    </div>
+  </section>
+
+  <section class="section section-ink su-match" aria-labelledby="su-match-h">
+    <div class="container container-wide su-match-grid">
+      <div>
+        <span class="eyebrow" style="color:#A7ABB2"><span class="num">02</span> Springs vs coilovers vs shocks</span>
+        <h2 class="h2" id="su-match-h">What matters to you?</h2>
+        <p class="lead" style="color:#A7ABB2">Move the sliders — we’ll point you to the right setup.</p>
+        <div class="su-sliders">
+          <label class="su-sl"><span>Budget</span><input type="range" class="range" min="0" max="10" value="4" data-f="budget"><em data-o="budget">Mid</em></label>
+          <label class="su-sl"><span>Daily comfort</span><input type="range" class="range" min="0" max="10" value="7" data-f="comfort"><em data-o="comfort">High</em></label>
+          <label class="su-sl"><span>How low</span><input type="range" class="range" min="0" max="10" value="5" data-f="low"><em data-o="low">Noticeable</em></label>
+          <label class="su-sl"><span>Adjustability</span><input type="range" class="range" min="0" max="10" value="3" data-f="adjust"><em data-o="adjust">Set & forget</em></label>
+        </div>
+      </div>
+      <div class="su-types" id="su-types">
+        <article class="su-type" data-t="springs"><div class="su-type-h"><span class="ic" data-icon="spring"></span><h3>Lowering springs</h3><span class="su-score mono" data-s="springs">0%</span></div><p>Shorter, stiffer springs on your existing shocks. 30–50 mm drop, best value, comfortable.</p><ul><li>Fixed drop</li><li>Keeps OEM shocks (if healthy)</li><li>From the most affordable</li></ul></article>
+        <article class="su-type" data-t="coilovers"><div class="su-type-h"><span class="ic" data-icon="shock"></span><h3>Coilovers</h3><span class="su-score mono" data-s="coilovers">0%</span></div><p>Complete spring-and-damper units with threaded bodies. Set your exact height — and damping on higher-end kits.</p><ul><li>25–75 mm adjustable</li><li>Corner-by-corner setup</li><li>The stance favourite</li></ul></article>
+        <article class="su-type" data-t="shocks"><div class="su-type-h"><span class="ic" data-icon="gauge"></span><h3>Shocks</h3><span class="su-score mono" data-s="shocks">0%</span></div><p>New dampers at stock height. Fixes bouncing, wallowing and uneven tyre wear.</p><ul><li>Stock height</li><li>Restores control</li><li>Pairs with springs</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section su-diagram-sec" aria-labelledby="su-diag-h">
+    <div class="container container-wide su-diag-grid">
+      <div class="su-diag-copy">
+        <span class="eyebrow"><span class="num">03</span> Anatomy of a corner</span>
+        <h2 class="h2" id="su-diag-h">What we change</h2>
+        <p class="lead">Tap a part to see what it does and what we upgrade.</p>
+        <div class="su-part" id="su-part" aria-live="polite"></div>
+        <div class="flex flex-wrap mt-3" id="su-part-list"></div>
+      </div>
+      <div class="su-diag-wrap"><svg class="su-diag" id="su-diag" viewBox="0 0 520 620" role="img" aria-label="Front suspension corner diagram"></svg></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="su-low-h">
+    <div class="container container-wide">
+      <div class="sec-head"><div><span class="eyebrow"><span class="num">04</span> Dropped at the shop</span><h2 class="h2" id="su-low-h">Lowered right</h2></div><a class="link-arrow" href="build-wall.html">All builds <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="su-builds" id="su-builds" data-stagger></div>
+    </div>
+  </section>
+
+  <section class="section su-cta">
+    <div class="container container-wide su-cta-in" data-reveal>
+      <div><h2 class="h2">Ready to drop it?</h2><p class="lead mb-0">Install, height setup, re-torque and road test. Book a suspension slot or ask Ask Freakz what suits your car.</p></div>
+      <div class="flex flex-wrap"><a class="btn btn-primary btn-lg" href="book.html?service=suspension" data-magnetic>Book suspension</a><button class="btn btn-ghost btn-lg" data-open-ai="What suspension should I get for my car? I want it lower but still comfortable.">Ask Freakz</button></div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/svc-fx.js" defer></script>
+<script src="assets/js/pages/suspension.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualise On My Car — Wheel Freakz</title>
+<meta name="description" content="Upload a side photo of your car and try real Wheel Freakz wheels that actually fit — sized, lowered and ready to book.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Visualise On My Car — Wheel Freakz">
+<meta property="og:description" content="Upload a side photo of your car and try real Wheel Freakz wheels that actually fit — sized, lowered and ready to book.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/visualise.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/visualise.css">
+</head>
+<body class="page-visualise">
+<div id="wf-header"></div>
+<main id="main">
+
+  <section class="vz-hero">
+    <div class="container container-wide vz-hero-grid">
+      <div>
+        <nav class="crumbs small" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Visualise On My Car</span></nav>
+        <span class="eyebrow"><span class="num">AR</span> Photo try-on</span>
+        <h1 class="display split">See it on <span class="outline-text">your</span> car.</h1>
+        <p class="lead mt-3" data-reveal>Shoot a side photo, and we drop real Wheel Freakz wheels onto it — only the ones that actually fit your car. Size them up, drop the ride height, then book the set.</p>
+        <ol class="vz-steps" data-stagger aria-label="How it works">
+          <li><b>01</b><span>Photo</span></li><li><b>02</b><span>Wheels found</span></li><li><b>03</b><span>Pick a fit</span></li><li><b>04</b><span>Tune &amp; book</span></li>
+        </ol>
+      </div>
+      <div class="vz-hero-ill" aria-hidden="true" data-reveal="scale">
+        <div class="vz-ill-frame">
+          <img src="assets/img/builds/m135i-blue-side-sm.jpg" alt="" class="vz-ill-car">
+          <span class="vz-ring r1"></span><span class="vz-ring r2"></span>
+          <span class="vz-guide-l"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vz-app" id="app" aria-label="Wheel try-on">
+    <div class="container container-wide">
+      <div class="vz-progress">
+        <div class="stepper-head"><span class="step-count">Step <b id="stepNum">01</b> of 04</span><span class="small muted" id="stepHint">Add a side photo of your car</span></div>
+        <div class="tread-progress" aria-hidden="true"><span class="bar-under" id="pbU"></span><span class="bar" id="pb"></span></div>
+      </div>
+
+      <div class="vz-layout">
+        <!-- STAGE -->
+        <div class="vz-stage-wrap">
+          <div class="vz-stage" id="stage">
+            <div class="vz-drop" id="drop">
+              <div class="vz-drop-inner">
+                <div class="vz-cam">
+                  <svg viewBox="0 0 240 120" aria-hidden="true"><path d="M22 84c6-22 26-34 56-38l28-18c10-6 22-8 34-8h28c14 0 26 6 34 18l10 14c14 2 24 10 26 24v8H22z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/><circle cx="66" cy="90" r="18" fill="none" stroke="var(--red)" stroke-width="4"/><circle cx="182" cy="90" r="18" fill="none" stroke="var(--red)" stroke-width="4"/></svg>
+                </div>
+                <h2 class="h3">Drop a side photo here</h2>
+                <p class="small">Stand side-on, whole car in frame, both wheels visible. Phone at wheel height works best.</p>
+                <div class="flex flex-wrap" style="justify-content:center">
+                  <label class="btn btn-primary" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg> Take or upload photo</label>
+                  <input type="file" id="file" accept="image/*" capture="environment" class="sr-only">
+                </div>
+                <p class="tiny muted mt-2">Your photo stays on your device — nothing is uploaded.</p>
+              </div>
+            </div>
+            <canvas id="cv" aria-label="Your car with the selected wheels" role="img" hidden></canvas>
+            <div class="vz-handles" id="handles" hidden></div>
+            <div class="vz-ba" id="ba" hidden><input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after slider"><span class="vz-ba-line" id="baLine"><i>Before</i><i>After</i></span></div>
+            <div class="vz-badge" id="carBadge" hidden></div>
+            <div class="vz-scan" id="scan" hidden><span></span><b>Finding your wheels…</b></div>
+          </div>
+          <p class="vz-disclaimer small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg> Digital preview — confirm fitment with our team.</p>
+
+          <div class="vz-samples" id="samples">
+            <span class="label">No photo handy? Try a real car from our bays</span>
+            <div class="vz-sample-row" id="sampleRow"></div>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <aside class="vz-rail" id="rail" aria-label="Try-on controls">
+          <div class="vz-panel" id="pCar">
+            <div class="label mb-2">Your car</div>
+            <div id="carLine" class="vz-carline"></div>
+            <button class="btn btn-ghost btn-sm mt-2" id="pickCar" type="button">Change car</button>
+          </div>
+
+          <div class="vz-panel" id="pWheels">
+            <div class="flex between"><div class="label">Wheels that fit</div><span class="badge" id="fitCount">—</span></div>
+            <div class="vz-filter seg mt-2" role="group" aria-label="Filter by style" id="lookSeg"></div>
+            <div class="vz-wheels" id="wheelList" role="listbox" aria-label="Pick a wheel"></div>
+          </div>
+
+          <div class="vz-panel" id="pTune">
+            <div class="label mb-2">Tune the look</div>
+            <div class="vz-ctl"><div class="flex between"><span>Wheel size</span><b class="mono" id="sizeVal" data-scrub data-target="#size">19"</b></div><input class="range" type="range" id="size" min="18" max="23" step="1" value="19" aria-label="Wheel diameter"></div>
+            <div class="vz-ctl"><div class="flex between"><span>Ride height</span><b class="mono" id="rideVal">Stock</b></div><input class="range" type="range" id="ride" min="0" max="2" step="1" value="0" aria-label="Ride height"><div class="vz-ticks"><span>Stock</span><span>Springs −35 mm</span><span>Coilovers −60 mm</span></div></div>
+            <div class="vz-ctl"><div class="flex between"><span>Wheel position</span></div><div class="seg" role="group" aria-label="Fine-tune mode"><button type="button" aria-pressed="false" id="editBtn">Fine-tune circles</button><button type="button" aria-pressed="false" id="baBtn">Before / after</button></div></div>
+          </div>
+
+          <div class="vz-panel vz-actions" id="pAct">
+            <div class="vz-price"><span class="small muted">Set of 4 · demo pricing</span><b class="price" id="priceVal">—</b></div>
+            <a class="btn btn-primary btn-block" id="bookBtn" href="book.html">Book fitment for this set</a>
+            <div class="vz-act-row">
+              <button class="btn btn-ghost btn-sm" id="saveBtn" type="button">Save to Garage</button>
+              <button class="btn btn-ghost btn-sm" id="shareBtn" type="button">Share image</button>
+              <button class="btn btn-ghost btn-sm" id="cmpBtn" type="button">Compare two</button>
+              <button class="btn btn-ghost btn-sm" id="newBtn" type="button">New photo</button>
+            </div>
+            <p class="tiny muted mt-2" id="xrNote" hidden>Your phone supports live AR — tap <b>Take photo</b> and hold it side-on for the most accurate preview.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="vz-compare" id="compare" hidden>
+        <div class="sec-head"><div><span class="eyebrow">Side by side</span><h2 class="h3">Which one is you?</h2></div><button class="btn btn-ghost btn-sm" id="cmpClose" type="button">Close compare</button></div>
+        <div class="vz-cmp-grid">
+          <figure><canvas id="cvA"></canvas><figcaption id="capA"></figcaption></figure>
+          <figure><canvas id="cvB"></canvas><figcaption id="capB"></figcaption><label class="small">Second wheel <select class="select" id="selB"></select></label></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt vz-how">
+    <div class="container">
+      <div class="sec-head"><div><span class="eyebrow">Shoot it right</span><h2 class="h2 split">Three rules for a <span class="red">perfect</span> preview</h2></div></div>
+      <div class="grid g-3" data-stagger>
+        <article class="card vz-rule" data-tilt><span class="pill-num">1</span><h3 class="h4 mt-2">Side-on, wheel height</h3><p>Crouch so the phone is level with the centre caps. Angled shots stretch the wheels into ovals.</p></article>
+        <article class="card vz-rule" data-tilt><span class="pill-num">2</span><h3 class="h4 mt-2">Whole car in frame</h3><p>Bumper to bumper with a little space around — both wheels must be visible for auto-detect.</p></article>
+        <article class="card vz-rule" data-tilt><span class="pill-num">3</span><h3 class="h4 mt-2">Even light</h3><p>Shade or overcast is best. Harsh sun makes the arches too dark to find the tyres.</p></article>
+      </div>
+      <div class="vz-cta mt-5" data-reveal>
+        <div><h3 class="h3">Rather see it in the metal?</h3><p class="mb-0">300+ styles on the wall at 65 Beyers Naudé Drive, Randburg.</p></div>
+        <div class="flex flex-wrap"><a class="btn btn-dark" href="build.html">Build your set in 3D</a><a class="btn btn-ghost" href="contact.html">Get directions</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/tools-fx.js" defer></script>
+<script src="assets/js/pages/visualise.js" defer></script>
+</body>
+</html>

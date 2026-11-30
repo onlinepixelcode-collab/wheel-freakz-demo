@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Dashboard (demo) | Wheel Freakz</title>
+<meta name="description" content="Wheel Freakz staff dashboard demo: bookings, bays, stock, fitment data, quotes, leads and reports.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Admin Dashboard (demo) | Wheel Freakz">
+<meta property="og:description" content="Wheel Freakz staff dashboard demo: bookings, bays, stock, fitment data, quotes, leads and reports.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/admin.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/content.css">
+<meta name="robots" content="noindex">
+</head>
+<body class="page-admin">
+<div id="wf-header"></div>
+<main id="main">
+
+<section class="section" style="padding-top:clamp(30px,4vw,56px)">
+  <div class="container container-wide">
+    <div class="ad-top">
+      <div><span class="eyebrow">Staff dashboard · demo</span><h1 class="h1">Workshop control.</h1></div>
+      <div class="flex flex-wrap"><span class="badge badge-demo">Demo data marked “demo”</span><input class="input" type="date" id="ad-date" aria-label="Day" style="width:auto"></div>
+    </div>
+    <div class="ad-kpis" id="ad-kpis" data-stagger></div>
+    <div class="tabs ad-tabs" role="tablist" aria-label="Dashboard sections">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-cal" id="a1"><span class="n">01</span>Bookings &amp; bays</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-prod" id="a2" tabindex="-1"><span class="n">02</span>Products &amp; stock</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-fit" id="a3" tabindex="-1"><span class="n">03</span>Fitment data</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-leads" id="a4" tabindex="-1"><span class="n">04</span>Quotes &amp; leads</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-cust" id="a5" tabindex="-1"><span class="n">05</span>Customers</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-rep" id="a6" tabindex="-1"><span class="n">06</span>Reports</button>
+    </div>
+    <div id="p-cal" role="tabpanel" aria-labelledby="a1"></div>
+    <div id="p-prod" role="tabpanel" aria-labelledby="a2" hidden></div>
+    <div id="p-fit" role="tabpanel" aria-labelledby="a3" hidden></div>
+    <div id="p-leads" role="tabpanel" aria-labelledby="a4" hidden></div>
+    <div id="p-cust" role="tabpanel" aria-labelledby="a5" hidden></div>
+    <div id="p-rep" role="tabpanel" aria-labelledby="a6" hidden></div>
+  </div>
+</section>
+
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/content-fx.js" defer></script>
+<script src="assets/js/pages/admin.js" defer></script>
+</body>
+</html>

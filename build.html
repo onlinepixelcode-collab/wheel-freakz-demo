@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="light" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Your Set — 3D Wheel Configurator — Wheel Freakz</title>
+<meta name="description" content="Build your wheel and tyre set in real-time 3D: real Wheel Freakz wheels, sizes checked against your car, tyres, extras and a live price for the full set of four.">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="wf-base" content="">
+<link rel="icon" href="assets/brand/mark.png">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Freakz">
+<meta property="og:title" content="Build Your Set — 3D Wheel Configurator — Wheel Freakz">
+<meta property="og:description" content="Build your wheel and tyre set in real-time 3D: real Wheel Freakz wheels, sizes checked against your car, tyres, extras and a live price for the full set of four.">
+<meta property="og:url" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/build.html">
+<meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/brand/mark.png">
+<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages/build.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body class="page-build">
+<div id="wf-header" data-solid="1"></div>
+<main id="main">
+  <section class="cfg" id="cfg" aria-label="3D wheel configurator">
+    <div class="cfg-stage">
+      <div class="cfg-giant" aria-hidden="true" id="giant">BUILD</div>
+      <div class="wheel-stage" id="stage" aria-label="3D wheel preview. Drag to spin, scroll or pinch to zoom." role="img">
+        <div class="poster studio"><div class="ped" aria-hidden="true"><i></i></div><img id="poster" src="assets/img/wheels/cut/w14.png" alt=""></div>
+      </div>
+      <div class="cfg-top" role="toolbar" aria-label="Configurator actions">
+        <button class="cfg-act" id="aCompare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M16 16h5M3 16h5M16 8h5"/></svg><span>Compare</span></button>
+        <button class="cfg-act" id="aGarage" type="button" data-open-garage><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 16v-3.5l2-5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.4l2 5V16"/><path d="M3 16h18v3H3z"/></svg><span>Garage</span></button>
+        <a class="cfg-act" id="aBook" href="book.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Book</span></a>
+        <button class="cfg-act" id="aSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Save</span></button>
+        <a class="cfg-act" id="aTry" href="visualise.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Try on car</span></a>
+        <button class="cfg-act" id="aFull" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+      </div>
+      <div class="cfg-views">
+        <div class="seg" role="group" aria-label="Camera view">
+          <button type="button" aria-pressed="true" data-view="front">Front</button>
+          <button type="button" aria-pressed="false" data-view="three-quarter">¾</button>
+          <button type="button" aria-pressed="false" data-view="side">Side</button>
+        </div>
+        <button class="chip" type="button" id="explodeBtn" aria-pressed="false">Explode</button>
+        <button class="chip" type="button" id="spinBtn" aria-pressed="false">Spin</button>
+      </div>
+      <div class="cfg-meta">
+        <span class="wall" id="metaName">Rally Mesh</span>
+        <span class="mono small" id="metaSpec">19×8.5 ET35</span>
+        <span id="fitBadge"></span>
+      </div>
+      <div class="wheel-labels" id="labels" aria-hidden="true"></div>
+      <p class="cfg-hint small" aria-hidden="true">Drag to spin · scroll to zoom</p>
+    </div>
+
+    <aside class="cfg-panel" aria-label="Build steps">
+      <div class="cfg-panel-head">
+        <div class="stepper-head"><span class="step-count">Step <b id="sNum">01</b> of 05</span><span class="small muted" id="sName">Design</span></div>
+        <div class="tread-progress" aria-hidden="true"><span class="bar" id="sBar" style="width:20%"></span></div>
+        <div class="cfg-steps" role="tablist" aria-label="Steps">
+          <button role="tab" aria-selected="true" data-step="0">Design</button>
+          <button role="tab" aria-selected="false" data-step="1">Size</button>
+          <button role="tab" aria-selected="false" data-step="2">Finish</button>
+          <button role="tab" aria-selected="false" data-step="3">Tyre</button>
+          <button role="tab" aria-selected="false" data-step="4">Extras</button>
+        </div>
+      </div>
+      <div class="cfg-body" id="body"></div>
+      <div class="cfg-foot">
+        <div class="cfg-price"><div><span class="small muted">Set of 4 · demo pricing</span><b class="price" id="price">—</b></div><div class="small muted" id="priceBreak"></div></div>
+        <div class="cfg-foot-btns">
+          <button class="btn btn-ghost" id="prevBtn" type="button">Back</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" data-magnetic>Next: Size</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section cfg-after">
+    <div class="container">
+      <div class="grid g-3" data-stagger>
+        <div class="card" data-tilt><span class="eyebrow"><span class="num">01</span> Real wheels</span><h3 class="h4">Photographed in our store</h3><p class="mb-0">In-store designs are the actual wheels on our wall in Randburg, mapped onto a 3D tyre, brake and caliper — not a lookalike.</p></div>
+        <div class="card" data-tilt><span class="eyebrow"><span class="num">02</span> Fit-checked</span><h3 class="h4">Against your car</h3><p class="mb-0">Every size is checked for PCD, centre bore, diameter, width and offset against the car in your Garage.</p></div>
+        <div class="card" data-tilt><span class="eyebrow"><span class="num">03</span> Fitted &amp; balanced</span><h3 class="h4">One booking</h3><p class="mb-0">Book the set and our team fits, balances and torque-checks it — hub-centric rings included with wheel sets.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="wf-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/vehicles.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/fitment.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/pages/tools-fx.js" defer></script>
+<script type="module" src="assets/js/pages/build.js"></script>
+</body>
+</html>
