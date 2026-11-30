@@ -1600,3 +1600,14 @@ html { overflow-x: clip; }
   58% { opacity: 1; transform: rotate(90deg); animation-timing-function: cubic-bezier(.7, 0, .84, 0); }
   100% { opacity: 0; transform: translateY(42vh) scale(.8) rotate(420deg); }
 }
+
+/* page transition: no logo; curtain follows the theme (light in light mode, dark in dark mode) */
+.pw-mark, html.vt-page .pw-mark { display: none !important; view-transition-name: none !important; }
+.pw-panel { background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 55%, #e6e8eb 100%); }
+.pw-edge { color: #f3f4f6; }
+.pw-track { background: #c9ccd1; }
+.pw-panel::after { background: linear-gradient(180deg, transparent, rgba(225, 6, 0, .10)); }
+:root[data-theme="dark"] .pw-panel { background: linear-gradient(180deg, #050506 0%, #0B0B0C 55%, #141518 100%); }
+:root[data-theme="dark"] .pw-edge { color: #0B0B0C; }
+:root[data-theme="dark"] .pw-track { background: #1c1d21; }
+:root[data-theme="dark"] .pw-panel::after { background: linear-gradient(180deg, transparent, rgba(225, 6, 0, .16)); }
