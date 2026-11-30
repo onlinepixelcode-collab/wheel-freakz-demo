@@ -1326,7 +1326,9 @@
     let w = document.querySelector('.page-wipe'); if (w) return w;
     let seg = ''; for (let i = 0; i < 70; i++) seg += treadSeg(i * 24);
     w = document.createElement('div'); w.className = 'page-wipe'; w.setAttribute('aria-hidden', 'true');
-    w.innerHTML = `<div class="pw-panel"><div class="pw-edge"><svg viewBox="0 0 26 ${70 * 24}" fill="currentColor" aria-hidden="true"><g transform="translate(26 0) rotate(90)">${seg}</g></svg></div></div><img class="pw-mark" src="${BASE}assets/brand/mark.png" alt="" width="72" height="72" decoding="sync">`;
+    /* vertical tyre-track tile (shoulders left/right, tread running top -> bottom) for the two tracks on the curtain */
+    const tile = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24' fill='black'><g transform='translate(26 0) rotate(90)'>${treadSeg(0).replace(/"/g, "'")}</g></svg>`;
+    w.innerHTML = `<div class="pw-panel" style="--trk:url(&quot;data:image/svg+xml,${encodeURIComponent(tile)}&quot;)"><i class="pw-track pw-track-l"></i><i class="pw-track pw-track-r"></i><div class="pw-edge"><svg viewBox="0 0 ${70 * 24} 26" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${seg}</svg></div></div><img class="pw-mark" src="${BASE}assets/brand/mark.png" alt="" width="72" height="72" decoding="sync">`;
     (document.body || doc).appendChild(w);
     return w;
   }
@@ -1359,8 +1361,8 @@
     if (CROSS_DOC_VT) return; // the browser runs the transition from the CSS
     if (ss.get('wipe')) {
       ss.set('wipe', ''); w.classList.add('is-on'); enterContent(120);
-      mark.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(38vw) scale(.8) rotate(420deg)' }], { duration: 360, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' });
-      const a = panel.animate([{ transform: 'none' }, { transform: 'translateX(calc(101% + 30px))' }], { duration: 360, easing: EASE, fill: 'forwards' });
+      mark.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(40vh) scale(.8) rotate(420deg)' }], { duration: 360, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' });
+      const a = panel.animate([{ transform: 'none' }, { transform: 'translateY(calc(101% + 30px))' }], { duration: 380, easing: EASE, fill: 'forwards' });
       a.finished.then(reset, () => { });
     }
     document.addEventListener('click', e => {
@@ -1375,7 +1377,7 @@
       navigating = true; ss.set('wipe', '1'); w.classList.add('is-on');
       mark.animate([{ opacity: 0, transform: 'scale(.55) rotate(-300deg)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
       const go = () => { location.href = url.href; };
-      panel.animate([{ transform: 'translateX(-101%)' }, { transform: 'none' }], { duration: 300, easing: EASE, fill: 'forwards' }).finished.then(go, go);
+      panel.animate([{ transform: 'translateY(-101%)' }, { transform: 'none' }], { duration: 320, easing: EASE, fill: 'forwards' }).finished.then(go, go);
     });
   }
 
