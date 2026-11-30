@@ -280,3 +280,16 @@
 .new-card { width: clamp(250px, 24vw, 370px); }
 @media (max-width: 760px) { .new-card { width: 76vw; } .new-flag { font-size: .38em; } }
 @media (max-width: 760px) { .feat-pin { padding-block: var(--sec-y); } }
+
+/* shop-by-category additions */
+.cat-sec .cat-all { margin-top: 14px; display: inline-flex; }
+.cc-shop { display: inline-flex; width: fit-content; margin-top: 6px; padding: 7px 14px; border-radius: var(--pill); background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-weight: 800; font-size: .82rem; letter-spacing: .02em; color: #fff; transition: background .3s, border-color .3s; }
+.cat-card a:hover .cc-shop, .cat-card a:focus-visible .cc-shop { background: var(--red); border-color: var(--red); }
+.cc-feature a::after { background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.55) 100%); }
+.cc-red a { background: var(--red); }
+.cc-ink a { background: #0B0B0C; }
+.cc-feature img.cc-wheel { inset: 8% 10% auto; width: 80%; height: auto; aspect-ratio: 1; object-fit: contain; transform: rotate(-8deg); filter: drop-shadow(0 24px 30px rgba(0,0,0,.45)); }
+.cc-feature a:hover img.cc-wheel { transform: rotate(14deg) scale(1.04); }
+.cc-red .cc-shop { background: #fff; color: var(--red-ink); border-color: #fff; }
+.cc-red a:hover .cc-shop { background: #0B0B0C; color: #fff; border-color: #0B0B0C; }
+.cc-red a:hover .cc-go { background: #0B0B0C; }
