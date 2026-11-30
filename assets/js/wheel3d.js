@@ -849,6 +849,7 @@ export class WheelStage {
       c.autoRotate = !!this.o.autoRotate; c.autoRotateSpeed = this.o.autoRotate || 0;
       c.addEventListener('start', () => { this.userInteracted = true; this.el.classList.add('is-grabbing'); });
       c.addEventListener('end', () => this.el.classList.remove('is-grabbing'));
+      r.domElement.style.touchAction = 'pan-y';   // OrbitControls sets 'none'; keep vertical swipes scrolling the page on phones
     }
     await this.rebuild();
     this.resize();

@@ -1447,7 +1447,17 @@
   function motion() {
     const hasG = !!window.gsap;
     if (window.Lenis && !reduce) {
-      lenis = new window.Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4 });
+      /* let any inner scrollable area (lists, pickers, chat, menus, sliders) scroll natively instead of the page */
+      const innerScroller = node => {
+        for (let el = node; el && el !== document.body && el !== doc; el = el.parentElement) {
+          if (el.hasAttribute && el.hasAttribute('data-lenis-prevent')) return true;
+          const cs = getComputedStyle(el), oy = cs.overflowY, ox = cs.overflowX;
+          if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true;
+          if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 1 && cs.position !== 'fixed') return true;
+        }
+        return false;
+      };
+      lenis = new window.Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4, prevent: innerScroller });
       if (hasG && window.ScrollTrigger) { lenis.on('scroll', window.ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
       else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
       document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1 && !a.dataset.openAi) { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90 }); } } });
