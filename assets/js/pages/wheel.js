@@ -13,7 +13,7 @@ const COATS = [
   { k: 'gloss-black', label: 'Powder coat: Gloss black', add: 3200, tint: '#3a3a3c' },
   { k: 'satin-bronze', label: 'Powder coat: Satin bronze', add: 3200, tint: '#b88a52' },
   { k: 'gunmetal', label: 'Powder coat: Gunmetal', add: 3200, tint: '#7d828b' },
-  { k: 'freakz-red', label: 'Powder coat: Freakz red', add: 3600, tint: '#d8322c' },
+  { k: 'freakz-red', label: 'Powder coat: Freakz red', add: 3600, tint: '#E10600' },
 ];
 const EXTRAS = [
   { k: 'tpms', label: 'TPMS sensors (set of 4)', p: 3450 },
@@ -67,13 +67,12 @@ function renderInfo() {
         : `<b>✗ This size doesn’t fit your ${esc(c.label)}</b><ul>${fit.reasons.filter(r => !r.ok).map(r => `<li>${esc(r.t)}</li>`).join('')}</ul>${(F.wheelFits(w, c).okSizes || []).length ? `<button class="text-link" data-best-size>Switch to a size that fits</button>` : ''}`}
     </div>
     <div class="extras">${EXTRAS.map(e => `<div class="extra-row"><label class="check"><input type="checkbox" data-extra="${e.k}" ${st.extras.has(e.k) ? 'checked' : ''}> ${esc(e.label)}</label><span class="mono">+${money(e.p)}</span></div>`).join('')}</div>
-    <div class="calc-total"><span class="wall" style="color:inherit">Total${st.qty === 4 ? ' · set of 4' : st.qty === 2 ? ' · pair' : ''}</span><span class="price" id="pdp-total" data-v="0">R 0</span></div>
-    <p class="demo-note mt-1 mb-2">Demo pricing · fitting, balancing &amp; hub rings included with sets</p>
+    <div class="calc-total"><span class="wall" style="color:inherit">Estimate${st.qty === 4 ? ' · set of 4' : st.qty === 2 ? ' · pair' : ''}</span><span class="price" id="pdp-total" data-v="0">R 0</span></div>
+    <p class="demo-note mt-1 mb-2">Demo pricing — final quote confirmed by the team · fitting, balancing &amp; hub rings included with sets</p>
     <div class="pdp-actions">
-      <button class="btn btn-primary" id="add-cart" data-magnetic>${icon('cart')} Add to cart</button>
+      <button class="btn btn-primary" id="add-cart" data-magnetic>${icon('quote')} Add to quote</button>
       <a class="btn btn-light" href="book.html?wheel=${w.id}">${icon('calendar')} Book fitment</a>
       <a class="btn btn-ghost" style="color:inherit;border-color:currentColor" href="visualise.html?wheel=${w.id}">${icon('camera')} Try on my car</a>
-      <button class="icon-btn" id="add-quote" aria-label="Add to quote">${icon('tag')}</button>
       <button class="icon-btn ${WF.compare.has(key) ? 'is-on' : ''}" data-compare='${esc(JSON.stringify({ key, type: 'wheel', id: w.id }))}' aria-label="Compare">${icon('compare')}</button>
       <button class="icon-btn ${WF.wish.has(key) ? 'is-on' : ''}" data-wish='${esc(JSON.stringify({ key, type: 'wheel', id: w.id, name: w.brand + ' ' + w.name, price: WF.minPrice(w) * 4, img: w.render }))}' aria-label="Save to wishlist">${icon('heart')}</button>
     </div>`;
@@ -96,14 +95,9 @@ $('#pdp-info').addEventListener('click', e => {
   if (e.target.closest('[data-best-size]')) { const f = F.wheelFits(w, car()); st.size = w.sizes.indexOf(f.okSizes[0].size); renderAll(); return; }
   if (e.target.closest('#add-cart')) {
     const s = w.sizes[st.size]; const coat = COATS.find(o => o.k === st.coat);
-    WF.cart.add({ key: `wheel:${w.id}:${st.size}:${st.coat}:${st.pcd}`, type: 'wheel', id: w.id, name: `${w.brand} ${w.name} ${s.d}×${s.w}J ET${s.et}`, price: s.p + Math.round(coat.add / 4), qty: st.qty, img: w.render, meta: `${st.pcd} · ${coat.k ? coat.label.replace('Powder coat: ', '') : w.colour} · demo pricing` });
-    st.extras.forEach(k => { const x = EXTRAS.find(e => e.k === k); WF.cart.add({ key: 'acc:' + k, type: 'acc', id: k, name: x.label, price: x.p, qty: 1, img: '' }); });
-    WF.toast(`${esc(w.name)} added to cart`, { icon: 'cart', link: 'cart.html', linkText: 'Cart' });
-  }
-  if (e.target.closest('#add-quote')) {
-    const s = w.sizes[st.size];
-    WF.quote.add({ key: `wheel:${w.id}:${st.size}`, type: 'wheel', id: w.id, name: `${w.brand} ${w.name} ${sizeLabel(s)}`, price: total(), qty: 1, meta: `${st.pcd} · qty ${st.qty}` });
-    WF.toast('Added to your quote', { icon: 'tag', link: 'quote.html', linkText: 'Quote' });
+    WF.quote.add({ key: `wheel:${w.id}:${st.size}:${st.coat}:${st.pcd}`, type: 'wheel', id: w.id, name: `${w.brand} ${w.name} ${s.d}×${s.w}J ET${s.et}`, price: s.p + Math.round(coat.add / 4), qty: st.qty, img: w.render, meta: `${st.pcd} · ${coat.k ? coat.label.replace('Powder coat: ', '') : w.colour} · demo pricing` });
+    st.extras.forEach(k => { const x = EXTRAS.find(e => e.k === k); WF.quote.add({ key: 'acc:' + k, type: 'acc', id: k, name: x.label, price: x.p, qty: 1, img: '' }); });
+    WF.toast(`${esc(w.name)} added to your quote`, { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
   }
 });
 
@@ -238,16 +232,16 @@ function renderPkg() {
   $('#pkg-tyres').innerHTML = tiers.map(([tier, t]) => {
     const tp = F.tyrePrice(t, size); const pkgTotal = s.p * 4 + tp * 4;
     return `<div class="pkg-tyre" data-reveal><img src="assets/img/renders/tyre-${t.id}.png" alt="" onerror="this.src='assets/img/renders/tyre-generic.png';this.onerror=null"><div><span class="tier">${tier}</span><strong>${esc(t.brand)} ${esc(t.name)}</strong><span class="small">${esc(size)} · ${money(tp)} each · package ${money(pkgTotal)}</span></div>
-      <button class="btn btn-dark btn-sm" data-pkg='${esc(JSON.stringify({ t: t.id, size, tp }))}'>Add package</button></div>`;
+      <button class="btn btn-dark btn-sm" data-pkg='${esc(JSON.stringify({ t: t.id, size, tp }))}'>Add package to quote</button></div>`;
   }).join('') || `<div class="empty">No tyres in our range for ${esc(size)} — <a class="text-link" href="quote.html">request a quote</a>.</div>`;
   WF.reveal($('#pkg-tyres'));
 }
 $('#pkg-tyres').addEventListener('click', e => {
   const b = e.target.closest('[data-pkg]'); if (!b) return;
   const p = JSON.parse(b.dataset.pkg); const t = D.tyres.find(x => x.id === p.t); const s = w.sizes[st.size];
-  WF.cart.add({ key: `wheel:${w.id}:${st.size}::${st.pcd}`, type: 'wheel', id: w.id, name: `${w.brand} ${w.name} ${s.d}×${s.w}J ET${s.et}`, price: s.p, qty: 4, img: w.render, meta: `${st.pcd} · package` });
-  WF.cart.add({ key: `tyre:${t.id}:${p.size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.size}`, price: p.tp, qty: 4, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Mounted & balanced on your wheels' });
-  WF.toast('Wheel & tyre package added', { icon: 'package', link: 'cart.html', linkText: 'Cart' });
+  WF.quote.add({ key: `wheel:${w.id}:${st.size}::${st.pcd}`, type: 'wheel', id: w.id, name: `${w.brand} ${w.name} ${s.d}×${s.w}J ET${s.et}`, price: s.p, qty: 4, img: w.render, meta: `${st.pcd} · package` });
+  WF.quote.add({ key: `tyre:${t.id}:${p.size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.size}`, price: p.tp, qty: 4, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Mounted & balanced on your wheels' });
+  WF.toast('Wheel & tyre package added to your quote', { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
 });
 
 /* ---------- Related ---------- */

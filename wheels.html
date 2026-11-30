@@ -7,7 +7,7 @@
 <meta name="description" content="Shop mag wheels at Wheel Freakz, Randburg: in-store range and special-order Rotiform, BBS, Work, Vossen, 69 Wheels and Forged SA. Every wheel checked against your car's PCD, centre bore and offset.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="wf-base" content="">
-<link rel="icon" href="assets/brand/mark.png">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wheel Freakz">
@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/brand/mark.png">
-<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>try{var o=JSON.parse(localStorage.getItem('wf_themeOverride')||'null'),h=new Date().getHours(),t=(o&&o.until>Date.now())?o.t:((h>=18||h<6)?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
@@ -28,26 +28,31 @@
 <div id="wf-header"></div>
 <main id="main" class="no-pad">
 
-  <!-- Outline-headline wheel carousel -->
-  <section class="rims-hero" aria-roledescription="carousel" aria-label="Featured wheels">
-    <div class="rh-glow" aria-hidden="true"></div>
-    <div class="rh-meta" aria-live="polite"><b data-rh-count>01</b><span data-rh-total>/ 06</span></div>
-    <div class="rh-word rh-solid" aria-hidden="true">Wheels</div>
-    <div class="rh-stage" id="rh-stage"></div>
-    <div class="rh-word rh-outline" aria-hidden="true">Wheels</div>
-    <h1 class="sr-only">Wheels — in-store range and special-order brands</h1>
-    <div class="rh-info">
-      <span class="wall" data-rh-brand>Wheel Freakz Select</span>
-      <h2 data-rh-name>Apex 10</h2>
-      <p data-rh-desc>300+ wheel styles on the wall in Randburg. Buy a complete set and we fit, balance and torque them in our bays.</p>
-      <a class="link-arrow" href="#" data-rh-link>View wheel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <!-- Showroom wall hero: real wheel cut-outs in the studio -->
+  <section class="sw-hero" aria-labelledby="sw-title">
+    <div class="sw-bg" aria-hidden="true"></div>
+    <div class="container container-wide sw-grid">
+      <div class="sw-copy">
+        <span class="eyebrow"><span class="num">01</span> The wheel wall · Randburg</span>
+        <h1 class="sw-title" id="sw-title">Wheels<span class="o">on the wall.</span></h1>
+        <p class="sw-lead">Real wheels, photographed from our own stock, plus special-order brands made to your fitment. Add your car and we only show what fits.</p>
+        <dl class="sw-stats" id="sw-stats">
+          <div><dt>In store</dt><dd data-stat="instore">—</dd></div>
+          <div><dt>Brands</dt><dd data-stat="brands">—</dd></div>
+          <div><dt>Sizes</dt><dd data-stat="sizes">—</dd></div>
+          <div><dt>Special order</dt><dd data-stat="order">—</dd></div>
+        </dl>
+        <div class="sw-cta">
+          <a class="btn btn-primary" href="#finder" data-sw-finder><span class="sw-l">Find wheels for my car</span><span class="sw-s">Find my fit</span></a>
+          <a class="btn btn-ghost" href="#results">Browse all <span data-stat="all">—</span></a>
+        </div>
+        <p class="sw-honest">Demo pricing on this preview. Every set is confirmed on a written quote; nothing is sold or paid for online.</p>
+      </div>
+      <div class="sw-wall-wrap">
+        <ul class="sw-wall" id="sw-wall" aria-label="A few wheels from the wall"></ul>
+        <p class="sw-spot" id="sw-spot" aria-live="polite"></p>
+      </div>
     </div>
-    <div class="rh-nav">
-      <button class="arrow" data-rh="prev" aria-label="Previous wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div class="rh-dots" role="tablist" aria-label="Choose wheel"></div>
-      <button class="arrow" data-rh="next" aria-label="Next wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
-    <div class="rh-side">Drag the wheel to spin · Swipe to browse</div>
   </section>
 
   <!-- Find My Fitment -->
@@ -63,8 +68,12 @@
           <span class="eyebrow"><span class="num">02</span> Shop wheels</span>
           <h2 class="res-title" id="res-title" aria-live="polite">We found <span class="n">49</span> wheels</h2>
         </div>
-        <div class="res-tools">
-          <button class="btn btn-ghost btn-sm filter-btn" id="open-filters">Filters <span id="f-count"></span></button>
+      </div>
+      <div class="res-bar" id="res-bar">
+        <button class="btn btn-ghost btn-sm filter-btn" id="open-filters">Filters <span id="f-count"></span></button>
+        <p class="res-count" aria-live="polite"><b data-res-n>0</b> <span>wheels</span></p>
+        <div class="seg res-range" role="group" aria-label="Range"><button aria-pressed="true" data-range="all">All</button><button aria-pressed="false" data-range="instore">In store</button><button aria-pressed="false" data-range="order">Special order</button></div>
+        <div class="res-right">
           <label class="sr-only" for="sort">Sort</label>
           <select class="select" id="sort">
             <option value="rec">Recommended</option>
@@ -74,7 +83,7 @@
             <option value="perf">Best for performance</option>
             <option value="comfort">Best for comfort</option>
           </select>
-          <div class="seg" role="group" aria-label="Range"><button aria-pressed="true" data-range="all">All</button><button aria-pressed="false" data-range="instore">In store</button><button aria-pressed="false" data-range="order">Special order</button></div>
+          <div class="seg res-view" role="group" aria-label="Layout"><button aria-pressed="true" data-view="grid" aria-label="Grid view" title="Grid view"></button><button aria-pressed="false" data-view="showroom" aria-label="Showroom view — one large wheel per row" title="Showroom view"></button></div>
         </div>
       </div>
       <div class="active-filters" id="active-filters"></div>
@@ -87,7 +96,7 @@
             <p>Loosen a filter, or let us source it: we fit 300+ styles and special-order the rest.</p>
             <div class="flex flex-wrap" style="justify-content:center"><button class="btn btn-dark" data-clear-filters>Clear filters</button><button class="btn btn-ghost" data-open-ai="Find me wheels for my car">Ask Freakz</button><a class="btn btn-primary" href="quote.html">Request a quote</a></div>
           </div>
-          <p class="demo-note mt-3">Set prices shown are demo pricing for this preview — final price confirmed on quote. Hub-centric rings included with every set.</p>
+          <p class="demo-note mt-3">Demo pricing — final quote confirmed by the team. Prices shown are “from” prices for a set of 4; hub-centric rings included with every set. Nothing is sold or paid for online.</p>
         </div>
       </div>
     </div>

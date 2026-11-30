@@ -95,15 +95,18 @@ function arcText(ctx, text, cx, cy, radius, centerAngle, { font, spacing = 0, in
 }
 
 /* ---------- Textures ---------- */
+/* Sidewall lettering: white-on-black MASK (used as alphaMap + blurred bumpMap),
+   so the letters render as raised black-on-black rubber that only catches light. */
 function sidewallTexture(o, innerFrac) {
   const S = 2048, c = makeCanvas(S, S), ctx = c.getContext('2d');
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, S, S);
   const cx = S / 2, cy = S / 2;
   const rOut = S / 2, rIn = rOut * innerFrac;
   const band = rOut - rIn;
   const mid = rIn + band * 0.5;
-  const big = Math.round(band * 0.36);
-  const small = Math.round(band * 0.11);
-  const col = '#b4b8be';
+  const big = Math.round(band * 0.34);
+  const small = Math.round(band * 0.1);
+  const col = '#fff';
   // big brand lettering top & bottom (canvas angle 0 = right, -90° = top)
   arcText(ctx, o.tyreBrand, cx, cy, mid + big * 0.05, -Math.PI / 2, { font: `800 ${big}px Unbounded, "Arial Black", sans-serif`, spacing: big * 0.06, color: col });
   arcText(ctx, o.tyreBrand, cx, cy, mid - big * 0.05, Math.PI / 2, { font: `800 ${big}px Unbounded, "Arial Black", sans-serif`, spacing: big * 0.06, inward: true, color: col });
@@ -112,41 +115,94 @@ function sidewallTexture(o, innerFrac) {
   arcText(ctx, o.tyreSizeText, cx, cy, rIn + band * 0.24, Math.PI * 0.82, { font: `italic 700 ${Math.round(small * 1.25)}px "Barlow Condensed", "Arial Narrow", sans-serif`, spacing: small * 0.12, inward: true, color: col });
   // fine print rings
   const fine = `italic 700 ${small}px "Barlow Condensed", "Arial Narrow", sans-serif`;
-  arcText(ctx, 'RADIAL  TUBELESS  ·  MAX LOAD 750 KG  ·  MAX PRESS 340 KPA', cx, cy, rOut - band * 0.13, -Math.PI * 0.18, { font: fine, spacing: small * 0.18, color: '#9a9ea4' });
-  arcText(ctx, 'FITTED & BALANCED BY WHEEL FREAKZ  ·  JOHANNESBURG', cx, cy, rIn + band * 0.12, -Math.PI * 0.8, { font: fine, spacing: small * 0.18, color: '#9a9ea4' });
-  arcText(ctx, 'OUTSIDE', cx, cy, rIn + band * 0.13, Math.PI * 0.35, { font: fine, spacing: small * 0.3, inward: true, color: '#9a9ea4' });
-  // chequered motif blocks
-  ctx.save(); ctx.translate(cx, cy);
-  for (const base of [Math.PI * 0.12, Math.PI * 1.12]) {
-    for (let k = 0; k < 9; k++) {
-      for (let j = 0; j < 3; j++) {
-        if ((k + j) % 2) continue;
-        const a0 = base + k * 0.012, r0 = mid - band * 0.18 + j * band * 0.12;
-        ctx.save(); ctx.rotate(a0); ctx.fillStyle = '#b9bdc2'; ctx.fillRect(r0, -band * 0.02, band * 0.1, band * 0.04); ctx.restore();
-      }
-    }
-  }
+  arcText(ctx, 'RADIAL  TUBELESS  ·  MAX LOAD 750 KG  ·  MAX PRESS 340 KPA', cx, cy, rOut - band * 0.13, -Math.PI * 0.18, { font: fine, spacing: small * 0.18, color: col });
+  arcText(ctx, 'FITTED & BALANCED BY WHEEL FREAKZ  ·  JOHANNESBURG', cx, cy, rIn + band * 0.12, -Math.PI * 0.8, { font: fine, spacing: small * 0.18, color: col });
+  arcText(ctx, 'OUTSIDE', cx, cy, rIn + band * 0.13, Math.PI * 0.35, { font: fine, spacing: small * 0.3, inward: true, color: col });
+  // moulded wear-indicator triangles + thin rim-protector ring
+  ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = col;
+  for (let k = 0; k < 6; k++) { ctx.save(); ctx.rotate(k * Math.PI / 3 + 0.3); ctx.beginPath(); ctx.moveTo(rOut - band * 0.05, 0); ctx.lineTo(rOut - band * 0.12, -band * 0.03); ctx.lineTo(rOut - band * 0.12, band * 0.03); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  ctx.strokeStyle = col; ctx.lineWidth = band * 0.018;
+  ctx.beginPath(); ctx.arc(0, 0, rIn + band * 0.03, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const mask = new THREE.CanvasTexture(c);
+  mask.colorSpace = THREE.NoColorSpace; mask.anisotropy = 8;
+  // soft-edged copy for the emboss height (rounded letter shoulders)
+  const b = makeCanvas(1024, 1024), bx = b.getContext('2d');
+  bx.filter = 'blur(2.5px)'; bx.drawImage(c, 0, 0, 1024, 1024);
+  const bump = new THREE.CanvasTexture(b); bump.colorSpace = THREE.NoColorSpace; bump.anisotropy = 8;
+  return { mask, bump };
+}
+
+/* Rubber height map in tyre-lathe UV space (u = around, v = along profile arc).
+   4 circumferential grooves, angled sipes, shoulder blocks + micro-grain noise.
+   p: { vTread, vShoulder } — arc fractions (0..0.5) from the outer bead to tread/shoulder edge. */
+function tyreSurfaceTexture(p) {
+  const W = 4096, H = 1024, c = makeCanvas(W, H), ctx = c.getContext('2d');
+  ctx.fillStyle = '#c4c4c4'; ctx.fillRect(0, 0, W, H);
+  const yc = H / 2, tH = (0.5 - p.vTread) * H, sH = (0.5 - p.vShoulder) * H;
+  // circumferential grooves (2 outer + 2 inner)
+  ctx.fillStyle = '#0c0c0c';
+  [[-0.6, 0.12], [-0.19, 0.1], [0.19, 0.1], [0.6, 0.12]].forEach(([f, w]) => ctx.fillRect(0, yc + f * tH - w * tH / 2, W, w * tH));
+  const P = 68, pw = W / P;
+  ctx.lineCap = 'round';
+  for (let k = -1; k <= P; k++) {
+    const x = k * pw;
+    for (const s of [-1, 1]) {
+      // shoulder lateral grooves running out over the shoulder
+      const y0 = yc + s * 0.6 * tH, y1 = yc + s * (tH + (sH - tH) * 0.35);
+      ctx.strokeStyle = '#141414'; ctx.lineWidth = pw * 0.15;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.quadraticCurveTo(x + pw * 0.06, (y0 + y1) / 2, x + pw * 0.22, y1); ctx.stroke();
+      // shoulder block sipe
+      ctx.strokeStyle = '#5a5a5a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x + pw * 0.52, y0 + s * tH * 0.1); ctx.lineTo(x + pw * 0.6, yc + s * (tH * 1.02)); ctx.stroke();
+      // intermediate rib: angled part-depth slots
+      const yA = yc + s * 0.19 * tH, yB = yc + s * 0.6 * tH;
+      ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = pw * 0.08;
+      ctx.beginPath(); ctx.moveTo(x + pw * 0.1, yB); ctx.lineTo(x + pw * 0.5, yA + (yB - yA) * 0.4); ctx.stroke();
+      ctx.strokeStyle = '#626262'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x + pw * 0.62, yB); ctx.lineTo(x + pw * 0.95, yA + (yB - yA) * 0.2); ctx.stroke();
+    }
+    // centre rib micro sipes
+    ctx.strokeStyle = '#6c6c6c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x + pw * 0.25, yc - 0.1 * tH); ctx.lineTo(x + pw * 0.36, yc + 0.1 * tH); ctx.stroke();
+  }
+  // sidewall: fine concentric rim-protector ridges near both beads
+  ctx.fillStyle = '#d6d6d6';
+  [0.035, 0.05].forEach(v => { ctx.fillRect(0, (1 - v) * H - 2, W, 4); ctx.fillRect(0, v * H - 2, W, 4); });
+  // soften + micro grain
+  const o = makeCanvas(W, H), ox = o.getContext('2d');
+  ox.filter = 'blur(1.4px)'; ox.drawImage(c, 0, 0);
+  const id = ox.getImageData(0, 0, W, H), d = id.data;
+  let seed = 1337; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 22; const v = Math.max(0, Math.min(255, d[i] + n)); d[i] = d[i + 1] = d[i + 2] = v; }
+  ox.putImageData(id, 0, 0);
+  const t = new THREE.CanvasTexture(o);
+  t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8;
   return t;
 }
 
-function treadTexture() {
-  const W = 2048, H = 256, c = makeCanvas(W, H), ctx = c.getContext('2d');
-  ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H);
-  // profile v: 0..1 along lathe profile; tread band roughly 0.36..0.64
-  const y0 = H * 0.36, y1 = H * 0.64;
-  ctx.fillStyle = '#202020';
-  [0.43, 0.5, 0.57].forEach(f => ctx.fillRect(0, H * f - 3, W, 6));
-  ctx.strokeStyle = '#2a2a2a'; ctx.lineWidth = 5;
-  const n = 120;
-  for (let i = 0; i < n; i++) {
-    const x = (i / n) * W;
-    ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + 18, H * 0.43); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + 8, y1); ctx.lineTo(x - 10, H * 0.57); ctx.stroke();
-  }
-  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t;
+/* Smooth tyre cross-section (r, z): bulging sidewall, rounded shoulders, slightly crowned tread.
+   Sampled evenly by arc length so lathe v == arc fraction. */
+function tyreProfile(Rr, R, hw, rhw, sh) {
+  const rb = Rr + 0.62, span = Math.max(0.8, sh - 0.62);
+  const r = t => rb + span * t;
+  const half = [
+    [Rr + 0.38, rhw - 0.45],
+    [rb, rhw + 0.1],
+    [r(0.1), hw * 0.95],
+    [r(0.42), hw * 1.0],
+    [r(0.72), hw * 0.965],
+    [R - span * 0.09, hw * 0.87],
+    [R - 0.1, hw * 0.73],
+    [R - 0.012, hw * 0.6],
+    [R + 0.02, hw * 0.3],
+    [R + 0.03, 0],
+  ];
+  const ctrl = half.concat(half.slice(0, -1).reverse().map(([a, b]) => [a, -b])).map(([a, b]) => new THREE.Vector2(a, b));
+  const N = 110;
+  const pts = new THREE.SplineCurve(ctrl).getSpacedPoints(N * 2);
+  const vAt = zLim => { for (let i = 0; i <= N; i++) if (pts[i].y < zLim) return i / (N * 2); return 0.45; };
+  return { pts, N, vTread: vAt(hw * 0.6), vShoulder: vAt(hw * 0.86) };
 }
 
 function discTexture() {
@@ -274,27 +330,35 @@ async function buildWheel(o, base) {
 
   /* Tyre */
   const tyreG = new THREE.Group();
-  const prof = [];
-  const sw = hw * 1.0;
-  prof.push([Rr - 0.15, hw * 0.86], [Rr + 0.1, sw * 0.97], [Rr + sh * 0.25, sw * 1.0], [Rr + sh * 0.6, sw * 1.0], [R - sh * 0.16, sw * 0.98]);
-  for (let i = 0; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); prof.push([R - sh * 0.16 + Math.sin(a) * sh * 0.16, hw * 0.98 - (1 - Math.cos(a)) * hw * 0.22]); }
-  prof.push([R, hw * 0.4], [R, 0], [R, -hw * 0.4]);
-  const back = prof.slice(0, prof.length - 3).reverse().map(p => [p[0], -p[1]]);
-  const tyreProf = prof.concat(back);
-  const tyreGeo = lathe(tyreProf, 180);
-  const tread = treadTexture(); tread.repeat.set(1, 1);
-  const rubber = new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.82, metalness: 0, bumpMap: tread, bumpScale: 2.2, side: THREE.DoubleSide, sheen: 0.4, sheenRoughness: 0.8, sheenColor: 0x333333 });
+  const tp = tyreProfile(Rr, R, hw, rhw, sh);
+  const tyreGeo = lathe(tp.pts.map(p => [p.x, p.y]), 240);
+  const surf = tyreSurfaceTexture(tp);
+  const rubber = new THREE.MeshPhysicalMaterial({
+    color: 0x101012, roughness: 0.9, metalness: 0, envMapIntensity: 0.85,
+    bumpMap: surf, bumpScale: 1.6, aoMap: surf, aoMapIntensity: 0.9,
+    sheen: 0.35, sheenRoughness: 0.75, sheenColor: 0x2b2e33, side: THREE.DoubleSide,
+  });
   tyreG.add(new THREE.Mesh(tyreGeo, rubber));
-  // sidewall lettering ring
-  const swIn = Rr + sh * 0.12, swOut = R - sh * 0.1;
+  // raised sidewall lettering: thin skin lathed on the same bulging profile, planar-projected UVs
+  const swIn = Rr + 0.62 + (sh - 0.62) * 0.1, swOut = R - sh * 0.11;
   o.tyreSizeText = o.tyreSize || `${Math.round(W * 25.4 / 5) * 5}/${Math.max(25, Math.min(55, Math.round((sh / (W)) * 100 / 5) * 5))} ZR${D}  ·  97Y  ·  EXTRA LOAD`;
-  const swTex = sidewallTexture(o, swIn / swOut);
-  const swMat = new THREE.MeshStandardMaterial({ map: swTex, bumpMap: swTex, bumpScale: 1.5, transparent: true, roughness: 0.55, metalness: 0, color: 0x8e9298, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
-  const ring = new THREE.Mesh(new THREE.RingGeometry(swIn, swOut, 160, 1), swMat);
-  // fix ring UVs to span outer radius box
-  { const uv = ring.geometry.attributes.uv, p = ring.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / (swOut * 2) + 0.5, p.getY(i) / (swOut * 2) + 0.5); uv.needsUpdate = true; }
-  ring.position.z = sw * 1.0 + 0.02;
-  tyreG.add(ring);
+  const sw = sidewallTexture(o, swIn / swOut);
+  const skin = [];
+  for (let i = 1; i < tp.N; i++) {
+    const p = tp.pts[i]; if (p.x < swIn - 0.05 || p.x > swOut + 0.05) continue;
+    const t = tp.pts[i + 1].clone().sub(tp.pts[i - 1]).normalize();
+    skin.push([p.x - t.y * 0.035, p.y + t.x * 0.035]);   // offset along outward normal
+  }
+  if (skin.length > 2) {
+    const skinGeo = lathe(skin, 240);
+    { const uv = skinGeo.attributes.uv, pp = skinGeo.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pp.getX(i) / (swOut * 2) + 0.5, pp.getY(i) / (swOut * 2) + 0.5); uv.needsUpdate = true; }
+    const swMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1c1d20, roughness: 0.62, metalness: 0, envMapIntensity: 1,
+      alphaMap: sw.mask, alphaTest: 0.5, bumpMap: sw.bump, bumpScale: 3.5,
+      side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1,
+    });
+    tyreG.add(new THREE.Mesh(skinGeo, swMat));
+  }
   spin.add(reg('tyre', tyreG, 'Tyre', -10));
 
   /* Rim barrel + lip */
@@ -434,7 +498,7 @@ async function buildWheel(o, base) {
 }
 
 /* ---------- Pedestal ---------- */
-function buildPedestal(R, dark) {
+function buildPedestal(R, dark, W) {
   const g = new THREE.Group(); g.name = 'pedestal';
   const pr = R * 1.02;
   const body = new THREE.Mesh(new THREE.CylinderGeometry(pr, pr, R * 0.9, 96), new THREE.MeshPhysicalMaterial({ color: dark ? 0x070708 : 0xf4f5f7, metalness: dark ? 0.25 : 0.05, roughness: dark ? 0.35 : 0.3, clearcoat: 1, clearcoatRoughness: 0.12 }));
@@ -449,12 +513,19 @@ function buildPedestal(R, dark) {
   ctx.fillStyle = gr; ctx.fillRect(0, 0, 512, 512);
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(pr * 2.3, pr * 2.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = -R + 0.03; g.add(halo);
-  // contact shadow
-  const sc = makeCanvas(256, 256), sx = sc.getContext('2d');
-  const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128); sg.addColorStop(0, 'rgba(0,0,0,0.55)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-  sx.fillStyle = sg; sx.fillRect(0, 0, 256, 256);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(R * 1.6, R * 0.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -R + 0.05; g.add(shadow);
+  // contact shadow: soft ambient pool + tight dark contact patch (plane height axis = tyre width / z)
+  const shadowTex = (a0, a1, soft) => {
+    const sc = makeCanvas(256, 256), sx = sc.getContext('2d');
+    const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    sg.addColorStop(0, `rgba(0,0,0,${a0})`); sg.addColorStop(soft, `rgba(0,0,0,${a1})`); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    sx.fillStyle = sg; sx.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(sc);
+  };
+  const tw = W || R * 0.8;
+  [[R * 2.3, tw * 2.6, dark ? 0.55 : 0.32, dark ? 0.2 : 0.12, 0.45, 0.04], [R * 0.95, tw * 1.25, 0.92, 0.5, 0.35, 0.06]].forEach(([sx_, sz, a0, a1, soft, y]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(sx_, sz), new THREE.MeshBasicMaterial({ map: shadowTex(a0, a1, soft), transparent: true, depthWrite: false, toneMapped: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = -R + y; g.add(m);
+  });
   g.userData.dark = dark;
   return g;
 }
@@ -546,7 +617,7 @@ export class WheelStage {
     if (!this.o.pedestal) return;
     if (!force && this.pedestal && this.pedestal.userData.dark === dark) return;
     if (this.pedestal) { this.scene.remove(this.pedestal); disposeTree(this.pedestal); }
-    this.pedestal = buildPedestal(this.wheel.userData.R, dark);
+    this.pedestal = buildPedestal(this.wheel.userData.R, dark, this.wheel.userData.W);
     this.scene.add(this.pedestal);
   }
 

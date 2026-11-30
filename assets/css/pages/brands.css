@@ -1,0 +1,35 @@
+/* =========================================================
+   Brands A–Z + Brand detail — logo picker, logo wall, tiles
+   (picker + .bl-plate base styles are injected by finder.js)
+   ========================================================= */
+
+/* Quick-pick card */
+.page-brands .br-pick { padding: 0 0 clamp(28px, 4vw, 48px); }
+.page-brands .br-pick-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(16px, 3vw, 40px); align-items: center; padding: clamp(18px, 2.4vw, 30px); border-radius: var(--r-xl); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative; z-index: 5; }
+.page-brands .br-pick-card .h3 { margin: 8px 0 6px; }
+@media (max-width: 760px) { .page-brands .br-pick-card { grid-template-columns: 1fr; } }
+
+/* Logo wall (brands + brand "more brands") */
+.br-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr)); gap: 12px; margin-top: 18px; }
+.br-wall-tile { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); color: var(--text); transition: transform .4s var(--ease), border-color .25s, box-shadow .4s var(--ease); min-width: 0; }
+.br-wall-tile .bl-plate { width: 100%; }
+.br-wall-tile:hover, .br-wall-tile:focus-visible { transform: translateY(-4px); border-color: var(--text); box-shadow: var(--shadow); }
+.br-wall-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 800; font-size: .88rem; min-width: 0; }
+.br-wall-meta > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.br-wall-meta .mono { font-family: var(--f-mono); font-weight: 500; font-size: .74rem; color: var(--text-3); white-space: nowrap; }
+.br-wall-all { justify-content: space-between; background: var(--text); border-color: var(--text); color: var(--bg); }
+.br-wall-all .h4 { color: inherit; }
+.br-wall-all .br-wall-meta .mono { color: inherit; opacity: .7; }
+@media (max-width: 480px) { .br-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .br-wall-tile { padding: 10px; } .br-wall-tile .bl-plate { --h: 52px; } .br-wall-meta { flex-direction: column; align-items: flex-start; gap: 2px; } .br-wall-meta > span { max-width: 100%; } }
+
+/* A–Z tiles: logo plate on top */
+.page-brands .br-tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 1; }
+.page-brands .br-tile .bl-plate { --h: 56px; width: min(170px, 70%); }
+.page-brands .br-tile { gap: 18px; }
+
+/* Brand detail */
+.page-brand .bd-logo { margin-bottom: 22px; }
+.page-brand .bd-logo .bl-plate { width: min(280px, 70vw); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .8); }
+.page-brand .bd-logo .bl-plate:not(.is-dark) { background: #fff; }
+.page-brand .bd-more-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 20px; align-items: end; }
+@media (max-width: 760px) { .page-brand .bd-more-head { grid-template-columns: 1fr; } }

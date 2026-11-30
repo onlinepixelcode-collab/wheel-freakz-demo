@@ -47,6 +47,7 @@
       <form class="ai-input" autocomplete="off">
         <label class="icon-btn" title="Upload a photo of a tyre sidewall or your car" style="cursor:pointer">${ic('camera')}<input type="file" accept="image/*" hidden data-ai-file><span class="sr-only">Upload photo</span></label>
         <textarea rows="1" placeholder="Tell me your car, a tyre size, or ask anything…" aria-label="Message Ask Freakz"></textarea>
+        <button class="mic" type="button" aria-label="Speak your question" aria-pressed="false" title="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><i class="mic-wave" aria-hidden="true"></i></button>
         <button class="send" type="submit" aria-label="Send">${ic('send')}</button>
       </form>`;
     document.body.appendChild(panel);
@@ -56,6 +57,7 @@
     form.addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (v) { input.value = ''; autosize(); ask(v); } });
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     input.addEventListener('input', autosize);
+    setupVoice(form);
     panel.querySelector('[data-ai-file]').addEventListener('change', e => { const f = e.target.files[0]; if (f) onPhoto(f); e.target.value = ''; });
     panel.addEventListener('click', onPanelClick);
     panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -64,6 +66,36 @@
     if (state.log.length) { state.log.forEach(m => renderMsg(m, false)); } else welcome();
     renderCar();
     if (!state.log.length || !quickEl.children.length) setChips(defaultChips());
+  }
+  /* ---- voice: speech-to-text in, optional spoken reply out ---- */
+  let rec = null, listening = false, speakNext = false;
+  function setupVoice(form) {
+    const btn = panel.querySelector('.mic');
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { btn.addEventListener('click', () => W().toast('Voice input isn’t supported in this browser — try Chrome, Edge or Safari.', { icon: 'chat' })); return; }
+    rec = new SR(); rec.lang = 'en-ZA'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    let finalText = '';
+    const stop = () => { listening = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); input.placeholder = 'Tell me your car, a tyre size, or ask anything…'; };
+    rec.onresult = e => {
+      let interim = ''; finalText = '';
+      for (const r of e.results) { if (r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript; }
+      input.value = (finalText || interim).trim(); autosize();
+    };
+    rec.onend = () => { const had = listening; stop(); if (had && input.value.trim()) { speakNext = true; form.requestSubmit(); } };
+    rec.onerror = e => { stop(); if (e.error === 'not-allowed' || e.error === 'service-not-allowed') W().toast('Allow microphone access to talk to Ask Freakz.', { icon: 'chat' }); };
+    btn.addEventListener('click', () => {
+      if (listening) { rec.stop(); return; }
+      try { window.speechSynthesis && speechSynthesis.cancel(); input.value = ''; autosize(); rec.start(); listening = true; btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); input.placeholder = 'Listening… speak now'; } catch (err) { stop(); }
+    });
+  }
+  function speak(html) {
+    if (!speakNext || !window.speechSynthesis) return; speakNext = false;
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    tmp.querySelectorAll('.ai-actions, button, .spec').forEach(n => n.remove());
+    const text = tmp.textContent.replace(/\s+/g, ' ').trim().slice(0, 600); if (!text) return;
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-ZA'; u.rate = 1.03;
+    const v = speechSynthesis.getVoices().find(v => /en[-_]ZA/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
   }
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(140, input.scrollHeight) + 'px'; }
   function bump(el) { if (!el.animate || W().reduce) return; el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.92)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' }); }
@@ -88,6 +120,7 @@
     const el = document.createElement('div');
     el.className = 'msg ' + (m.who === 'user' ? 'user' : 'bot');
     el.innerHTML = `<div class="bubble">${m.html}</div>`;
+    if (m.who !== 'user' && persist) speak(m.html);
     logEl.appendChild(el);
     if (persist && !W().reduce && el.animate) el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
     if (persist) { state.log.push(m); save(); }
@@ -293,7 +326,7 @@
       <span class="badge badge-fit" style="justify-self:start">${ic('check')} Fits</span>
       <span class="small">${esc(stock.t)}</span>
       <span class="pr">${money(set4)} <span class="small muted" style="font-family:var(--f-body);font-weight:600">set of 4</span></span>
-      <div class="flex" style="gap:6px"><button class="btn btn-primary btn-sm" style="--bh:34px;padding:0 12px;font-size:.78rem" data-add-cart='${esc(cart)}'>Add set</button><a class="btn btn-ghost btn-sm" style="--bh:34px;padding:0 12px;font-size:.78rem" href="${BASE()}tyre.html?id=${t.id}&size=${encodeURIComponent(ps.str)}">View</a></div></div>
+      <div class="flex" style="gap:6px"><button class="btn btn-primary btn-sm" style="--bh:34px;padding:0 12px;font-size:.78rem" data-add-quote='${esc(cart)}'>Add to quote</button><a class="btn btn-ghost btn-sm" style="--bh:34px;padding:0 12px;font-size:.78rem" href="${BASE()}tyre.html?id=${t.id}&size=${encodeURIComponent(ps.str)}">View</a></div></div>
     </div>`;
   }
   function tyreAdvice(standalone) {

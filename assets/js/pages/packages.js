@@ -48,7 +48,7 @@
           <div class="pk-includes">${['Mounted', 'Balanced', 'Hub rings', 'Fitted', 'Torque check'].map(x => `<span class="badge">${icon('check')} ${x}</span>`).join('')}</div>
           <div class="f-chips" role="group" aria-label="Add-ons">${ADDS.map(a => { const on = (chosen[p.id] || new Set()).has(a.k); return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-add="${a.k}" data-pk="${p.id}">${on ? '✓' : '+'} ${a.label} <span class="count">${money(a.p)}</span></button>`; }).join('')}</div>
           <div class="pk-price"><span class="price" data-pk-price="${p.id}" data-v="${price(p)}">${money(price(p))}</span><span class="strike">${money(p.was + (price(p) - p.price))}</span><span class="pk-save">Save ${money(p.was - p.price)}</span></div>
-          <div class="flex flex-wrap"><button class="btn btn-primary" data-buy="${p.id}">${icon('cart')} Add package</button><a class="btn btn-dark" href="book.html?package=${p.id}">${icon('calendar')} Book fitment</a>${w ? `<a class="btn btn-ghost" href="visualise.html?wheel=${w.id}">${icon('camera')} Try on my car</a>` : ''}</div>
+          <div class="flex flex-wrap"><button class="btn btn-primary" data-buy="${p.id}">${icon('quote')} Add package to quote</button><a class="btn btn-dark" href="book.html?package=${p.id}">${icon('calendar')} Book fitment</a>${w ? `<a class="btn btn-ghost" href="visualise.html?wheel=${w.id}">${icon('camera')} Try on my car</a>` : ''}</div>
         </div>
       </article>`;
     }).join('') || `<div class="empty">No packages for that make yet — <a class="text-link" href="quote.html">ask for one</a>.</div>`;
@@ -70,8 +70,8 @@
     if (b) {
       const p = PK.find(x => x.id === b.dataset.buy);
       const extras = [...(chosen[p.id] || [])].map(k => ADDS.find(x => x.k === k).label);
-      WF.cart.add({ key: 'pkg:' + p.id + ':' + extras.join(','), type: 'package', id: p.id, name: `${p.title} package`, price: price(p), qty: 1, img: p.wheel ? (D.allWheels.find(x => x.id === p.wheel) || {}).render : `assets/img/renders/tyre-${p.tyre}.png`, meta: `${p.tyreSize} · fitted & balanced${extras.length ? ' · ' + extras.join(', ') : ''} · demo pricing` });
-      WF.toast(`${esc(p.title)} package added`, { icon: 'package', link: 'cart.html', linkText: 'Cart' });
+      WF.quote.add({ key: 'pkg:' + p.id + ':' + extras.join(','), type: 'package', id: p.id, name: `${p.title} package`, price: price(p), qty: 1, img: p.wheel ? (D.allWheels.find(x => x.id === p.wheel) || {}).render : `assets/img/renders/tyre-${p.tyre}.png`, meta: `${p.tyreSize} · fitted & balanced${extras.length ? ' · ' + extras.join(', ') : ''} · demo pricing` });
+      WF.toast(`${esc(p.title)} package added to your quote`, { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
     }
   });
 

@@ -22,6 +22,7 @@
     const uid = 'f' + Math.random().toString(36).slice(2, 7);
     const brands = D().brands.filter(b => b.type === 'wheel' || b.type === 'tyre').sort((a, b) => a.name.localeCompare(b.name));
     const count = b => b.type === 'wheel' ? D().allWheels.filter(w => w.brand === b.name).length : D().tyres.filter(t => t.brand === b.name).length;
+    window.WFBrands.injectCSS();
     el.classList.add('finder', 'glass');
     el.innerHTML = `
       <div class="tabs" role="tablist" aria-label="Find my fitment">
@@ -68,7 +69,8 @@
         <div class="flex mt-2" style="justify-content:flex-end"><button class="btn btn-primary" data-ws-go>Show wheels</button></div>
       </div>
       <div role="tabpanel" id="${uid}-b" aria-labelledby="${uid}-tb" hidden>
-        <div class="flex flex-wrap" style="gap:8px">${brands.map(b => `<a class="chip" href="${BASE()}brand.html?b=${b.slug}">${esc(b.name)} <span class="count">${count(b)}</span></a>`).join('')}</div>
+        <div class="bp-finder"><div id="${uid}-bp"></div><a class="btn btn-primary" id="${uid}-bgo" href="${BASE()}brands.html">All brands</a></div>
+        <div class="bp-tiles" aria-label="Popular brands">${['rotiform', 'bbs', 'work-wheels', 'vossen', 'avant-garde', 'michelin', 'pirelli', 'continental', 'bridgestone', 'yokohama', 'bfgoodrich', 'toyo'].map(s => brands.find(b => b.slug === s)).filter(Boolean).map(b => `<a class="bp-tile" href="${BASE()}brand.html?b=${b.slug}" aria-label="${esc(b.name)}, ${count(b)} ${b.type === 'wheel' ? 'styles' : 'tyre ranges'}">${window.WFBrands.logo(b)}<span class="ct">${count(b)} ${b.type === 'wheel' ? 'style' : 'range'}${count(b) === 1 ? '' : 's'}</span></a>`).join('')}</div>
         <p class="small mt-2 mb-0">Suspension too: <a class="text-link" href="${BASE()}brand.html?b=h-r">H&amp;R</a>, <a class="text-link" href="${BASE()}brand.html?b=kw">KW</a>, <a class="text-link" href="${BASE()}brand.html?b=jom">JOM</a>, <a class="text-link" href="${BASE()}brand.html?b=fk">FK</a> · <a class="text-link" href="${BASE()}brands.html">All brands A–Z</a></p>
       </div>
       <div role="tabpanel" id="${uid}-r" aria-labelledby="${uid}-tr" hidden>
@@ -80,6 +82,13 @@
     // init tabs on this element (core motion() may have already run)
     const tl = el.querySelector('[role=tablist]'); const tabs = [...tl.querySelectorAll('[role=tab]')];
     tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; el.querySelector('#' + x.getAttribute('aria-controls')).hidden = x !== t; }); }));
+
+    // brand picker (logo combobox)
+    const bgo = el.querySelector(`#${uid}-bgo`);
+    window.WFBrands.picker(el.querySelector(`#${uid}-bp`), {
+      groups: ['wheel', 'tyre'], count, label: 'Wheel or tyre brand', placeholder: 'Choose a brand',
+      onSelect: b => { if (!b) return; const n = count(b); bgo.href = `${BASE()}brand.html?b=${b.slug}`; bgo.textContent = `Shop ${b.name}${n ? ` (${n})` : ''}`; },
+    });
 
     const res = el.querySelector(`#${uid}-res`);
     const showCar = car => {
@@ -155,4 +164,216 @@
   }
 
   window.WFFinder = { mount, decodeVIN, carLink };
+
+  /* =========================================================
+     BRAND LOGOS + BRAND PICKER (searchable ARIA combobox)
+     WFBrands.logo(brand, {size})  -> logo plate HTML (real logo or typographic wordmark)
+     WFBrands.picker(el, { groups, onSelect, value, label, placeholder, count })
+     Logo files: assets/img/brands/*  (sources in assets/img/brands/SOURCES.md)
+     ========================================================= */
+  // dark: true = logo is white artwork, shown on an ink plate. No entry = wordmark chip (no official file found).
+  const LOGOS = {
+    'rotiform': { f: 'rotiform.svg' }, 'bbs': { f: 'bbs.svg' }, 'work-wheels': { f: 'work-wheels.svg' }, 'vossen': { f: 'vossen.svg' },
+    'avant-garde': { f: 'avant-garde.png' }, 'wheel-freakz-select': { src: 'assets/brand/logo-dark-text.png' },
+    'kw': { f: 'kw.svg' }, 'racechip': { f: 'racechip.png', dark: true },
+    'michelin': { f: 'michelin.svg' }, 'pirelli': { f: 'pirelli.svg' }, 'continental': { f: 'continental.svg' }, 'bridgestone': { f: 'bridgestone.svg' },
+    'dunlop': { f: 'dunlop.svg' }, 'hankook': { f: 'hankook.svg' }, 'yokohama': { f: 'yokohama.svg' }, 'bfgoodrich': { f: 'bfgoodrich.svg' },
+    'toyo': { f: 'toyo.svg' }, 'falken': { f: 'falken.svg' }, 'kumho': { f: 'kumho.svg' }, 'general': { f: 'general.svg' },
+  };
+  const GROUPS = { wheel: 'Wheel brands', tyre: 'Tyre brands', suspension: 'Suspension & tuning' };
+  const groupOf = b => b.type === 'tuning' ? 'suspension' : b.type;
+  function logo(b, o = {}) {
+    const L = LOGOS[b.slug];
+    const cls = `bl-plate${o.size ? ' bl-' + o.size : ''}`;
+    if (!L) return `<span class="${cls} is-type" aria-hidden="true"><span>${esc(b.name)}</span></span>`;
+    const src = BASE() + (L.src || 'assets/img/brands/' + L.f);
+    // if a file ever goes missing, swap to the wordmark chip instead of a broken image
+    return `<span class="${cls}${L.dark ? ' is-dark' : ''}" aria-hidden="true"><img src="${src}" alt="" loading="lazy" decoding="async" onerror="var p=this.parentNode;p.className+=' is-type';p.innerHTML='<span>'+${JSON.stringify(esc(b.name)).replace(/"/g, '&quot;')}+'</span>'"></span>`;
+  }
+  const hasLogo = b => !!LOGOS[b.slug];
+
+  const CSS = `
+.bl-plate{--h:38px;flex:none;display:inline-grid;place-items:center;height:var(--h);width:calc(var(--h)*2.6);padding:6px 10px;border-radius:10px;background:#fff;border:1px solid rgba(11,11,12,.08);box-shadow:0 1px 2px rgba(11,11,12,.05);overflow:hidden}
+.bl-plate img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.bl-plate.is-dark{background:#0B0B0C;border-color:rgba(255,255,255,.14)}
+.bl-plate.is-type span{font-family:var(--f-wall);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0B0B0C;font-size:calc(var(--h)*.36);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bl-sm{--h:30px}.bl-lg{--h:64px;padding:10px 16px;border-radius:14px}.bl-xl{--h:96px;padding:14px 22px;border-radius:18px}
+[data-theme=dark] .bl-plate:not(.is-dark){background:#F4F5F7;border-color:transparent}
+.bp{position:relative;min-width:0}
+.bp-label{display:block;font-size:.78rem;font-weight:800;color:var(--text);margin-bottom:6px}
+.bp-trigger{width:100%;min-height:54px;display:flex;align-items:center;gap:12px;padding:6px 44px 6px 8px;border-radius:var(--r-sm);border:1.5px solid var(--line-2);background:var(--card);color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s}
+.bp-trigger:hover{border-color:var(--text-3)}
+.bp-trigger:focus-visible,.bp[data-open=true] .bp-trigger{outline:none;border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.bp-trigger .bp-ph{color:var(--text-3);font-weight:600;padding-left:8px}
+.bp-trigger .bp-val{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-trigger .bp-val small{display:block;font-size:.75rem;font-weight:600;color:var(--text-3)}
+.bp-trigger>svg.bp-chev{position:absolute;right:16px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--red);transition:transform .3s var(--ease)}
+.bp[data-open=true] .bp-chev{transform:rotate(180deg)}
+.bp-panel{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 8px);min-width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden;transform-origin:top center;animation:bpIn .22s var(--ease)}
+@keyframes bpIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.bp-head{display:none}
+.bp-search{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bp-search svg{width:18px;height:18px;color:var(--text-3);flex:none}
+.bp-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-weight:600;font-size:1rem;min-height:40px;outline:none}
+.bp-search input::placeholder{color:var(--text-3)}
+.bp-list{max-height:min(380px,55vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;scrollbar-width:thin}
+.bp-gh{position:sticky;top:-6px;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:10px 10px 6px;background:var(--card);font-family:var(--f-wall);font-style:italic;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:var(--text-3)}
+.bp-gh span{font-family:var(--f-mono);font-style:normal;letter-spacing:0}
+.bp-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;cursor:pointer;color:var(--text);transition:background .15s}
+.bp-opt .nm{font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-opt .sub{display:block;font-size:.78rem;font-weight:600;color:var(--text-3)}
+.bp-opt .ct{font-family:var(--f-mono);font-size:.78rem;color:var(--text-3);white-space:nowrap}
+.bp-opt:hover{background:var(--bg-2)}
+.bp-opt.is-active{background:var(--bg-2);box-shadow:inset 3px 0 0 var(--red)}
+.bp-opt[aria-selected=true] .nm::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--red);vertical-align:middle}
+.bp-opt mark{background:var(--red-soft);color:inherit;border-radius:3px}
+.bp-empty{padding:18px 16px;margin:0;color:var(--text-2);font-size:.92rem}
+.bp-foot{display:flex;justify-content:space-between;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:.75rem;color:var(--text-3)}
+.bp-foot kbd{font-family:var(--f-mono);font-size:.7rem;padding:1px 5px;border:1px solid var(--line-2);border-radius:4px}
+.bp-scrim{display:none}
+.bp-panel[hidden],.bp-scrim[hidden],.bp-empty[hidden],.bp-opt[hidden],.bp-list [role=group][hidden]{display:none!important}
+@media (max-width:640px){
+  .bp-panel{position:fixed;z-index:1001;left:0;right:0;bottom:0;top:auto;min-width:0;max-height:88svh;display:flex;flex-direction:column;border-radius:24px 24px 0 0;border-bottom:0;animation:bpUp .32s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+  @keyframes bpUp{from{transform:translateY(100%)}to{transform:none}}
+  .bp-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px}
+  .bp-head::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line-2)}
+  .bp-head strong{font-family:var(--f-display);font-size:1.05rem;text-transform:uppercase}
+  .bp-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--bg-2);color:var(--text)}
+  .bp-x svg{width:18px;height:18px}
+  .bp-search{margin:6px 16px 4px;border:1.5px solid var(--line-2);border-radius:14px;padding:4px 12px}
+  .bp-list{max-height:none;flex:1;padding:4px 10px 16px}
+  .bp-opt{min-height:64px;padding:10px 8px;gap:14px}
+  .bp-opt .bl-plate{--h:44px}
+  .bp-foot{display:none}
+  .bp-scrim{display:block;position:fixed;inset:0;z-index:1000;background:var(--overlay);animation:bpFade .25s ease}
+  @keyframes bpFade{from{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.bp-panel,.bp-scrim{animation:none}}
+.bp-finder{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.bp-finder .btn{min-height:54px}
+.bp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:14px}
+.bp-tile{display:grid;place-items:center;gap:6px;padding:12px 8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.74rem;font-weight:800;text-align:center;transition:border-color .2s,transform .3s var(--ease),box-shadow .3s}
+.bp-tile:hover,.bp-tile:focus-visible{border-color:var(--text);transform:translateY(-2px);box-shadow:var(--shadow)}
+.bp-tile .bl-plate{width:100%}
+.bp-tile .ct{font-family:var(--f-mono);font-weight:500;color:var(--text-3)}
+@media (max-width:640px){.bp-finder{grid-template-columns:1fr}.bp-finder .btn{width:100%}.bp-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.bp-tiles>a:nth-child(n+7){display:none}}
+`;
+  function injectCSS() { if (document.getElementById('wf-bp-css')) return; const s = document.createElement('style'); s.id = 'wf-bp-css'; s.textContent = CSS; document.head.appendChild(s); }
+
+  const CHEV = '<svg class="bp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9&]/g, '');
+  const defCount = b => { const d = D(); return b.type === 'wheel' ? d.allWheels.filter(w => w.brand === b.name).length : b.type === 'tyre' ? d.tyres.filter(t => t.brand === b.name).length : b.type === 'suspension' ? (d.suspension || []).filter(s => s.brand === b.name).length : (d.accessories || []).filter(a => a.brand === b.name).length; };
+
+  function picker(root, o = {}) {
+    injectCSS();
+    const id = 'bp' + Math.random().toString(36).slice(2, 7);
+    const groups = o.groups || ['wheel', 'tyre'];
+    const count = o.count || defCount;
+    const unit = (b, n) => (b.type === 'wheel' ? 'style' : b.type === 'tyre' ? 'range' : 'product') + (n === 1 ? '' : 's');
+    const list = D().brands.filter(b => groups.includes(groupOf(b))).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    let value = o.value ? list.find(b => b.slug === o.value) || null : null;
+    const fine = () => window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    root.innerHTML = `<div class="bp" data-open="false">
+      <span class="bp-label" id="${id}-lab">${esc(o.label || 'Brand')}</span>
+      <button type="button" class="bp-trigger" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-panel" aria-labelledby="${id}-lab ${id}-btn"></button>
+      <div class="bp-scrim" hidden></div>
+      <div class="bp-panel" id="${id}-panel" hidden>
+        <div class="bp-head"><strong>${esc(o.sheetTitle || 'Choose a brand')}</strong><button type="button" class="bp-x" aria-label="Close brand list">${X}</button></div>
+        <div class="bp-search">${SEARCH}<input type="text" role="combobox" aria-expanded="true" aria-controls="${id}-lb" aria-autocomplete="list" aria-activedescendant="" aria-label="Search brands" placeholder="Search ${list.length} brands" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div>
+        <div class="bp-list" role="listbox" id="${id}-lb" aria-labelledby="${id}-lab" tabindex="-1" data-lenis-prevent>
+          ${groups.map(g => { const items = list.filter(b => groupOf(b) === g); return items.length ? `<div role="group" aria-labelledby="${id}-g-${g}" data-g="${g}"><div class="bp-gh" id="${id}-g-${g}">${GROUPS[g]} <span aria-hidden="true">${items.length}</span></div>${items.map(b => { const n = count(b); return `<div class="bp-opt" role="option" id="${id}-o-${b.slug}" data-slug="${b.slug}" aria-selected="false">${logo(b)}<span><span class="nm">${esc(b.name)}</span><span class="sub">${esc(b.country && b.country !== '—' ? b.country : GROUPS[g].replace(' brands', ''))}</span></span><span class="ct">${n ? `${n} ${unit(b, n)}` : 'To order'}</span></div>`; }).join('')}</div>` : ''; }).join('')}
+        </div>
+        <p class="bp-empty" role="status" hidden></p>
+        <div class="bp-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+      </div>
+    </div>`;
+    const wrap = root.firstElementChild, btn = wrap.querySelector('.bp-trigger'), panel = wrap.querySelector('.bp-panel'), scrim = wrap.querySelector('.bp-scrim');
+    const input = panel.querySelector('input'), lb = panel.querySelector('[role=listbox]'), empty = panel.querySelector('.bp-empty');
+    const opts = [...lb.querySelectorAll('[role=option]')];
+    let active = -1;
+    const visible = () => opts.filter(x => !x.hidden);
+    const paintBtn = () => {
+      btn.innerHTML = value ? `${logo(value, { size: 'sm' })}<span class="bp-val">${esc(value.name)}<small>${esc(GROUPS[groupOf(value)])}</small></span>${CHEV}` : `<span class="bp-ph">${esc(o.placeholder || 'Choose a brand')}</span>${CHEV}`;
+      opts.forEach(x => x.setAttribute('aria-selected', !!value && x.dataset.slug === value.slug));
+    };
+    const setActive = (el, scroll = true) => {
+      opts.forEach(x => x.classList.remove('is-active'));
+      active = el ? opts.indexOf(el) : -1;
+      if (el) { el.classList.add('is-active'); input.setAttribute('aria-activedescendant', el.id); if (scroll) el.scrollIntoView({ block: 'nearest' }); }
+      else input.setAttribute('aria-activedescendant', '');
+    };
+    const filter = q => {
+      const nq = norm(q);
+      opts.forEach(x => {
+        const b = list.find(y => y.slug === x.dataset.slug);
+        const hit = !nq || norm(b.name).includes(nq) || norm(b.country).startsWith(nq);
+        x.hidden = !hit;
+        const nm = x.querySelector('.nm');
+        if (hit && q.trim()) { const i = b.name.toLowerCase().indexOf(q.trim().toLowerCase()); nm.innerHTML = i >= 0 ? `${esc(b.name.slice(0, i))}<mark>${esc(b.name.slice(i, i + q.trim().length))}</mark>${esc(b.name.slice(i + q.trim().length))}` : esc(b.name); }
+        else nm.textContent = b.name;
+      });
+      lb.querySelectorAll('[role=group]').forEach(g => { g.hidden = !g.querySelector('[role=option]:not([hidden])'); });
+      const v = visible();
+      empty.hidden = !!v.length;
+      if (!v.length) empty.innerHTML = `No brand matches “${esc(q)}”. <a class="text-link" href="${BASE()}brands.html">See all brands A–Z</a> or <a class="text-link" href="${BASE()}contact.html">ask us to source it</a>.`;
+      setActive(v[0] || null);
+    };
+    const isOpen = () => wrap.dataset.open === 'true';
+    const open = (seed = '') => {
+      if (isOpen()) return;
+      wrap.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true'); panel.hidden = false;
+      const sheet = !window.matchMedia('(min-width: 641px)').matches;
+      // sheet: portal to <body> so no transformed/blurred ancestor traps position:fixed
+      if (sheet) { document.body.append(scrim, panel); scrim.hidden = false; document.documentElement.style.overflow = 'hidden'; W() && W().lenis && W().lenis.stop && W().lenis.stop(); }
+      input.value = seed; filter(seed);
+      if (!seed && value) setActive(opts.find(x => x.dataset.slug === value.slug));
+      if (fine() || seed || !sheet) input.focus({ preventScroll: true }); else lb.focus({ preventScroll: true });
+      document.addEventListener('pointerdown', outside, true);
+    };
+    const close = (refocus = true) => {
+      if (!isOpen()) return;
+      wrap.dataset.open = 'false'; btn.setAttribute('aria-expanded', 'false'); panel.hidden = true; scrim.hidden = true;
+      document.documentElement.style.overflow = ''; W() && W().lenis && W().lenis.start && W().lenis.start();
+      document.removeEventListener('pointerdown', outside, true);
+      if (panel.parentNode !== wrap) wrap.append(scrim, panel);
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    const outside = e => { if ((!wrap.contains(e.target) && !panel.contains(e.target)) || e.target === scrim) close(false); };
+    const choose = el => {
+      if (!el) return;
+      value = list.find(b => b.slug === el.dataset.slug) || null;
+      paintBtn(); close();
+      o.onSelect && o.onSelect(value);
+    };
+    const move = d => { const v = visible(); if (!v.length) return; let i = v.indexOf(opts[active]); i = i < 0 ? (d > 0 ? 0 : v.length - 1) : Math.max(0, Math.min(v.length - 1, i + d)); setActive(v[i]); };
+    btn.addEventListener('click', () => isOpen() ? close() : open());
+    btn.addEventListener('keydown', e => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); if (e.key === 'ArrowUp') move(-1); }
+      else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(e.key); }
+    });
+    const keys = e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+      else if (e.key === 'Home' && e.target !== input) { e.preventDefault(); setActive(visible()[0]); }
+      else if (e.key === 'End' && e.target !== input) { e.preventDefault(); const v = visible(); setActive(v[v.length - 1]); }
+      else if (e.key === 'PageDown') { e.preventDefault(); move(6); }
+      else if (e.key === 'PageUp') { e.preventDefault(); move(-6); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(opts[active]); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (input.value) { input.value = ''; filter(''); } else close(); }
+      else if (e.key === 'Tab') close(false);
+      else if (e.target === lb && e.key.length === 1 && /\S/.test(e.key)) { input.focus(); }
+    };
+    input.addEventListener('keydown', keys); lb.addEventListener('keydown', keys);
+    input.addEventListener('input', () => filter(input.value));
+    lb.addEventListener('click', e => choose(e.target.closest('[role=option]')));
+    lb.addEventListener('pointermove', e => { const el = e.target.closest('[role=option]'); if (el && opts[active] !== el) setActive(el, false); });
+    panel.querySelector('.bp-x').addEventListener('click', () => close());
+    scrim.addEventListener('click', () => close());
+    paintBtn();
+    return { open, close, get value() { return value; }, set(slug) { value = list.find(b => b.slug === slug) || null; paintBtn(); } };
+  }
+
+  window.WFBrands = { logo, picker, hasLogo, LOGOS, injectCSS };
 })();

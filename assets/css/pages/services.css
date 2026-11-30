@@ -59,25 +59,49 @@
 .sv-step .ic { position: absolute; right: -40px; bottom: -40px; width: 160px; height: 160px; opacity: .14; color: #fff; transition: transform 1s var(--ease), opacity .4s; }
 .sv-step:hover .ic { transform: rotate(120deg); opacity: .3; }
 .sv-step:hover .n { -webkit-text-stroke-color: var(--red); }
-.sv-process.is-pinned .sv-track { overflow: visible; scroll-snap-type: none; }
+.sv-process.is-pinned .sv-track { overflow: visible; scroll-snap-type: none; width: max-content; }
+@media (max-width: 759px) { .sv-process.is-pinned .sv-process-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 28px 0; } .sv-process.is-pinned .sv-step { flex-basis: 80vw; min-height: 300px; } }
 
 /* estimator */
+.sv-est > * { min-width: 0; }
 .sv-est { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 70px); align-items: center; }
 .sv-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .sv-chips .chip { min-height: 48px; padding: 0 18px; font-size: .98rem; }
 .sv-chips .chip svg { width: 20px; color: var(--red); }
 .sv-chips .chip[aria-pressed="true"] svg { color: #fff; }
 .sv-clock-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(20px, 3vw, 34px); box-shadow: var(--shadow); }
-.sv-clock { position: relative; width: min(100%, 260px); margin: 0 auto 18px; aspect-ratio: 1; }
-.sv-clock svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.sv-clock .trk { fill: none; stroke: var(--bg-3); stroke-width: 14; }
-.sv-clock .arc { fill: none; stroke: var(--red); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 603; stroke-dashoffset: 603; transition: stroke-dashoffset .8s var(--ease); }
-.sv-clock #sv-ticks line { stroke: var(--line-2); stroke-width: 2; }
-.sv-clock-in { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.sv-clock-in .mono { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--text); }
+.sv-gauge { position: relative; width: min(100%, 320px); margin: 0 auto 10px; }
+.sv-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sv-gauge .g-trk { fill: none; stroke: var(--bg-3); stroke-width: 10; stroke-linecap: round; }
+.sv-gauge .g-arc { fill: none; stroke: var(--text); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.34,1.3,.5,1), stroke .3s; }
+.sv-gauge.is-red .g-arc { stroke: var(--red); }
+.sv-gauge .g-red { fill: none; stroke: var(--red); stroke-width: 3; opacity: .85; }
+.sv-gauge line { stroke: var(--text-3); stroke-linecap: round; }
+.sv-gauge line.mj { stroke: var(--text); stroke-width: 2.4; }
+.sv-gauge line.mn { stroke-width: 1.2; opacity: .7; }
+.sv-gauge line.rl { stroke: var(--red); }
+.sv-gauge text { font-family: var(--f-wall); font-style: italic; font-weight: 700; font-size: 13px; fill: var(--text-2); text-anchor: middle; letter-spacing: .04em; }
+.sv-gauge text.rl { fill: var(--red-ink); }
+.sv-gauge .g-needle { transform-origin: 0 0; transition: transform 1.1s cubic-bezier(.34,1.45,.5,1); }
+.sv-gauge .g-needle path { fill: var(--red); filter: drop-shadow(0 2px 4px rgba(225,6,0,.35)); }
+.sv-gauge .g-needle .hub { fill: var(--text); }
+.sv-gauge .g-needle .hub-in { fill: var(--bg); }
+.sv-gauge-in { text-align: center; margin-top: -4px; }
+.sv-gauge-in .mono { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; color: var(--text); line-height: 1.1; }
+.sv-gauge-in .wall { font-size: .8rem; color: var(--text-3); }
+.sv-gauge-odo { display: flex; justify-content: space-between; padding: 0 14%; margin-top: -6px; font-family: var(--f-mono); font-size: .68rem; color: var(--text-3); letter-spacing: .12em; }
+@media (prefers-reduced-motion: reduce) { .sv-gauge .g-needle, .sv-gauge .g-arc { transition: none; } }
 .sv-est-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px dashed var(--line-2); }
 .sv-est-row .price { font-size: 1.8rem; }
 @media (max-width: 900px) { .sv-est { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .sv-chips { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: max-content; gap: 8px; overflow-x: auto; margin: 18px calc(var(--gutter) * -1) 0; padding: 2px var(--gutter) 10px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 28px), transparent); }
+  .sv-chips::-webkit-scrollbar { display: none; }
+  .sv-chips .chip { min-height: 40px; padding: 0 14px; font-size: .88rem; scroll-snap-align: start; white-space: nowrap; }
+  .sv-chips .chip svg { width: 17px; }
+  .sv-est .lead { font-size: 1rem; }
+  .sv-gauge { width: min(100%, 280px); }
+}
 
 /* detail cards */
 .sv-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }

@@ -34,14 +34,33 @@
   /* estimator */
   const chips = $('#sv-chips'), sel = new Set(['wheel-fitment', 'balancing']);
   chips.innerHTML = D.services.map(s => `<button class="chip" aria-pressed="${sel.has(s.id)}" data-s="${s.id}">${icon(s.icon)} ${esc(s.name)}</button>`).join('');
-  const ticks = $('#sv-ticks'); let t = '';
-  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 80 : 74; t += `<line x1="${110 + Math.cos(a) * r1}" y1="${110 + Math.sin(a) * r1}" x2="${110 + Math.cos(a) * 84}" y2="${110 + Math.sin(a) * 84}"/>`; }
-  ticks.innerHTML = t;
+  /* speedometer-style time gauge: 0–8 h over a 240° sweep */
+  const CX = 130, CY = 132, GR = 104, A0 = 150, SW = 240, MAXM = 480;
+  const pt = (deg, r) => { const a = deg * Math.PI / 180; return [CX + Math.cos(a) * r, CY + Math.sin(a) * r]; };
+  const arcD = (d0, d1, r) => { const [x0, y0] = pt(d0, r), [x1, y1] = pt(d1, r); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+  const degFor = m => A0 + SW * Math.min(1, m / MAXM);
+  $('#sv-g-trk').setAttribute('d', arcD(A0, A0 + SW, GR));
+  $('#sv-g-arc').setAttribute('d', arcD(A0, A0 + SW, GR));
+  $('#sv-g-red').setAttribute('d', arcD(degFor(360), A0 + SW, GR + 9));
+  const gArc = $('#sv-g-arc'), GL = gArc.getTotalLength(); gArc.style.strokeDasharray = GL; gArc.style.strokeDashoffset = GL;
+  let sc = '';
+  for (let q = 0; q <= 32; q++) { // every 15 min
+    const m = q * 15, d = degFor(m), major = q % 4 === 0, half = q % 2 === 0;
+    const [x0, y0] = pt(d, GR - (major ? 20 : half ? 14 : 10)), [x1, y1] = pt(d, GR - 5);
+    sc += `<line class="${major ? 'mj' : 'mn'}${m >= 360 ? ' rl' : ''}" x1="${x0.toFixed(2)}" y1="${y0.toFixed(2)}" x2="${x1.toFixed(2)}" y2="${y1.toFixed(2)}"/>`;
+    if (major) { const [tx, ty] = pt(d, GR - 34); sc += `<text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" class="${m >= 360 ? 'rl' : ''}">${m / 60}${m ? 'h' : ''}</text>`; }
+  }
+  $('#sv-g-scale').innerHTML = sc;
+  const needle = $('#sv-needle');
+  needle.style.transform = `rotate(${A0 + 90}deg)`;
   let shownT = 0, shownP = 0;
   function est() {
     const ss = D.services.filter(s => sel.has(s.id));
     const m = ss.reduce((a, s) => a + s.mins, 0), p = ss.reduce((a, s) => a + (s.from || 0), 0);
-    const frac = Math.min(1, m / 480); $('#sv-arc').style.strokeDashoffset = 603 * (1 - frac);
+    const frac = Math.min(1, m / MAXM); gArc.style.strokeDashoffset = GL * (1 - frac);
+    needle.style.transform = `rotate(${degFor(m) + 90}deg)`;
+    $('.sv-gauge').classList.toggle('is-red', m >= 360);
+    $('.sv-gauge').setAttribute('aria-label', `Estimated bay time ${fmt(m)}`);
     tween(shownT, m, v => $('#sv-est-time').textContent = v ? fmt(Math.round(v / 5) * 5 || 5) : '0 min'); shownT = m;
     tween(shownP, p, v => $('#sv-est-price').textContent = money(v)); shownP = p;
     const b = $('#sv-est-book'); b.href = ss.length ? `book.html?service=${ss.map(s => s.id).join(',')}` : 'book.html';
@@ -72,14 +91,14 @@
   /* pinned horizontal process (desktop) */
   document.addEventListener('DOMContentLoaded', () => {
     const sec = $('.sv-process'), track = $('#sv-track'), fill = $('#sv-proc-fill');
-    if (!window.gsap || !window.ScrollTrigger || WF.reduce || innerWidth < 900) {
+    if (!window.gsap || !window.ScrollTrigger || WF.reduce) {
       track.addEventListener('scroll', () => { fill.style.width = (track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth) * 100) + '%'; }, { passive: true });
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
     sec.classList.add('is-pinned');
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth + 80);
-    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: s => fill.style.width = (s.progress * 100) + '%' } });
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth + (innerWidth < 760 ? 24 : 80));
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist() * (innerWidth < 760 ? 1.4 : 1), pin: true, anticipatePin: 1, scrub: 0.6, invalidateOnRefresh: true, onUpdate: s => fill.style.width = (s.progress * 100) + '%' } });
     gsap.from('.sv-step', { y: 60, opacity: 0, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
     gsap.utils.toArray('.sv-ph').forEach((el, i) => gsap.to(el, { yPercent: (i % 2 ? -12 : 10), ease: 'none', scrollTrigger: { trigger: '.sv-hero', start: 'top top', end: 'bottom top', scrub: true } }));
   });

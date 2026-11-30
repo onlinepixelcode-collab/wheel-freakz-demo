@@ -1,4 +1,4 @@
-/* Shared helpers for compare / cart / checkout / quote (fork A pages) */
+/* Shared helpers for compare / quote pages */
 (function () {
   const W = window.WF, D = window.WF_DATA, F = window.WFFit;
   const esc = W.esc, B = W.BASE;
@@ -6,7 +6,7 @@
   function findWheel(id) { return D.allWheels.find(w => w.id === id); }
   function findTyre(id) { return D.tyres.find(t => t.id === id); }
 
-  /* Thumbnail for any cart/quote/compare item */
+  /* Thumbnail for any quote/compare item */
   function thumb(it, cls = '') {
     if (it.type === 'wheel' || (it.key || '').startsWith('wheel:')) {
       const w = findWheel(it.id);

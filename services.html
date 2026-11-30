@@ -7,7 +7,7 @@
 <meta name="description" content="Tyre and wheel fitment, balancing, shocks, lowering springs, coilovers, brakes, hub-centric spacers, vehicle services and custom builds at Wheel Freakz, Randburg.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="wf-base" content="">
-<link rel="icon" href="assets/brand/mark.png">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wheel Freakz">
@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/brand/mark.png">
-<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>try{var o=JSON.parse(localStorage.getItem('wf_themeOverride')||'null'),h=new Date().getHours(),t=(o&&o.until>Date.now())?o.t:((h>=18||h<6)?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
@@ -81,11 +81,16 @@
         <div class="sv-chips" id="sv-chips"></div>
       </div>
       <div class="sv-clock-card">
-        <div class="sv-clock" aria-hidden="true">
-          <svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" class="trk"/><circle cx="110" cy="110" r="96" class="arc" id="sv-arc"/>
-          <g id="sv-ticks"></g></svg>
-          <div class="sv-clock-in"><div class="mono" id="sv-est-time">0 min</div><span class="wall">bay time</span></div>
-        </div>
+        <div class="sv-gauge" role="img" aria-label="Estimated bay time gauge">
+          <svg viewBox="0 0 260 196" aria-hidden="true">
+            <g id="sv-g-scale"></g>
+            <path id="sv-g-trk" class="g-trk"/>
+            <path id="sv-g-red" class="g-red"/>
+            <path id="sv-g-arc" class="g-arc"/>
+            <g transform="translate(130 132)"><g id="sv-needle" class="g-needle"><path d="M-3.2 6 L-1.2 -92 L1.2 -92 L3.2 6 Z"/><circle r="11" class="hub"/><circle r="4" class="hub-in"/></g></g>
+          </svg>
+          <div class="sv-gauge-in"><div class="mono" id="sv-est-time">0 min</div><span class="wall">bay time</span></div>
+                  </div>
         <div class="sv-est-row"><span class="label">From</span><span class="price" id="sv-est-price">R 0</span></div>
         <p class="demo-note mb-2">Demo pricing — labour “from” prices, parts quoted separately</p>
         <a class="btn btn-primary btn-block" id="sv-est-book" href="book.html">Book this combo</a>

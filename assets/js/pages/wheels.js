@@ -5,45 +5,38 @@
   const ALL = D.allWheels;
   const reduce = WF.reduce;
 
-  /* ---------------- Hero carousel ---------------- */
-  const FEAT = ['rally-mesh', 'split-y', 'bronze-10', 'lm-mesh', 'arrow-ff', 'twist-dish'].map(id => ALL.find(w => w.id === id)).filter(Boolean);
-  const stage = $('#rh-stage'), dots = document.querySelector('.rh-dots');
-  let idx = 0, spins = [], timer;
-  stage.innerHTML = FEAT.map((w, i) => `<div class="rh-wheel" data-i="${i}"><img src="${w.render}" alt="${esc(w.brand + ' ' + w.name)} — ${esc(w.colour)}" ${i > 1 ? 'loading="lazy"' : ''} draggable="false" style="transform:rotate(var(--spin,0deg))"></div>`).join('');
-  dots.innerHTML = FEAT.map((w, i) => `<button role="tab" aria-label="${esc(w.name)}" data-dot="${i}"></button>`).join('');
-  $('[data-rh-total]').textContent = ' / ' + String(FEAT.length).padStart(2, '0');
-  const wheelsEls = [...stage.children];
-  wheelsEls.forEach(el => { spins.push(FX.spin(el)); el.addEventListener('click', () => { const i = +el.dataset.i; if (i !== idx) go(i); }); });
-  function go(i) {
-    idx = (i + FEAT.length) % FEAT.length;
-    wheelsEls.forEach((el, k) => {
-      const d = (k - idx + FEAT.length) % FEAT.length;
-      el.className = 'rh-wheel ' + (d === 0 ? '' : d === 1 ? 'is-right' : d === FEAT.length - 1 ? 'is-left' : 'is-hidden');
-      el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
-    });
-    const w = FEAT[idx];
-    $('[data-rh-count]').textContent = String(idx + 1).padStart(2, '0');
-    $('[data-rh-brand]').textContent = `${w.brand} · ${w.look}`;
-    $('[data-rh-name]').textContent = w.name;
-    $('[data-rh-desc]').textContent = w.desc;
-    $('[data-rh-link]').href = `wheel.html?id=${w.id}`;
-    [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === idx));
-    if (!reduce) spins[idx].set(spins[idx].get() - 120);
+  /* ---------------- Hero: showroom wall of real cut-outs + live counts ---------------- */
+  const WALL = ['rally-mesh', 'bronze-10', 'lm-mesh', 'honeycomb-classic', 'arrow-ff', 'vortex', 'twist-dish', 'turbine-20-dark', 'split-y'].map(id => ALL.find(w => w.id === id && w.real)).filter(Boolean);
+  const wall = $('#sw-wall'), spot = $('#sw-spot');
+  wall.innerHTML = WALL.map((w, i) => `<li class="sw-tile" data-i="${i}"><a href="wheel.html?id=${w.id}" aria-label="${esc(w.brand + ' ' + w.name)} — ${esc(w.colour)}">${WF.studio(w.render, '', w.img || '')}<span class="sw-cap">${esc(w.name)}</span></a></li>`).join('');
+  wall.querySelectorAll('img').forEach((im, i) => { im.alt = ''; if (i < 4) { im.loading = 'eager'; im.fetchPriority = i < 2 ? 'high' : 'auto'; } });
+  const tiles = [...wall.children];
+  let si = 0, sTimer;
+  function spotlight(i) {
+    si = (i + WALL.length) % WALL.length;
+    tiles.forEach((t, k) => t.classList.toggle('is-spot', k === si));
+    const w = WALL[si];
+    spot.innerHTML = `<span class="wall">Spotlight</span> <b>${esc(w.name)}</b> · ${esc(w.colour)} · ${esc(w.build)} · from ${WF.money(WF.minPrice(w) * 4)} <span class="muted">(demo)</span>`;
   }
-  document.querySelector('[data-rh="prev"]').addEventListener('click', () => { go(idx - 1); restart(); });
-  document.querySelector('[data-rh="next"]').addEventListener('click', () => { go(idx + 1); restart(); });
-  dots.addEventListener('click', e => { const b = e.target.closest('[data-dot]'); if (b) { go(+b.dataset.dot); restart(); } });
-  FX.swipe(stage, () => { go(idx + 1); restart(); }, () => { go(idx - 1); restart(); });
-  document.querySelector('.rims-hero').addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
-  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(idx + 1), 6500); }
-  go(0); restart();
-  document.querySelector('.rims-hero').addEventListener('mouseenter', () => clearInterval(timer));
-  document.querySelector('.rims-hero').addEventListener('mouseleave', restart);
-  // scroll: words drift apart, wheel spins as the hero leaves
+  const visibleTiles = () => tiles.filter(t => t.offsetParent !== null).length || tiles.length;
+  function spotRun() { clearInterval(sTimer); if (!reduce) sTimer = setInterval(() => spotlight((si + 1) % visibleTiles()), 2600); }
+  spotlight(0); spotRun();
+  wall.addEventListener('pointerover', e => { const t = e.target.closest('.sw-tile'); if (t) { clearInterval(sTimer); spotlight(+t.dataset.i); } });
+  wall.addEventListener('focusin', e => { const t = e.target.closest('.sw-tile'); if (t) { clearInterval(sTimer); spotlight(+t.dataset.i); } });
+  wall.addEventListener('pointerleave', spotRun);
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(sTimer) : spotRun());
+  // live counts straight from the catalogue
+  (() => {
+    const dias = ALL.flatMap(w => w.sizes.map(s => s.d));
+    const stats = { instore: ALL.filter(w => w.range === 'instore').length, brands: new Set(ALL.map(w => w.brand)).size, order: ALL.filter(w => w.range === 'order').length, all: ALL.length };
+    Object.entries(stats).forEach(([k, v]) => document.querySelectorAll(`[data-stat="${k}"]`).forEach(el => { el.textContent = v; if (!reduce && k !== 'all') FX.tween(el, v); }));
+    document.querySelectorAll('[data-stat="sizes"]').forEach(el => el.textContent = `${Math.min(...dias)}–${Math.max(...dias)}"`);
+  })();
+  document.querySelector('[data-sw-finder]').addEventListener('click', e => { e.preventDefault(); const f = document.getElementById('finder'); WF.lenis ? WF.lenis.scrollTo(f, { offset: -90 }) : f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => { const i = f.querySelector('input, select, button'); i && i.focus({ preventScroll: true }); }, 700); });
   window.addEventListener('DOMContentLoaded', () => {
     if (!window.gsap || !window.ScrollTrigger || reduce) return;
-    gsap.to('.rh-word', { xPercent: -8, ease: 'none', scrollTrigger: { trigger: '.rims-hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('#rh-stage', { yPercent: 18, scale: .9, ease: 'none', scrollTrigger: { trigger: '.rims-hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => spins[idx].set(s.progress * 360) } });
+    gsap.from('.sw-tile', { opacity: 0, y: 30, scale: .94, duration: .9, ease: 'power3.out', stagger: { each: .06, from: 'center' } });
+    gsap.to('.sw-wall', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.sw-hero', start: 'top top', end: 'bottom top', scrub: true } });
   });
 
   /* ---------------- Finder ---------------- */
@@ -103,7 +96,7 @@
       ${GROUPS.map(chipGroup).join('')}
       <div class="f-group"><div class="label"><span>Bolt pattern (PCD)</span></div><select class="select" id="f-pcd"><option value="">Any PCD</option>${['4x100', '4x108', '4x114.3', '5x100', '5x112', '5x114.3', '5x120', '5x130', '6x139.7'].map(p => `<option ${S.pcd === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
       <div class="f-group"><div class="label"><span>Offset (ET)</span></div><select class="select" id="f-et"><option value="">Any offset</option>${['15–25', '26–35', '36–45', '46–55'].map(p => `<option ${S.et === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
-      <div class="f-apply"><button class="btn btn-primary btn-block" data-close-filters>Show <span data-n>0</span> wheels</button></div>`;
+      <div class="f-apply"><button class="btn btn-primary btn-block" data-close-filters>Show <span data-res-n>0</span> wheels</button></div>`;
   }
   fEl.addEventListener('click', e => {
     const c = e.target.closest('[data-f]');
@@ -121,6 +114,14 @@
   });
   $('#open-filters').addEventListener('click', () => WF.openLayer(fEl));
   $('#sort').addEventListener('change', e => { S.sort = e.target.value; renderGrid(); });
+  // grid / showroom layout toggle (remembered per browser)
+  const viewBtns = [...document.querySelectorAll('[data-view]')];
+  viewBtns[0].innerHTML = icon('grid'); viewBtns[1].innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg>';
+  function setView(v) { $('#grid').classList.toggle('is-showroom', v === 'showroom'); viewBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v)); WF.store.set('wheels_view', v); }
+  viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  setView(WF.store.get('wheels_view', 'grid'));
+  // sticky bar gets a shadow once it sticks
+  (() => { const bar = $('#res-bar'), s0 = document.createElement('div'); s0.setAttribute('aria-hidden', 'true'); bar.before(s0); new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < 120), { rootMargin: '-80px 0px 0px 0px' }).observe(s0); })();
   document.querySelectorAll('[data-range]').forEach(b => b.addEventListener('click', () => { S.range = b.dataset.range; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x === b)); update(); }));
   document.addEventListener('click', e => { if (e.target.closest('[data-clear-filters]')) { clearAll(); } });
   function clearAll() { ['brand', 'look', 'colour', 'build', 'd', 'w'].forEach(k => S[k].clear()); S.pcd = S.et = S.cb = ''; S.price = null; S.range = 'all'; document.querySelectorAll('[data-range]').forEach(x => x.setAttribute('aria-pressed', x.dataset.range === 'all')); update(); }
@@ -152,8 +153,8 @@
       ? `We found <span class="n" data-n-title>${list.length}</span> wheels for your ${esc(car.label)} — <button data-open-garage>Edit</button>`
       : `We found <span class="n" data-n-title>${list.length}</span> wheels${car ? '' : ' — <button data-open-garage>add your car</button>'}`;
     FX.tween(t.querySelector('[data-n-title]'), list.length);
-    document.querySelectorAll('[data-n]').forEach(n => n.textContent = list.length);
-    if (!reduce) [...grid.children].slice(0, 16).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+    document.querySelectorAll('[data-res-n]').forEach(n => n.textContent = list.length);
+    if (!reduce) [...grid.children].slice(0, 8).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
     renderActive();
   }
   function renderActive() {

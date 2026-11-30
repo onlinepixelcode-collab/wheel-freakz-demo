@@ -53,11 +53,11 @@
       <div class="flex between mt-2"><span class="label">Quantity</span><div class="qty"><button data-q="-1" aria-label="Fewer">${icon('minus')}</button><output id="b-qty">${qty}</output><button data-q="1" aria-label="More">${icon('plus')}</button></div></div>`}
       <div class="buy-total"><span class="label">${rear ? '2 front + 2 rear' : qty + ' × ' + money(price)}</span><span class="price" id="b-total" data-v="0"></span></div>
       <div class="flex flex-wrap">
-        <button class="btn btn-primary" id="b-add" data-magnetic>${icon('cart')} Add to cart</button>
+        <button class="btn btn-primary" id="b-add" data-magnetic>${icon('quote')} Add to quote</button>
         <a class="btn btn-dark" href="book.html?tyre=${t.id}&size=${encodeURIComponent(size)}">${icon('calendar')} Book fitment</a>
         <button class="icon-btn ${WF.compare.has(key) ? 'is-on' : ''}" data-compare='${esc(JSON.stringify({ key, type: 'tyre', id: t.id, size }))}' aria-label="Compare">${icon('compare')}</button>
       </div>
-      <p class="demo-note mt-2 mb-0">Demo pricing · fitted &amp; balanced</p>
+      <p class="demo-note mt-2 mb-0">Demo pricing — final quote confirmed by the team · fitted &amp; balanced</p>
       ${c ? `<p class="small mt-2 mb-0">${F.tyreAvail(t, c.front.tyre) ? `✓ Available in your ${esc(c.short)}’s ${esc(c.front.tyre)}` : `Your ${esc(c.short)} runs ${esc(c.front.tyre)} — not in this tyre’s range.`}</p>` : ''}`;
     FX.tween($('#b-total'), tot, money);
     renderSpecs();
@@ -72,10 +72,10 @@
     if (e.target.closest('#b-add')) {
       const price = F.tyrePrice(t, size);
       if (rear) {
-        WF.cart.add({ key: `tyre:${t.id}:${size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${size} (front)`, price, qty: 2, img, meta: 'Fitted & balanced' });
-        WF.cart.add({ key: `tyre:${t.id}:${rear}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${rear} (rear)`, price: F.tyrePrice(t, rear), qty: 2, img, meta: 'Fitted & balanced' });
-      } else WF.cart.add({ key: `tyre:${t.id}:${size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${size}`, price, qty, img, meta: 'Fitted & balanced' });
-      WF.toast(`${esc(t.name)} added to cart`, { icon: 'cart', link: 'cart.html', linkText: 'Cart' });
+        WF.quote.add({ key: `tyre:${t.id}:${size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${size} (front)`, price, qty: 2, img, meta: 'Fitted & balanced' });
+        WF.quote.add({ key: `tyre:${t.id}:${rear}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${rear} (rear)`, price: F.tyrePrice(t, rear), qty: 2, img, meta: 'Fitted & balanced' });
+      } else WF.quote.add({ key: `tyre:${t.id}:${size}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${size}`, price, qty, img, meta: 'Fitted & balanced' });
+      WF.toast(`${esc(t.name)} added to your quote`, { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
     }
   });
 

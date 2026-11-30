@@ -170,6 +170,8 @@
     WFX.pop($('#priceVal'));
     const q = new URLSearchParams({ service: 'wheel-fitment', wheel: st.wheel.id, size: st.size });
     $('#bookBtn').href = `book.html?${q}`;
+    const qb = $('#quoteBtn');
+    if (qb) { qb.disabled = false; qb.dataset.addQuote = JSON.stringify({ key: `wheel:${st.wheel.id}:${s.d}`, type: 'wheel', id: st.wheel.id, name: `${st.wheel.brand} ${st.wheel.name} ${s.d}"`, price: s.p, qty: 4, img: st.wheel.render, meta: `Set of 4 · ${s.d}×${s.w}J · seen on my car in the visualiser` }); }
   }
 
   function afterPositions() { renderHandles(); render(); step(st.car ? 3 : 2); if (st.car) step(3); }

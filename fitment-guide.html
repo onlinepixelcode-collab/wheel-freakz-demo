@@ -7,7 +7,7 @@
 <meta name="description" content="Interactive wheel and tyre fitment guide: decode any tyre size, see PCD and offset explained, plus-size safely and diagnose irregular tyre wear.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="wf-base" content="">
-<link rel="icon" href="assets/brand/mark.png">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wheel Freakz">
@@ -17,8 +17,8 @@
 <meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/brand/mark.png">
-<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>try{var o=JSON.parse(localStorage.getItem('wf_themeOverride')||'null'),h=new Date().getHours(),t=(o&&o.until>Date.now())?o.t:((h>=18||h<6)?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
@@ -65,9 +65,10 @@
         <div class="g-sidewall" id="swRow" role="group" aria-label="Tyre size parts"></div>
         <div class="g-tip" id="swTip" aria-live="polite">Hover a number to see what it means.</div>
         <div class="g-dec-grid">
-          <figure class="g-fig"><svg id="decSvg" viewBox="0 0 520 360" role="img" aria-label="Tyre and wheel cross-section"></svg><figcaption class="small muted">Cross-section, to scale</figcaption></figure>
+          <figure class="g-fig"><svg id="decSvg" viewBox="0 0 520 360" role="img" aria-label="Tyre and wheel cross-section"></svg><figcaption class="small muted">Side view, section A–A and sidewall decoder, drawn to scale from the size</figcaption></figure>
           <div class="spec-grid" id="decSpecs"></div>
         </div>
+        <p class="small muted mt-2">Curious what's under the rubber? <a class="text-link" href="tyres.html#inside-the-tyre">See the eight layers inside a tyre</a>.</p>
       </section>
 
       <!-- 02 -->
@@ -119,7 +120,7 @@
       <section class="g-ch" id="plus" aria-labelledby="h-plus">
         <span class="eyebrow"><span class="num">05</span> Plus-sizing</span>
         <h2 class="h2 split" id="h-plus">Bigger wheels, same speedo</h2>
-        <p class="lead">Go up an inch in wheel, down in sidewall. Keep the overall diameter within about ±2.5% and your speedo, ABS and gearing stay happy.</p>
+        <p class="lead">Go up an inch in wheel, down in sidewall. Keep the overall diameter within ±3% (we aim for under 2.5%) and your speedo, ABS and gearing stay happy. Everything below is drawn to scale.</p>
         <div class="g-plus-in"><div class="field"><label for="plusBase">Factory size</label><input class="input mono" id="plusBase" value="225/45 R17"></div><button class="btn btn-dark" id="useCar" type="button">Use my car</button></div>
         <div class="g-plus" id="plusOut"></div>
       </section>

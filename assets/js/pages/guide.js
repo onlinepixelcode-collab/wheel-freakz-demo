@@ -16,11 +16,12 @@
     $('#swRow').innerHTML = d.parts.map((p, i) => `<button type="button" class="g-part" data-i="${i}" aria-describedby="swTip"><b>${esc(p.k)}</b><small>${esc(p.label)}</small></button>${i === 0 ? '<span class="g-sep">/</span>' : ''}`).join('');
     const tip = $('#swTip');
     $('#swRow').querySelectorAll('.g-part').forEach(b => { const p = d.parts[+b.dataset.i]; const say = () => { tip.innerHTML = `<b>${esc(p.label)}:</b> ${esc(p.text)}`; $('#swRow').querySelectorAll('.g-part').forEach(x => x.classList.toggle('on', x === b)); }; b.addEventListener('mouseenter', say); b.addEventListener('focus', say); b.addEventListener('click', say); });
-    $('#decSvg').outerHTML = Dg.tyre(d).replace('<svg ', '<svg id="decSvg" ');
-    const rev = Math.round(1e6 / (Math.PI * d.diameter));
+    $('#decSvg').outerHTML = Dg.tyre(d, { raw: str }).replace('<svg ', '<svg id="decSvg" ');
+    const gm = Dg.geo(d), r1 = n => Math.round(n * 10) / 10, mk = Dg.parseMarking(str) || {};
+    const kg = mk.li ? Dg.LOAD[mk.li] : null, kmh = mk.sr ? (mk.srOver ? '300+' : Dg.SPEED[mk.sr]) : null;
     $('#decSpecs').innerHTML = [
-      ['Overall diameter', `${d.diameter} mm`], ['Sidewall height', `${d.sidewall} mm`], ['Section width', `${d.w} mm`], ['Rim', `${d.d}"`],
-      ['Revs per km', `${rev}`], ['Load', d.loadKg ? `${d.li} · ${d.loadKg} kg` : '—'], ['Speed', d.speedKmh ? `${d.sr} · ${d.speedKmh} km/h` : '—'],
+      ['Overall diameter', `${r1(gm.od)} mm`], ['Sidewall height', `${Math.round(gm.sw * 100) / 100} mm`], ['Section width', `${d.w} mm`], ['Rim', `${d.d}" · ${r1(gm.rim)} mm`],
+      ['Circumference', `${Math.round(gm.circ)} mm`], ['Revs per km', `${Math.round(gm.rev)}`], ['Load', kg ? `${mk.li} · ${kg} kg` : '—'], ['Speed', kmh ? `${mk.srOver ? '(Y)' : mk.sr} · ${kmh} km/h` : (mk.c === 'ZR' ? 'ZR · over 240 km/h' : '—')],
       ['Tyres in stock', `<a class="text-link" href="tyres.html?size=${encodeURIComponent(d.str)}">${F.tyresForSize(d.str).length} options</a>`],
     ].map(([k, v]) => `<div class="spec"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
     $('#plusBase').value = d.str; plus();
@@ -48,7 +49,7 @@
   function drawOff() {
     const et = +$('#et').value, w = +$('#ow').value;
     $('#etVal').textContent = 'ET' + et; $('#wVal').textContent = w + 'J';
-    const r = Dg.offset(et, w, { ref });
+    const r = Dg.offset(et, w, { ref, env: true });
     $('#offSvg').outerHTML = r.svg.replace('<svg ', '<svg id="offSvg" ');
     let verdict, cls;
     if (r.archGap < 0) { verdict = `Poke — sits ${-r.archGap} mm past the arch. Expect rubbing; needs rolled arches or camber.`; cls = 'bad'; }
@@ -56,7 +57,8 @@
     else if (r.strutGap < 5) { verdict = `Tucked hard — only ${Math.max(0, r.strutGap)} mm to the strut. Likely to foul suspension; a hub-centric spacer fixes it.`; cls = 'bad'; }
     else { verdict = `Tucked — ${r.archGap} mm inside the arch. Safe, but a spacer would fill the arch.`; cls = 'mid'; }
     $('#offOut').className = 'g-callout ' + cls;
-    $('#offOut').innerHTML = `<b>${verdict}</b><br><span class="small">Versus factory ${ref.w}J ET${ref.et}: outer lip ${r.poke >= 0 ? '+' : ''}${r.poke} mm, inner lip ${r.inner >= 0 ? '+' : ''}${r.inner} mm closer to the strut.</span>`;
+    const mm = n => Math.round(n * 10) / 10, inch = n => Math.round(n / 25.4 * 100) / 100;
+    $('#offOut').innerHTML = `<b>${verdict}</b><br><span class="small">Versus the dashed ${ref.w}J ET${ref.et}: outer lip ${r.poke >= 0 ? '+' : ''}${r.poke} mm, inner lip ${r.inner >= 0 ? '+' : ''}${r.inner} mm closer to the strut.<br>Backspacing ${mm(r.bs)} mm (${inch(r.bs)}″) · frontspacing ${mm(r.fs)} mm (${inch(r.fs)}″). BS = J/2 + ET + 12.7 mm (½″ flange), measured to the inner lip. Arch and strut clearances are example values.</span>`;
   }
   $('#et').addEventListener('input', drawOff); $('#ow').addEventListener('input', drawOff); drawOff();
 
@@ -78,9 +80,8 @@
     if (!base) { out.innerHTML = `<p class="text-red-ink">Type a size like 225/45 R17</p>`; return; }
     const D0 = F.tyreDiameter(base);
     const rows = [{ step: 'Factory', str: base.str, diff: 0 }, ...F.plusSizes(base.str, [1, 2])];
-    const max = Math.max(...rows.map(r => F.tyreDiameter(F.parseTyre(r.str))));
-    out.innerHTML = rows.map(r => { const t = F.parseTyre(r.str), d = F.tyreDiameter(t), side = t.w * t.p / 100; const speedo = (100 * D0 / d).toFixed(1);
-      return `<div class="g-plus-row" data-reveal><span class="g-plus-step">${esc(r.step)}</span><div class="g-plus-vis" aria-hidden="true"><span class="tyre" style="width:${d / max * 100}%"><span class="rim" style="width:${(t.d * 25.4) / d * 100}%"></span></span></div><div class="g-plus-data"><b class="mono">${esc(r.str)}</b><span>Ø ${Math.round(d)} mm · sidewall ${Math.round(side)} mm</span><span class="${Math.abs(r.diff) > 2 ? 'text-red-ink' : ''}">${r.diff ? (r.diff > 0 ? '+' : '') + r.diff + '% · at 100 km/h you’re doing ' + (100 * d / D0).toFixed(1) : 'Speedo reads true'}</span></div></div>`; }).join('');
+    out.innerHTML = `<figure class="g-fig g-plus-fig">${Dg.plus(rows)}</figure>` + rows.map(r => { const t = F.parseTyre(r.str), d = F.tyreDiameter(t), side = t.w * t.p / 100, pct = (d / D0 - 1) * 100;
+      return `<div class="g-plus-row no-vis" data-reveal><span class="g-plus-step">${esc(r.step)}</span><div class="g-plus-data"><b class="mono">${esc(r.str)}</b><span>Ø ${(Math.round(d * 10) / 10)} mm · sidewall ${(Math.round(side * 10) / 10)} mm · ${t.w} mm wide</span><span class="${Math.abs(pct) > 3 ? 'text-red-ink' : ''}">${r.step === 'Factory' ? 'Speedo reads true (reference)' : (pct > 0 ? '+' : '') + pct.toFixed(2) + '% diameter · speedo shows 100 km/h, you’re doing ' + (100 * d / D0).toFixed(1) + (Math.abs(pct) > 3 ? ' — beyond ±3%, not recommended' : '')}</span></div></div>`; }).join('');
     WF.reveal(out);
   }
   $('#plusBase').addEventListener('input', plus);
@@ -94,11 +95,11 @@
 
   /* ---------- 07 wear ---------- */
   const SVC = { suspension: 'Suspension & alignment check', 'tyre-fitment': 'Tyre check', puncture: 'Puncture & repairs', balancing: 'Balancing', shocks: 'Shocks' };
-  $('#wearGrid').innerHTML = Object.keys(Dg.WEAR).map(k => `<button type="button" class="g-wear-card" role="listitem" data-w="${k}" data-tilt="8">${Dg.wear(k)}<b>${esc(Dg.WEAR[k].name)}</b></button>`).join('');
+  $('#wearGrid').innerHTML = Object.keys(Dg.WEAR).map(k => `<button type="button" class="g-wear-card" role="listitem" data-w="${k}" data-tilt="8">${Dg.wear(k)}<b>${esc(Dg.WEAR[k].name)}</b><small>${esc(Dg.WEAR[k].short)}</small></button>`).join('');
   function showWear(k) {
     const W = Dg.WEAR[k];
     $('#wearGrid').querySelectorAll('.g-wear-card').forEach(b => b.classList.toggle('on', b.dataset.w === k));
-    $('#wearDetail').innerHTML = `<div class="g-wear-d"><div><span class="eyebrow">${esc(W.name)}</span><h3 class="h4">What’s causing it</h3><p>${esc(W.cause)}</p><h3 class="h4">The fix</h3><p>${esc(W.fix)}</p></div><div class="flex flex-wrap"><a class="btn btn-primary" href="book.html?service=${W.svc}">Book: ${esc(SVC[W.svc])}</a><button class="btn btn-ghost" type="button" data-open-ai="My tyres show ${esc(W.name.toLowerCase())} — what should I do?">Ask Freakz</button></div></div>`;
+    $('#wearDetail').innerHTML = `<div class="g-wear-d has-fig"><div><span class="eyebrow">${esc(W.name)} · ${esc(W.short)}</span><h3 class="h4">What’s causing it</h3><p>${esc(W.cause)}</p><h3 class="h4">The fix</h3><p>${esc(W.fix)}</p><p class="small muted">New tread is about 8 mm. Wear bars sit at 1.6 mm; the legal minimum in South Africa is 1 mm across the tread.</p></div><figure class="g-fig">${Dg.wear(k, { large: true })}</figure><div class="flex flex-wrap g-wear-act"><a class="btn btn-primary" href="book.html?service=${W.svc}">Book: ${esc(SVC[W.svc])}</a><button class="btn btn-ghost" type="button" data-open-ai="My tyres show ${esc(W.name.toLowerCase())} — what should I do?">Ask Freakz</button></div></div>`;
   }
   $('#wearGrid').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) showWear(b.dataset.w); });
   showWear('camber');

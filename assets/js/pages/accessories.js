@@ -75,14 +75,14 @@
       <rect x="60" y="130" width="120" height="160" rx="8" fill="#3a3d42"/><text x="70" y="120" fill="#8C9098" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="16" letter-spacing="2">HUB</text>
       <rect x="180" y="180" width="24" height="60" fill="#5a5e65"/>
       <rect x="180" y="140" width="56" height="140" rx="4" fill="#E10600"/>
-      ${hub ? `<rect x="236" y="182" width="22" height="56" fill="#E10600"/><text x="186" y="310" fill="#FF6A66" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="15" letter-spacing="2">SPIGOT LIP</text>` : `<text x="186" y="310" fill="#FF6A66" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="15" letter-spacing="2">NO LIP</text>`}
+      ${hub ? `<rect x="236" y="182" width="22" height="56" fill="#E10600"/><text x="186" y="310" fill="#FF1F1A" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="15" letter-spacing="2">SPIGOT LIP</text>` : `<text x="186" y="310" fill="#FF1F1A" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="15" letter-spacing="2">NO LIP</text>`}
       <g class="ac-wob ${hub ? '' : 'on'}">
         <rect x="236" y="70" width="40" height="280" rx="6" fill="#C0C4CA"/>
         <rect x="276" y="40" width="190" height="340" rx="40" fill="#1d1f23" stroke="#3a3e45" stroke-width="2"/>
         <rect x="244" y="${hub ? 182 : 176}" width="${hub ? 14 : 22}" height="${hub ? 56 : 68}" fill="#141518"/>
         ${[160, 260].map(y => `<rect x="150" y="${y - 5}" width="140" height="10" rx="3" fill="#8a8d91"/>`).join('')}
       </g>
-      ${hub ? '' : `<circle cx="252" cy="210" r="30" fill="none" stroke="#FF3B36" stroke-width="3" stroke-dasharray="5 5"/><text x="290" y="410" fill="#FF6A66" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="16" letter-spacing="2">GAP → WOBBLE</text>`}
+      ${hub ? '' : `<circle cx="252" cy="210" r="30" fill="none" stroke="#FF1F1A" stroke-width="3" stroke-dasharray="5 5"/><text x="290" y="410" fill="#FF1F1A" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="16" letter-spacing="2">GAP → WOBBLE</text>`}
       <text x="290" y="30" fill="#8C9098" font-family="Barlow Condensed" font-style="italic" font-weight="700" font-size="16" letter-spacing="2">WHEEL</text>`;
   }
   function hc(mode) {
@@ -116,13 +116,13 @@
       <h3>${esc(a.name)}</h3><p class="small mb-0">${esc(a.desc)}</p>
       <div class="foot"><div class="price"><small>Demo pricing</small>${money(a.price)}</div>
         <div class="flex" style="gap:6px"><span class="qty"><button aria-label="Fewer" data-q="-1" data-id="${a.id}">${icon('minus')}</button><span data-qv="${a.id}">1</span><button aria-label="More" data-q="1" data-id="${a.id}">${icon('plus')}</button></span>
-        <button class="icon-btn" data-add="${a.id}" aria-label="Add ${esc(a.name)} to cart">${icon('cart')}</button></div></div>
+        <button class="icon-btn" data-add="${a.id}" aria-label="Add ${esc(a.name)} to quote" title="Add to quote">${icon('quote')}</button></div></div>
     </article>`; }).join('');
   $('#ac-cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; document.querySelectorAll('#ac-cats .chip').forEach(x => x.classList.toggle('is-active', x === b)); document.querySelectorAll('.ac-item').forEach(c => c.classList.toggle('hide', b.dataset.c !== 'all' && c.dataset.cat !== b.dataset.c)); });
   $('#ac-grid').addEventListener('click', e => {
     const q = e.target.closest('[data-q]');
     if (q) { const id = q.dataset.id; qty[id] = Math.max(1, Math.min(10, qty[id] + +q.dataset.q)); document.querySelector(`[data-qv="${id}"]`).textContent = qty[id]; return; }
     const a = e.target.closest('[data-add]');
-    if (a) { const it = D.accessories.find(x => x.id === a.dataset.add); WF.cart.add({ key: 'acc:' + it.id, type: 'accessory', id: it.id, name: it.name, price: it.price, qty: qty[it.id], img: 'assets/brand/mark.png' }); WF.toast(`${qty[it.id]} × ${esc(it.name)} added`, { icon: 'cart', link: 'cart.html', linkText: 'Cart' }); a.classList.add('is-on'); setTimeout(() => a.classList.remove('is-on'), 900); }
+    if (a) { const it = D.accessories.find(x => x.id === a.dataset.add); WF.quote.add({ key: 'acc:' + it.id, type: 'accessory', id: it.id, name: it.name, price: it.price, qty: qty[it.id], img: 'assets/brand/mark.png' }); WF.toast(`${qty[it.id]} × ${esc(it.name)} added to your quote`, { icon: 'quote', link: 'quote.html', linkText: 'View quote' }); a.classList.add('is-on'); setTimeout(() => a.classList.remove('is-on'), 900); }
   });
 })();

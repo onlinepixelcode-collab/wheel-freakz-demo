@@ -30,7 +30,7 @@
       ['Jobs today', jobs.length, `${jobs.filter(j => !j.demo).length} online · ${jobs.filter(j => j.demo).length} demo`],
       ['Bay utilisation', Math.min(100, Math.round(hrs / cap * 100)) + '%', `${hrs.toFixed(1)} of ${cap} bay-hours`],
       ['Open leads', leads, 'Contact form + Ask Freakz'],
-      ['Quote items', W.quote.count(), 'In this browser’s quote list'],
+      ['Quote requests', W.store.get('quotes', []).filter(x => (x.status || 'New') === 'New').length, `${W.store.get('quotes', []).length} total · this browser`],
     ].map(([k, v, s]) => `<div class="kpi" data-tilt="5"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
   }
   function cal() {
@@ -65,11 +65,20 @@
     const draw = () => { const mk = V.find(m => m.make === $('#fm').value); $('#ftb').innerHTML = `<div class="table-wrap"><table class="tbl"><thead><tr><th>Model</th><th>Gen</th><th>Years</th><th>PCD</th><th>CB</th><th>Thread</th><th>OEM front</th><th>ET range</th><th>Notes</th></tr></thead><tbody>${mk.models.flatMap(md => md.gens.map(x => `<tr><td><strong style="color:var(--text)">${esc(md.model)}</strong></td><td class="mono">${esc(x.code)}</td><td class="mono">${x.years.join('–')}</td><td class="mono">${esc(x.pcd)}</td><td class="mono">${x.cb}</td><td class="mono">${esc(x.thread)}</td><td class="mono">${esc(x.oem[0].f[0])}</td><td class="mono">${x.et.join('–')}</td><td class="small">${esc(x.notes || '')}</td></tr>`)).join('')}</tbody></table></div>`; };
     $('#fm').value = 'BMW'; $('#fm').addEventListener('change', draw); draw();
   }
+  function quoteReqs() {
+    const R = W.store.get('quotes', []);
+    const carTxt = r => typeof r.car === 'string' ? r.car : (r.car && r.car.label) || r.carText || '';
+    const itemsTxt = r => (r.items || []).map(i => `${i.qty || 1} × ${esc(i.name || i.key)}`).join('<br>') || '<span class="muted">No items</span>';
+    const STAT = ['New', 'Quoted', 'Won', 'Lost'];
+    return `<div class="flex between flex-wrap mb-2"><h2 class="h3">Quote requests</h2><span class="demo-note">Saved in this browser — connect a back end for live requests</span></div>
+      ${R.length ? `<div class="table-wrap mb-4"><table class="tbl"><thead><tr><th>Ref</th><th>Received</th><th>Customer</th><th>Car</th><th>Items &amp; needs</th><th>Fitment</th><th>Preferred</th><th>Estimate</th><th>Status</th></tr></thead><tbody>${R.map((r, i) => `<tr><td class="mono">${esc(r.ref || '')}</td><td class="mono">${esc(String(r.created ? new Date(r.created).toISOString() : '').slice(0, 10))}</td><td><strong style="color:var(--text)">${esc(r.name || '—')}</strong><br><span class="small">${r.phone ? `<a class="text-link" href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : ''}${r.email ? ` · ${esc(r.email)}` : ''}<br>Prefers ${esc(({ whatsapp: 'WhatsApp', call: 'a call', email: 'email' })[String(r.contact || r.reply || 'whatsapp').toLowerCase()] || r.contact)}</span></td><td class="small">${esc(carTxt(r))}</td><td class="small">${itemsTxt(r)}${(r.needs || []).length ? `<br><span class="muted">+ ${esc(r.needs.join(', '))}</span>` : ''}${r.notes ? `<br><em>${esc(r.notes)}</em>` : ''}</td><td class="small">${esc((r.fitment || []).join(', ') || '—')}</td><td class="small">${esc([r.date, r.time || r.when].filter(Boolean).join(' · ') || 'Flexible')}</td><td class="mono" style="white-space:nowrap">${r.estimate ? W.money(r.estimate) : '—'}<br><span class="tiny muted">demo</span></td><td><select class="select" data-qstat="${i}" aria-label="Status of ${esc(r.ref || 'quote')}" style="min-height:38px;width:auto">${STAT.map(x => `<option ${x === (r.status === 'Sent' ? 'New' : r.status || 'New') ? 'selected' : ''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`
+        : '<div class="empty mb-4"><p class="mb-0">No quote requests in this browser yet. Send one from <a class="text-link" href="quote.html">My quote</a> and it appears here.</p></div>'}`;
+  }
   function leads() {
     const L = W.store.get('leads', []).map(l => ({ ...l, src: l.source || 'Contact form' })).concat(W.store.get('ai_leads', []).map(l => ({ ...l, src: 'Ask Freakz' })));
     const q = W.quote.all();
-    $('#p-leads').innerHTML = `<div class="grid g-2"><div><h2 class="h3 mb-2">Leads</h2>${L.length ? L.map(l => `<div class="card mb-2"><div class="flex between"><strong style="color:var(--text)">${esc(l.name || 'Website visitor')}</strong><span class="badge">${esc(l.src)}</span></div><p class="small mt-1 mb-1">${esc(l.msg || l.summary || l.text || '')}</p><div class="flex flex-wrap small">${l.phone ? `<a class="text-link" href="tel:${esc(l.phone)}">${esc(l.phone)}</a>` : ''}${l.car ? `<span>${esc(l.car)}</span>` : ''}${l.at ? `<span class="muted">${esc(W.fmtDate(l.at))}</span>` : ''}</div></div>`).join('') : '<div class="empty"><p class="mb-0">No leads in this browser yet. Leads from the contact form and Ask Freakz hand-overs land here.</p></div>'}</div>
-      <div><h2 class="h3 mb-2">Quote list</h2>${q.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead><tbody>${q.map(x => `<tr><td>${esc(x.name || x.key)}</td><td class="mono">${x.qty || 1}</td><td class="mono">${x.price ? W.money(x.price) : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><p class="mb-0">No quote items yet.</p></div>'}</div></div>`;
+    $('#p-leads').innerHTML = quoteReqs() + `<div class="grid g-2"><div><h2 class="h3 mb-2">Leads</h2>${L.length ? L.map(l => `<div class="card mb-2"><div class="flex between"><strong style="color:var(--text)">${esc(l.name || 'Website visitor')}</strong><span class="badge">${esc(l.src)}</span></div><p class="small mt-1 mb-1">${esc(l.msg || l.summary || l.text || '')}</p><div class="flex flex-wrap small">${l.phone ? `<a class="text-link" href="tel:${esc(l.phone)}">${esc(l.phone)}</a>` : ''}${l.car ? `<span>${esc(l.car)}</span>` : ''}${l.at ? `<span class="muted">${esc(W.fmtDate(l.at))}</span>` : ''}</div></div>`).join('') : '<div class="empty"><p class="mb-0">No leads in this browser yet. Leads from the contact form and Ask Freakz hand-overs land here.</p></div>'}</div>
+      <div><h2 class="h3 mb-2">Open quote list <span class="small muted" style="text-transform:none">(not yet sent)</span></h2>${q.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead><tbody>${q.map(x => `<tr><td>${esc(x.name || x.key)}</td><td class="mono">${x.qty || 1}</td><td class="mono">${x.price ? W.money(x.price) : '—'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><p class="mb-0">No quote items yet.</p></div>'}</div></div>`;
   }
   function cust() {
     const u = W.store.get('user', null), bk = W.store.get('bookings', []);
@@ -92,6 +101,7 @@
       <div class="card"><div class="label mb-2">Job mix (demo %)</div>${svcs.map(([n, v]) => `<div class="bar-row"><span>${esc(n)}</span><span class="tr"><i style="width:${v / 34 * 100}%"></i></span><span class="n">${v}%</span></div>`).join('')}</div></div>
       <style>@keyframes adDraw{to{stroke-dashoffset:0}}</style>`;
   }
+  document.getElementById('p-leads').addEventListener('change', e => { const sel = e.target.closest('[data-qstat]'); if (!sel) return; const R = W.store.get('quotes', []); const r = R[+sel.dataset.qstat]; if (!r) return; r.status = sel.value; W.store.set('quotes', R); kpis(); W.toast(`${r.ref} marked ${sel.value}`); });
   const all = () => { kpis(); cal(); prod(); fit(); leads(); cust(); rep(); };
   dateEl.addEventListener('change', () => { kpis(); cal(); });
   const tl = document.querySelector('.ad-tabs'), tabs = [...tl.querySelectorAll('[role=tab]')];

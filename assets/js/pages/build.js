@@ -11,7 +11,7 @@ const TINTS = [
   { k: '#c49a62', label: 'Satin Bronze', c: '#8c6a3f' },
   { k: '#8e939b', label: 'Gunmetal', c: '#4b4f56' },
   { k: '#e3c06f', label: 'Gold', c: '#c9a14b' },
-  { k: '#ff6a5c', label: 'Freakz Red', c: '#c80500' },
+  { k: '#FF1F1A', label: 'Freakz Red', c: '#E10600' },
 ];
 const EXTRAS = [
   { id: 'spacers', label: 'Hub-centric spacers', opts: [['spacer-hc-10', '10 mm'], ['spacer-hc-15', '15 mm'], ['spacer-hc-20', '20 mm']], per: 2 },
@@ -100,7 +100,7 @@ function renderStep() {
   $('#sNum').textContent = '0' + (i + 1); $('#sName').textContent = STEPS[i]; $('#sBar').style.width = ((i + 1) / 5 * 100) + '%';
   document.querySelectorAll('.cfg-steps [data-step]').forEach(b => { b.setAttribute('aria-selected', +b.dataset.step === i); b.classList.toggle('done', +b.dataset.step < i); });
   $('#prevBtn').disabled = i === 0;
-  $('#nextBtn').textContent = i < 4 ? `Next: ${STEPS[i + 1]}` : 'Add set to cart';
+  $('#nextBtn').textContent = i < 4 ? `Next: ${STEPS[i + 1]}` : 'Add set to quote';
   [stepDesign, stepSize, stepFinish, stepTyre, stepExtras][i]();
   body.scrollTop = 0;
 }
@@ -192,8 +192,8 @@ $('#prevBtn').addEventListener('click', () => { if (st.step > 0) { st.step--; re
 $('#nextBtn').addEventListener('click', () => {
   if (st.step < 4) { st.step++; renderStep(); return; }
   const s = curSize(), p = price();
-  WF.cart.add({ key: `set:${st.wheel.id}:${s.d}:${st.tyre ? st.tyre.id : 'none'}`, type: 'set', id: st.wheel.id, name: `${st.wheel.brand} ${st.wheel.name} ${s.d}" set${st.tyre ? ' + ' + st.tyre.brand + ' ' + st.tyre.name : ''}`, price: p.total, qty: 1, img: st.wheel.render, meta: `${s.w}J ET${s.et}${st.tyreSize && st.tyre ? ' · ' + st.tyreSize : ''} · fitted & balanced` });
-  WF.toast('Your set is in the cart', { icon: 'cart', link: 'cart.html', linkText: 'Cart' });
+  WF.quote.add({ key: `set:${st.wheel.id}:${s.d}:${st.tyre ? st.tyre.id : 'none'}`, type: 'set', id: st.wheel.id, name: `${st.wheel.brand} ${st.wheel.name} ${s.d}" set${st.tyre ? ' + ' + st.tyre.brand + ' ' + st.tyre.name : ''}`, price: p.total, qty: 1, img: st.wheel.render, meta: `${s.w}J ET${s.et}${st.tyreSize && st.tyre ? ' · ' + st.tyreSize : ''} · fitted & balanced` });
+  WF.toast('Your set is in your quote', { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
 });
 
 // top actions

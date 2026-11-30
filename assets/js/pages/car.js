@@ -30,6 +30,10 @@
   document.querySelector('meta[name=description]').content = `${car.make} ${car.model} ${car.gen} (${yrs}): OEM tyres ${car.front.tyre}${car.staggered ? ' / ' + car.rear.tyre : ''}, PCD ${car.pcd}, centre bore ${car.cb} mm, ${car.thread} ${car.fastener}s, offset ET${car.et[0]}–${car.et[1]}. Wheels and tyres that fit, fitted in Randburg.`;
 
   const tf = F.parseTyre(car.front.tyre), tr = F.parseTyre(car.rear.tyre);
+  const pcdMM = parseFloat(car.pcd.split('x')[1]);
+  const seat = Dg.seatFor(car.make, car.fastener), pinfo = Dg.pcdInfo(car.lugs, pcdMM, car.thread);
+  const widths = []; for (let x = car.w[0]; x <= car.w[1] + 0.01; x += 0.5) widths.push(+x.toFixed(1));
+  if (!widths.includes(car.front.w)) { widths.push(car.front.w); widths.sort((a, b) => a - b); }
   const ps = F.plusSizes(car.front.tyre, [1, 2]);
   const otherGens = gens.filter(x => x.code !== car.gen);
 
@@ -50,7 +54,7 @@
       </div>
       <div class="car-hero-dial" data-reveal="scale">
         <div class="car-dial-ring" aria-hidden="true">${ringText(`${car.make} ${car.model} · ${car.gen} · ${car.pcd} · CB ${car.cb} · ${car.front.tyre} · `)}</div>
-        <div class="car-dial-pcd" id="heroPcd">${Dg.pcd(car.lugs, parseFloat(car.pcd.split('x')[1]), car.cb)}</div>
+        <div class="car-dial-pcd" id="heroPcd">${Dg.pcd(car.lugs, pcdMM, car.cb, { compact: true, thread: car.thread, fastener: car.fastener, make: car.make })}</div>
       </div>
     </div>
     <div class="car-strip">
@@ -75,11 +79,12 @@
     <div class="container container-wide">
       <div class="sec-head"><div><span class="eyebrow">Diagrams</span><h2 class="h2 split">Drawn to your car</h2></div><p class="lead">Every diagram is drawn from this car’s real numbers. Drag the offset slider to see what a different wheel does.</p></div>
       <div class="car-dg-grid">
-        <figure class="g-fig car-dg-tyre" data-reveal><div class="car-dg-head"><b>Tyre &amp; wheel</b>${car.staggered ? `<div class="seg" role="group" aria-label="Axle"><button type="button" aria-pressed="true" data-axle="f">Front</button><button type="button" aria-pressed="false" data-axle="r">Rear</button></div>` : ''}</div><div id="dgTyre">${Dg.tyre(tf)}</div><figcaption class="small muted" id="dgTyreCap">${esc(car.front.tyre)} on ${car.front.w}J × ${car.front.d}"</figcaption></figure>
-        <figure class="g-fig" data-reveal data-delay=".1"><div class="car-dg-head"><b>Bolt pattern &amp; bore</b><span class="mono small">${car.pcd} · ${car.thread}</span></div>${Dg.pcd(car.lugs, parseFloat(car.pcd.split('x')[1]), car.cb)}<figcaption class="small muted">${car.lugs} ${car.fastener}s on a ${car.pcd.split('x')[1]} mm circle. Aftermarket bores get a ${car.cb} mm hub-centric ring.</figcaption></figure>
-        <figure class="g-fig car-dg-off" data-reveal data-delay=".2"><div class="car-dg-head"><b>Offset</b><span class="mono small" id="offLbl">ET${car.front.et}</span></div><div id="dgOff"></div>
-          <div class="vz-ctl mt-2"><div class="flex between"><span>Try an offset</span><b class="mono" id="offVal" data-scrub data-target="#offR">ET${car.front.et}</b></div><input class="range" type="range" id="offR" min="${car.et[0] - 15}" max="${car.et[1] + 10}" value="${car.front.et}" aria-label="Offset to preview"><div class="car-range-band" aria-hidden="true"><span style="left:${15 / (car.et[1] - car.et[0] + 25) * 100}%;width:${(car.et[1] - car.et[0]) / (car.et[1] - car.et[0] + 25) * 100}%"></span></div></div>
-          <div class="g-callout mt-2" id="offOut"></div></figure>
+        <figure class="g-fig car-dg-tyre" data-reveal><div class="car-dg-head"><b>Tyre &amp; wheel</b>${car.staggered ? `<div class="seg" role="group" aria-label="Axle"><button type="button" aria-pressed="true" data-axle="f">Front</button><button type="button" aria-pressed="false" data-axle="r">Rear</button></div>` : ''}</div><div id="dgTyre">${Dg.tyre(tf, { rimW: car.front.w, raw: car.front.tyre })}</div><figcaption class="small muted" id="dgTyreCap">${esc(car.front.tyre)} on ${car.front.w}J × ${car.front.d}" · load index &amp; speed rating: match or beat the door placard</figcaption></figure>
+        <figure class="g-fig" data-reveal data-delay=".1"><div class="car-dg-head"><b>Bolt pattern &amp; bore</b><span class="mono small">${car.pcd} · ${car.thread.replace('x', '×')}</span></div>${Dg.pcd(car.lugs, pcdMM, car.cb, { thread: car.thread, fastener: car.fastener, make: car.make })}<figcaption class="small muted">${car.lugs} × ${esc(car.thread.replace('x', '×'))} ${car.fastener}s on a ${pcdMM} mm circle (adjacent studs ${Math.round(pinfo.adj * 10) / 10} mm apart). OEM seat is usually a ${seat} — aftermarket wheels mostly need 60° cone ${car.fastener}s, so we match the fasteners to the wheel. Aftermarket bores get a ${car.cb} mm hub-centric ring.</figcaption></figure>
+        <figure class="g-fig car-dg-off" data-reveal data-delay=".2"><div class="car-dg-head"><b>Offset &amp; backspacing</b><span class="mono small" id="offLbl">${car.front.w}J ET${car.front.et}</span></div><div class="car-off-grid"><div id="dgOff"></div><div>
+          <div class="label mb-2">Try a wheel width</div><div class="flex flex-wrap car-off-w" id="offW" role="group" aria-label="Wheel width">${widths.map(x => `<button type="button" class="chip ${x === car.front.w ? 'is-active' : ''}" data-w="${x}" aria-pressed="${x === car.front.w}">${x}J</button>`).join('')}</div>
+          <div class="vz-ctl mt-3"><div class="flex between"><span>Try an offset</span><b class="mono" id="offVal" data-scrub data-target="#offR">ET${car.front.et}</b></div><input class="range" type="range" id="offR" min="${car.et[0] - 15}" max="${car.et[1] + 10}" value="${car.front.et}" aria-label="Offset to preview"><div class="car-range-band" aria-hidden="true"><span style="left:${15 / (car.et[1] - car.et[0] + 25) * 100}%;width:${(car.et[1] - car.et[0]) / (car.et[1] - car.et[0] + 25) * 100}%"></span></div></div>
+          <div class="g-callout mt-2" id="offOut"></div><p class="g-fig-note" id="offNote"></p></div></div></figure>
       </div>
     </div>
   </section>
@@ -90,8 +95,9 @@
   <section class="section" id="plus">
     <div class="container container-wide">
       <div class="sec-head"><div><span class="eyebrow">Plus sizes</span><h2 class="h2 split">Going bigger</h2></div><p class="lead">Same overall diameter, bigger wheel, shorter sidewall. Your diameter range is ${car.dia[0]}–${car.dia[1]}".</p></div>
+      ${tf && ps.length ? `<figure class="g-fig g-plus-fig" data-reveal>${Dg.plus([{ step: 'OEM', str: car.front.tyre }].concat(ps))}<figcaption class="small muted">Drawn to one scale on a common ground line. Speedo figures: your speedo reads 100 km/h, you are actually doing this. We flag anything beyond ±3%.</figcaption></figure>` : ''}
       <div class="car-plus" data-stagger>
-        ${[{ step: 'OEM', str: car.front.tyre, diff: 0 }].concat(ps).map(p => { const t = F.parseTyre(p.str); const ok = t.d <= car.dia[1]; return `<article class="car-plus-card ${ok ? '' : 'is-off'}" data-tilt="6"><span class="car-plus-step">${esc(p.step)}</span>${Dg.tyre(t)}<b class="mono">${esc(p.str)}</b><span class="small">${p.diff ? (p.diff > 0 ? '+' : '') + p.diff + '% diameter' : 'Factory'} · ${ok ? 'within your range' : 'beyond your ' + car.dia[1] + '" limit'}</span>${ok ? `<a class="text-link small" href="tyres.html?size=${encodeURIComponent(p.str)}">${F.tyresForSize(p.str).length} tyres in this size</a>` : ''}</article>`; }).join('')}
+        ${[{ step: 'OEM', str: car.front.tyre, diff: 0 }].concat(ps).filter(p => F.parseTyre(p.str)).map(p => { const t = F.parseTyre(p.str); const ok = t.d <= car.dia[1]; return `<article class="car-plus-card ${ok ? '' : 'is-off'}" data-tilt="6"><span class="car-plus-step">${esc(p.step)}</span>${Dg.tyre(t, { compact: true })}<b class="mono">${esc(p.str)}</b><span class="small">${p.diff ? (p.diff > 0 ? '+' : '') + p.diff + '% diameter' : 'Factory'} · ${ok ? 'within your range' : 'beyond your ' + car.dia[1] + '" limit'}</span>${ok ? `<a class="text-link small" href="tyres.html?size=${encodeURIComponent(p.str)}">${F.tyresForSize(p.str).length} tyres in this size</a>` : ''}</article>`; }).join('')}
       </div>
     </div>
   </section>
@@ -118,7 +124,7 @@
   `;
 
   function stat(k, v) { return `<div class="car-stat"><span class="k">${k}</span><span class="v mono">${v}</span></div>`; }
-  function axle(name, a, t) { return `<div class="car-axle"><span class="wall">${name}</span>${Dg.tyre(t)}<div class="spec-grid"><div class="spec"><div class="k">Tyre</div><div class="v">${esc(a.tyre)}</div></div><div class="spec"><div class="k">Wheel</div><div class="v">${a.w}J × ${a.d}" ET${a.et}</div></div></div></div>`; }
+  function axle(name, a, t) { return `<div class="car-axle"><span class="wall">${name}</span>${Dg.tyre(t, { rimW: a.w })}<div class="spec-grid"><div class="spec"><div class="k">Tyre</div><div class="v">${esc(a.tyre)}</div></div><div class="spec"><div class="k">Wheel</div><div class="v">${a.w}J × ${a.d}" ET${a.et}</div></div></div></div>`; }
   function ringText(t) { const id = 'rp' + Math.random().toString(36).slice(2, 6); return `<svg viewBox="0 0 300 300"><defs><path id="${id}" d="M150 150 m-132 0 a132 132 0 1 1 264 0 a132 132 0 1 1 -264 0"/></defs><text><textPath href="#${id}">${esc(t.toUpperCase().repeat(2))}</textPath></text></svg>`; }
 
   /* interactions */
@@ -127,21 +133,27 @@
   document.querySelectorAll('[data-axle]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-axle]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const r = b.dataset.axle === 'r', a = r ? car.rear : car.front;
-    document.getElementById('dgTyre').innerHTML = Dg.tyre(F.parseTyre(a.tyre));
-    document.getElementById('dgTyreCap').textContent = `${a.tyre} on ${a.w}J × ${a.d}"`;
+    document.getElementById('dgTyre').innerHTML = Dg.tyre(F.parseTyre(a.tyre), { rimW: a.w, raw: a.tyre });
+    document.getElementById('dgTyreCap').textContent = `${a.tyre} on ${a.w}J × ${a.d}" · load index & speed rating: match or beat the door placard`;
   }));
   const offR = document.getElementById('offR');
+  let offWidth = car.front.w;
+  const mm = n => (Math.round(n * 10) / 10).toString(), inch = n => (Math.round(n / 25.4 * 100) / 100).toString();
   function drawOff() {
-    const et = +offR.value; document.getElementById('offVal').textContent = 'ET' + et; document.getElementById('offLbl').textContent = 'ET' + et;
-    const r = Dg.offset(et, car.front.w, { ref: { et: car.front.et, w: car.front.w } });
+    const et = +offR.value, w = offWidth; document.getElementById('offVal').textContent = 'ET' + et; document.getElementById('offLbl').textContent = `${w}J ET${et}`;
+    const r = Dg.offset(et, w, { ref: { et: car.front.et, w: car.front.w }, tyre: car.front.tyre, pcd: pcdMM, cb: car.cb, thread: car.thread, fastener: car.fastener });
     document.getElementById('dgOff').innerHTML = r.svg;
     const o = document.getElementById('offOut');
-    const inR = et >= car.et[0] && et <= car.et[1];
-    o.className = 'g-callout ' + (inR ? 'good' : et < car.et[0] ? 'bad' : 'mid');
-    o.innerHTML = inR ? `<b>ET${et} is inside the safe ET${car.et[0]}–${car.et[1]} range.</b> ${et < car.front.et ? `Sits ${car.front.et - et} mm further out than factory.` : et > car.front.et ? `Sits ${et - car.front.et} mm further in.` : 'Factory position.'}`
-      : et < car.et[0] ? `<b>ET${et} pokes ${car.et[0] - et} mm past the safe range.</b> Expect arch contact — needs an in-person check.` : `<b>ET${et} tucks ${et - car.et[1]} mm past the range.</b> Could foul the strut — a hub-centric spacer can bring it out.`;
+    const inR = et >= car.et[0] && et <= car.et[1], wOk = w >= car.w[0] && w <= car.w[1];
+    const lips = r.ref && (r.poke || r.inner) ? ` Outer lip ${r.poke > 0 ? 'pokes out' : r.poke < 0 ? 'tucks in' : 'unchanged'} ${r.poke ? Math.abs(r.poke) + ' mm' : ''}, inner lip ${r.inner > 0 ? Math.abs(r.inner) + ' mm closer to the strut' : r.inner < 0 ? Math.abs(r.inner) + ' mm further from the strut' : 'unchanged'} vs factory.` : '';
+    o.className = 'g-callout ' + (inR && wOk ? 'good' : (et < car.et[0] || r.poke > 15) ? 'bad' : 'mid');
+    o.innerHTML = (inR ? `<b>${w}J ET${et} is inside the ET${car.et[0]}–${car.et[1]} range${wOk ? '' : `, but ${w}J is outside the ${car.w[0]}–${car.w[1]}J width range`}.</b>`
+      : et < car.et[0] ? `<b>ET${et} is ${car.et[0] - et} mm below the ET${car.et[0]}–${car.et[1]} range.</b> Expect arch contact — needs an in-person check.` : `<b>ET${et} is ${et - car.et[1]} mm above the range.</b> Could foul the strut — a hub-centric spacer can bring it out.`) + lips;
+    document.getElementById('offNote').innerHTML = `<b>Backspacing ${mm(r.bs)} mm (${inch(r.bs)}″)</b> · frontspacing ${mm(r.fs)} mm (${inch(r.fs)}″) · overall ${mm(r.ow)} mm. Convention: BS = J/2 + ET + 12.7 mm, measured from the mounting face to the inner lip, with ½″ of flange each side. Factory ${car.front.w}J ET${car.front.et}: BS ${mm(r.ref.bs)} mm, FS ${mm(r.ref.fs)} mm.`;
   }
-  offR.addEventListener('input', drawOff); drawOff();
+  offR.addEventListener('input', drawOff);
+  document.getElementById('offW').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; offWidth = +b.dataset.w; document.querySelectorAll('#offW [data-w]').forEach(x => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', x === b); }); drawOff(); });
+  drawOff();
   window.WFX && WFX.tilt();
 
   /* JSON-LD */

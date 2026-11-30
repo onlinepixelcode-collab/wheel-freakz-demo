@@ -28,9 +28,8 @@
   if (q.get('car')) { const c = F.parse(q.get('car')); if (c && !c.partial) { S.car = c; WF.garage.set(c); } }
   if (q.get('service')) q.get('service').split(',').forEach(s => D.services.find(x => x.id === s) && S.services.add(s));
 
-  // available products: cart + quote + URL params
+  // available products: quote list + URL params
   const pool = [];
-  WF.cart.all().forEach(i => pool.push({ ...i, src: 'Cart' }));
   WF.quote.all().forEach(i => { if (!pool.find(p => p.key === i.key)) pool.push({ ...i, src: 'Quote' }); });
   if (q.get('wheel')) {
     const w = D.allWheels.find(x => x.id === q.get('wheel'));
@@ -121,7 +120,7 @@
       <h2 class="bk-step-title">Products & extras</h2>
       <p class="bk-step-sub">Attach what you’ve picked on the site, or bring your own.</p>
       ${pool.length ? pool.map(p => `<label class="bk-prod"><img src="${esc(p.img || 'assets/brand/mark.png')}" alt="" onerror="this.src='assets/brand/mark.png'"><span><strong>${esc(p.name)}</strong><span class="small muted">${esc(p.src)} · ${p.qty > 1 ? p.qty + ' × ' + money(p.price) : money(p.price)}${p.order ? ' · special order' : ''}</span></span><input type="checkbox" data-prod="${esc(p.key)}" ${S.products.includes(p.key) && !S.own ? 'checked' : ''} ${S.own ? 'disabled' : ''} aria-label="Attach ${esc(p.name)}"></label>`).join('')
-        : `<div class="empty" style="padding:26px"><p class="mb-2" style="color:var(--text)">Nothing in your cart or quote yet.</p><div class="flex flex-wrap" style="justify-content:center"><a class="btn btn-ghost btn-sm" href="wheels.html">Browse wheels</a><a class="btn btn-ghost btn-sm" href="tyres.html">Browse tyres</a></div></div>`}
+        : `<div class="empty" style="padding:26px"><p class="mb-2" style="color:var(--text)">Nothing in your quote yet.</p><div class="flex flex-wrap" style="justify-content:center"><a class="btn btn-ghost btn-sm" href="wheels.html">Browse wheels</a><a class="btn btn-ghost btn-sm" href="tyres.html">Browse tyres</a></div></div>`}
       <label class="bk-own"><input type="checkbox" id="bk-own" ${S.own ? 'checked' : ''}><span><strong style="color:var(--text)">I’m bringing my own</strong><br><span class="small">We’ll inspect your wheels or tyres for damage and fitment before we fit.</span></span></label>
       <div class="label mt-3">Extras</div>
       <div class="bk-extras">${EXTRAS.map(e => `<label class="bk-extra"><input type="checkbox" data-extra="${e.id}" ${S.extras.has(e.id) ? 'checked' : ''}><span><strong>${esc(e.name)}</strong><span>${esc(e.note)} · ${money(e.price)}</span></span></label>`).join('')}</div>`,
@@ -152,7 +151,7 @@
         <div class="row"><span class="k">When</span><span class="v">${WF.fmtDate(d)} · ${S.time} · Bay ${S.bay}<br><span class="muted">About ${fmtMins(mins())}</span></span><button data-goto2="4">Edit</button></div>
         <div class="row"><span class="k">You</span><span class="v">${esc(S.name)}<br><span class="muted">${esc(S.phone)} · ${esc(S.email)} · by ${S.contact === 'whatsapp' ? 'WhatsApp' : 'email'}</span></span><button data-goto2="5">Edit</button></div>
       </div>
-      ${needsDeposit() ? `<div class="bk-deposit"><div><strong style="color:var(--text)">Secure special-order wheels with a 20% deposit</strong><div class="small">${money(depositAmt())} now, balance on fitment. Optional.</div></div><label class="switch"><input type="checkbox" id="bk-dep" ${S.deposit ? 'checked' : ''} aria-label="Pay deposit"><span></span></label></div>` : ''}
+      ${needsDeposit() ? `<div class="bk-deposit"><div><strong style="color:var(--text)">Special-order wheels need a 20% deposit</strong><div class="small">About ${money(depositAmt())} (demo pricing). The team confirms it on your written quote and arranges payment with you — nothing is paid on the website.</div></div><label class="switch"><input type="checkbox" id="bk-dep" ${S.deposit ? 'checked' : ''} aria-label="I understand a deposit applies"><span></span></label></div>` : ''}
       <p class="small mt-3 mb-0">By confirming you agree to our <a class="text-link" href="terms.html">terms</a>. We handle your details under our <a class="text-link" href="privacy.html">POPIA privacy notice</a>.</p>`;
     },
   };
@@ -204,7 +203,7 @@
     const h = hash(dateStr + hh + ':' + mm);
     const busy = h % 7 === 0 ? 3 : h % 3; // 0..3 bays busy (demo workshop load)
     let bays = [1, 2, 3].filter(b => (hash(dateStr + hh + mm + b) % 4) !== 0 || busy === 0).slice(0, 3 - busy);
-    // real bookings made on this device (booking page, Ask Freakz, checkout) block their bay & time window
+    // real bookings made on this device (booking page, Ask Freakz) block their bay & time window
     const t = hh * 60 + mm, need = Math.max(30, mins());
     WF.store.get('bookings', []).forEach(b => {
       if (b.date !== dateStr || !b.time || b.status === 'Cancelled') return;
@@ -274,7 +273,7 @@
     else if (selProducts().length) rows.push(`<div class="bk-sum-row"><span class="k">Products</span>${selProducts().map(p => `<span class="v">${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}</span><span class="p">${money(p.price * (p.qty || 1))}</span>`).join('')}</div>`);
     if (selExtras().length) rows.push(`<div class="bk-sum-row"><span class="k">Extras</span>${selExtras().map(e => `<span class="v">${esc(e.name)}</span><span class="p">${money(e.price)}</span>`).join('')}</div>`);
     if (S.date) rows.push(`<div class="bk-sum-row"><span class="k">When</span><span class="v">${WF.fmtDate(new Date(S.date + 'T00:00'))}${S.time ? ' · ' + S.time : ''}${S.bay ? ' · Bay ' + S.bay : ''}</span></div>`);
-    if (S.deposit && needsDeposit()) rows.push(`<div class="bk-sum-row"><span class="k">Deposit today</span><span class="v">20% special order</span><span class="p">${money(depositAmt())}</span></div>`);
+    if (S.deposit && needsDeposit()) rows.push(`<div class="bk-sum-row"><span class="k">Deposit</span><span class="v">20% special order · arranged by the team</span><span class="p">${money(depositAmt())}</span></div>`);
     $('#bk-summary').innerHTML = rows.join('');
     const t = money(total()), mm = fmtMins(mins());
     animateNum($('#bk-total'), total());

@@ -75,7 +75,7 @@
     { id: 'flow-10', n: 'w34', name: 'Flow 10', look: 'Concave', style: 'flow', finish: 'brushed-silver', colour: 'Brushed silver', build: 'Flow-formed', sizes: [S(18, 8, 35, P5C, 66.6, 2950), S(19, 8.5, 35, P5C, 66.6, 3350)], stock: 'in', tags: ['Performance'], desc: 'Ten directional spokes in brushed silver — light, strong and sharp.' },
     { id: 'mini-mesh', n: 'w35', name: 'Mini Mesh', look: 'Mesh', style: 'mesh-lm', finish: 'hyper-silver', lip: 'chrome', colour: 'Silver / red cap', build: 'Cast', sizes: [S(15, 7, 25, ['4x100'], 73.1, 1650)], stock: 'in', tags: ['Old school'], desc: 'Compact cross-spoke mesh with a red cap — the Citi and Mk1 favourite.' },
     { id: 'star-5-deep', n: 'w36', name: 'Star 5 Deep', look: '5-spoke', style: 'star-5', finish: 'gloss-black', lip: 'chrome', colour: 'Black / polished lip', build: 'Cast', sizes: [S(17, 8, 30, P5, 73.1, 2450), S(18, 8.5, 30, P5, 73.1, 2950)], stock: 'in', tags: ['Stance', 'JDM'], desc: 'A sharp five-point star with a deep polished lip.' },
-  ].map(w => ({ ...w, brand: 'Wheel Freakz Select', range: 'instore', img: `assets/img/wheels/${w.n}.jpg`, render: `assets/img/wheels/cut/${w.n}.png`, real: true, demo: true }));
+  ].map(w => ({ ...w, brand: 'Wheel Freakz Select', range: 'instore', img: `assets/img/wheels/${w.n}.jpg`, render: `assets/img/wheels/cut/${w.n}.webp`, real: true, demo: true }));
 
   /* ---------- Wheels: brand catalogue (special order, made to your fitment) ---------- */
   const BS = (d, w, et, p) => ({ d, w, et, pcd: ['custom'], cb: 'custom', p });
@@ -308,8 +308,23 @@
     { c: 'Products', q: 'Are the prices on the site final?', a: 'Prices on this demo site are demo pricing. Final pricing depends on size, stock and current specials — request a quote and we’ll confirm.' },
     { c: 'Products', q: 'Do you sell suspension and brakes too?', a: 'Yes: lowering springs, coilovers (H&R, KW, JOM, FK), shocks, big brake kits, pads, discs and caliper painting. We’re a one-stop shop.' },
     { c: 'Products', q: 'What are hub-centric spacers?', a: 'Spacers that centre on your hub (not just the bolts) to push the wheel out for a flush fitment. They’re safer and smoother than lug-centric spacers. We supply the correct extended bolts.' },
-    { c: 'Payment', q: 'Do I need to pay a deposit?', a: 'Standard fitments don’t need a deposit. Special-order wheels and big jobs may need a deposit — the booking flow shows if one applies.' },
+    { c: 'Payment', q: 'Can I buy online?', a: 'No — the website works on quotes. Add wheels, tyres or parts to “My quote”, send the request, and the team confirms stock, fitment and the final price on WhatsApp, a call or email. Payment is arranged with the team once you accept the quote; nothing is charged on the website.' },
+    { c: 'Payment', q: 'Do I need to pay a deposit?', a: 'Standard fitments don’t need a deposit. Special-order wheels and big jobs may need a deposit — your written quote shows if one applies.' },
   ];
 
-  window.WF_DATA = { business: B, wheels, brandWheels, allWheels: wheels.concat(brandWheels), brands, tyres, services, suspension, brakes, accessories, builds, igBuilds, reviews, packages, deals, faqs };
+  /* New in store — real stock photos from the Wheel Freakz gallery (sizes/PCD/price confirmed on request) */
+  const NA = d => 'Just landed in store. ' + d + ' Ask for available sizes, PCD and a quote.';
+  const newArrivals = [
+    { id: 'n01', img: 'assets/img/wheels/new/n01.webp', title: 'White mesh · polished lip', desc: NA('Classic cross-spoke mesh in gloss white with a deep polished lip.') },
+    { id: 'n02', img: 'assets/img/wheels/new/n02.webp', title: 'Gold multi-spoke · polished lip', desc: NA('Retro multi-spoke face in gold with a polished step lip.') },
+    { id: 'n03', img: 'assets/img/wheels/new/n03.webp', title: 'Silver split 5-spoke', desc: NA('Sharp split five-spoke in hyper silver.') },
+    { id: 'n06', img: 'assets/img/wheels/new/n06.webp', title: 'Turbofan · machined black', desc: NA('Turbofan-style blades, machined face over black.') },
+    { id: 'n08', img: 'assets/img/wheels/new/n08.webp', title: 'Polished 3-blade dish', desc: NA('Smooth three-blade dish with a fully polished face.') },
+    { id: 'n10', img: 'assets/img/wheels/new/n10.webp', title: 'Gold 5-spoke · riveted lip', desc: NA('Curved gold five-spoke with a riveted polished lip.') },
+    { id: 'n12', img: 'assets/img/wheels/new/n12.webp', title: 'Silver dish · riveted lip', desc: NA('Ten-spoke dish face with a riveted polished outer lip.') },
+    { id: 'n13', img: 'assets/img/wheels/new/n13.webp', title: 'Machined fan-blade', desc: NA('Fan-blade face with a bright machined finish.') },
+    { id: 'n14', img: 'assets/img/wheels/new/n14.webp', title: 'Black mesh · riveted lip', desc: NA('Gloss black mesh centre, riveted polished lip.') },
+  ];
+
+  window.WF_DATA = { newArrivals, business: B, wheels, brandWheels, allWheels: wheels.concat(brandWheels), brands, tyres, services, suspension, brakes, accessories, builds, igBuilds, reviews, packages, deals, faqs };
 })();

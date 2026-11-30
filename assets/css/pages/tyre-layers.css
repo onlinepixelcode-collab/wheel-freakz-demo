@@ -1,0 +1,89 @@
+/* Tyres page: "Inside the tyre" construction section */
+.tl-sec { overflow: clip; }
+.tl-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 4vw, 60px); align-items: end; margin-bottom: clamp(28px, 4vw, 56px); }
+.tl-head .h2 { margin: 0; }
+.tl-head .lead { margin: 0; }
+@media (max-width: 900px) { .tl-head { grid-template-columns: 1fr; align-items: start; } }
+
+.tl-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 56px); align-items: start; }
+@media (max-width: 900px) { .tl-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* figure: dark technical card in both themes (matches the sidewall diagram) */
+.tl-fig {
+  position: sticky; top: calc(var(--header-h) + 20px);
+  margin: 0; border-radius: var(--r-xl); background: #0f1012; color: #fff;
+  border: 1px solid #1f2125; padding: clamp(14px, 2.4vw, 28px); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+:root[data-theme="dark"] .tl-fig { border-color: var(--line); }
+@media (max-width: 900px) { .tl-fig { position: relative; top: auto; } }
+.tl-fig-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tl-fig-top .wall { color: #fff; font-size: .9rem; }
+.tl-hint { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #9a9ea6; }
+
+.tl-svg { display: block; width: 100%; height: auto; margin-top: 6px; touch-action: pan-y; }
+.tl-svg .tl-shape { stroke: rgba(0, 0, 0, .65); stroke-width: .8; transition: stroke .25s, stroke-width .25s; }
+.tl-svg .tl-wrap-o { fill: none; stroke: rgba(0, 0, 0, .65); stroke-width: 7.6; transition: stroke .25s; }
+.tl-svg .tl-wrap { fill: none; stroke: #dccb98; stroke-width: 6; }
+.tl-svg .tl-bd-wrap { stroke: transparent; stroke-width: 2; transition: stroke .25s; }
+.tl-svg .tl-tex, .tl-svg .tl-cl, .tl-svg .tl-note, .tl-svg .tl-rim, .tl-svg .tl-marks { pointer-events: none; }
+.tl-svg .tl-cl { stroke: rgba(255, 255, 255, .18); stroke-dasharray: 10 6 2 6; fill: none; }
+.tl-svg .tl-note { fill: rgba(255, 255, 255, .45); font: 600 12px var(--f-mono); }
+.tl-svg .tl-layer { cursor: pointer; transition: opacity .3s var(--ease); }
+.tl-svg .tl-lead { stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; fill: none; }
+.tl-svg .tl-dot { fill: #fff; }
+.tl-svg .tl-bi { transform-box: fill-box; transform-origin: center; }
+.tl-svg .tl-bi circle { fill: #1b1d21; stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; transition: fill .25s, stroke .25s; }
+.tl-svg .tl-bi text { fill: #fff; font: 700 18px var(--f-mono); }
+.tl-svg .tl-mark { transition: opacity .3s var(--ease); }
+
+/* highlight: active layer full strength + red outline, everything else dims */
+.tl-fig.has-active .tl-layer:not(.on) { opacity: .2; }
+.tl-fig.has-active .tl-mark:not(.on) { opacity: .25; }
+.tl-layer.on .tl-shape { stroke: var(--red); stroke-width: 1.4; }
+.tl-layer.on .tl-wrap-o { stroke: var(--red); }
+.tl-layer.on .tl-bd-wrap { stroke: var(--red); }
+.tl-mark.on .tl-bi circle { fill: var(--red); stroke: var(--red); }
+.tl-mark.on .tl-lead { stroke: #fff; }
+
+/* readout under the drawing */
+.tl-readout { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin-top: 10px; padding-top: 14px; border-top: 1px solid #23262b; min-height: 6.4em; }
+.tl-ro-n { font-family: var(--f-mono); font-weight: 700; font-size: 1.5rem; line-height: 1; color: #fff; min-width: 2ch; }
+.tl-readout.is-on .tl-ro-n { color: #FF1F1A; }
+.tl-ro-t { display: block; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; font-size: 1rem; color: #fff; }
+.tl-ro-d { margin: 6px 0 0; color: #C9CCD1; font-size: .95rem; line-height: 1.55; max-width: 60ch; }
+
+/* list */
+.tl-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); counter-reset: none; }
+.tl-list li { border-bottom: 1px solid var(--line); }
+.tl-item {
+  position: relative; display: grid; grid-template-columns: 3.2ch minmax(0, 1fr); column-gap: 14px; row-gap: 2px;
+  width: 100%; padding: 14px 12px 14px 16px; text-align: left; background: transparent; border: 0; color: var(--text);
+  font: inherit; cursor: pointer; border-radius: var(--r-sm); transition: background .25s, color .25s;
+}
+.tl-item::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--red); transform: scaleY(0); transition: transform .3s var(--ease); }
+.tl-n { grid-row: span 2; font-family: var(--f-mono); font-weight: 700; font-size: .9rem; color: var(--text-3); padding-top: 3px; transition: color .25s; }
+.tl-name { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; font-size: clamp(.95rem, 1.3vw, 1.08rem); line-height: 1.2; }
+.tl-mat { font-size: .88rem; color: var(--text-2); }
+.tl-item:hover, .tl-item.is-hot { background: var(--bg-2); }
+.tl-item.is-hot::before, .tl-item[aria-pressed="true"]::before { transform: scaleY(1); }
+.tl-item.is-hot .tl-n, .tl-item[aria-pressed="true"] .tl-n { color: var(--red-ink); }
+.tl-item:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.tl-desc { display: none; margin: 0; padding: 0 16px 16px calc(3.2ch + 30px); color: var(--text-2); font-size: .95rem; line-height: 1.55; }
+.tl-note { margin-top: 16px; }
+
+/* mobile: the drawing's readout becomes screen-reader only; the selected item opens inline under its button */
+@media (max-width: 900px) {
+  .tl-readout { position: absolute !important; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; border: 0; }
+  .tl-list li.open .tl-desc { display: block; }
+  .tl-list li.open { background: var(--bg-2); border-radius: var(--r-sm); }
+  .tl-list li.open .tl-item { background: transparent; }
+}
+@media (max-width: 600px) {
+  .tl-svg .tl-bi { transform: scale(1.3); }
+  .tl-svg .tl-lead { stroke-width: 1.8; }
+  .tl-fig { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-svg .tl-layer, .tl-svg .tl-mark, .tl-item, .tl-item::before { transition: none; }
+}

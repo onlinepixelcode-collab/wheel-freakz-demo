@@ -7,7 +7,7 @@
 <meta name="description" content="Shop by brand: Rotiform, BBS, Work Wheels, Vossen, 69 Wheels, Forged SA, Avant Garde, Giovanna, H&R, KW, Michelin, Pirelli and more.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="wf-base" content="">
-<link rel="icon" href="assets/brand/mark.png">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wheel Freakz">
@@ -17,12 +17,13 @@
 <meta property="og:image" content="https://onlinepixelcode-collab.github.io/wheel-freakz-demo/assets/img/social/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/brand/mark.png">
-<script>try{var t=localStorage.getItem('wf_theme');if(t&&JSON.parse(t)==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script>try{var o=JSON.parse(localStorage.getItem('wf_themeOverride')||'null'),h=new Date().getHours(),t=(o&&o.until>Date.now())?o.t:((h>=18||h<6)?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages/content.css">
+<link rel="stylesheet" href="assets/css/pages/brands.css">
 </head>
 <body class="page-brands">
 <div id="wf-header"></div>
@@ -33,6 +34,15 @@
     <nav class="crumbs ce-kicker" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Brands</span></nav>
     <h1 class="display split">Brands A–Z.</h1>
     <p class="lead mt-3" data-reveal>Wheels, tyres and suspension from the names the scene trusts — plus our own in-store range of 300+ styles.</p>
+  </div>
+</section>
+<section class="br-pick" aria-labelledby="br-pick-h">
+  <div class="container">
+    <div class="br-pick-card">
+      <div class="br-pick-copy"><span class="eyebrow"><span class="num">00</span> Quick pick</span><h2 class="h3" id="br-pick-h">Know the brand? Jump straight to it.</h2><p class="small mb-0">Search by name or country. Arrow keys and Enter work too.</p></div>
+      <div class="br-pick-ctl"><div id="br-picker"></div></div>
+    </div>
+    <div class="br-wall" id="br-wall" aria-label="Brand logo wall"></div>
   </div>
 </section>
 <section class="section-sm" style="padding-top:0">
@@ -56,6 +66,7 @@
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/fitment.js" defer></script>
 <script src="assets/js/core.js" defer></script>
+<script src="assets/js/finder.js" defer></script>
 <script src="assets/js/ai.js" defer></script>
 <script src="assets/js/pages/content-fx.js" defer></script>
 <script src="assets/js/pages/brands.js" defer></script>

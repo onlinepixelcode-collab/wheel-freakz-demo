@@ -93,7 +93,7 @@
             <div class="ring" data-ring><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><b>0</b><small>Score</small></div>
             <div style="text-align:right"><div class="price" style="font-size:1.25rem">${type === 'tyre' && !c.avail ? '—' : money(price)}</div><div class="tiny muted">${type === 'tyre' ? (c.avail ? 'per tyre, fitted' : 'not made in this size') : 'per wheel from'}</div></div>
           </div>
-          <button class="btn btn-primary btn-sm btn-block mt-3" data-add-cart='${esc(JSON.stringify(cartItem))}' ${type === 'tyre' && !c.avail ? 'disabled' : ''}>${W.icon('cart')} Add set of 4</button>
+          <button class="btn btn-primary btn-sm btn-block mt-3" data-add-quote='${esc(JSON.stringify(cartItem))}' ${type === 'tyre' && !c.avail ? 'disabled' : ''}>${W.icon('quote')} Add set of 4 to quote</button>
         </div>
       </article>`;
     };

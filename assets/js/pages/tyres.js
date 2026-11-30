@@ -100,7 +100,7 @@
       <div class="f-group"><div class="label"><span>Brand</span></div><div class="f-chips">${brands.map(b => { const n = D.tyres.filter(t => t.brand === b && pass(t, 'brand')).length; const on = S.brand.has(b); return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-fb="${esc(b)}" ${!n && !on ? 'disabled style="opacity:.4"' : ''}>${esc(b)} <span class="count">${n}</span></button>`; }).join('')}</div></div>
       <div class="f-group"><div class="label"><span>Type</span></div><div class="f-chips">${TYPES.map(([k, l]) => { const on = S.type.has(k); return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-ft="${k}">${l}</button>`; }).join('')}</div></div>
       <div class="f-group"><div class="label"><span>Minimum ratings</span><button class="text-link tiny" data-reset-r>Reset</button></div>${RN.map((n, i) => `<div class="f-range"><div class="flex between"><span class="small" style="font-weight:700;color:var(--text)">${n}</span><output class="mono small" id="rv${i}">${S.min[i] || 'Any'}</output></div><input class="range" type="range" min="0" max="10" step="1" value="${S.min[i]}" data-min="${i}" aria-label="Minimum ${n}"></div>`).join('')}</div>
-      <div class="f-apply"><button class="btn btn-primary btn-block" data-close-filters>Show <span data-n>0</span> tyres</button></div>`;
+      <div class="f-apply"><button class="btn btn-primary btn-block" data-close-filters>Show <span data-res-n>0</span> tyres</button></div>`;
   }
   fEl.addEventListener('click', e => {
     const b = e.target.closest('[data-fb]'); if (b) { const v = b.dataset.fb; S.brand.has(v) ? S.brand.delete(v) : S.brand.add(v); update(); return; }
@@ -136,7 +136,7 @@
     $('#res-title').innerHTML = `We found <span class="n" data-nt>${list.length}</span> tyres · <span class="mono" style="letter-spacing:0">${esc(front.str)}${rear ? ' + ' + esc(rear.str) : ''}</span>${forCar ? ` for your ${esc(c.short)}` : ''} — <button id="edit-size">Edit</button>`;
     FX.tween($('[data-nt]'), list.length);
     $('#edit-size').onclick = () => { document.querySelector('.ty-hero').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('#s-w').focus(), 500); };
-    document.querySelectorAll('[data-n]').forEach(n => n.textContent = list.length);
+    document.querySelectorAll('[data-res-n]').forEach(n => n.textContent = list.length);
     $('#empty').hidden = list.length > 0;
     if (rear) {
       grid.className = 'pair-grid';
@@ -156,9 +156,9 @@
   grid.addEventListener('click', e => {
     const b = e.target.closest('[data-pair]'); if (!b) return;
     const p = JSON.parse(b.dataset.pair); const t = D.tyres.find(x => x.id === p.id);
-    WF.cart.add({ key: `tyre:${t.id}:${p.f}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.f} (front)`, price: p.pf, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Front axle · fitted & balanced' });
-    WF.cart.add({ key: `tyre:${t.id}:${p.r}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.r} (rear)`, price: p.pr, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Rear axle · fitted & balanced' });
-    WF.toast('Staggered set of 4 added', { icon: 'cart', link: 'cart.html', linkText: 'Cart' });
+    WF.quote.add({ key: `tyre:${t.id}:${p.f}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.f} (front)`, price: p.pf, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Front axle · fitted & balanced' });
+    WF.quote.add({ key: `tyre:${t.id}:${p.r}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.r} (rear)`, price: p.pr, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Rear axle · fitted & balanced' });
+    WF.toast('Staggered set of 4 added to your quote', { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
   });
   function update() { renderFilters(); renderGrid(); }
   renderCarPanel(); update();
