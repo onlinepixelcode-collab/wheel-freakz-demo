@@ -53,13 +53,12 @@ async function init() {
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
   const apply = p => {
-    const e1 = ease(seg(p, .1, .45)), e2 = ease(seg(p, .72, .95));
-    const ex = e1 * (1 - e2);
-    stage.setExplode(ex);
+    /* wheel stays assembled (client request): scroll only turns the camera gently around it */
+    const e1 = ease(seg(p, 0, 1));
+    stage.setExplode(0);
     stage.userInteracted = false;
-    stage.setView({ az: -18 - 44 * e1 + 44 * e2, el: 6 + 8 * e1 - 8 * e2, dist: 0.98 + 0.5 * ex });
-    labelsEl.classList.toggle('show', ex > .55);
-    document.getElementById('hero').classList.toggle('is-exploded', ex > .2);
+    stage.setView({ az: -18 - 34 * e1, el: 6 + 4 * e1, dist: 0.98 });
+    labelsEl.classList.remove('show');
     if (!reduce) stage.spinSpeed = 0.35 + 2.2 * Math.sin(Math.min(1, p * 1.4) * Math.PI);
   };
   const bind = () => {

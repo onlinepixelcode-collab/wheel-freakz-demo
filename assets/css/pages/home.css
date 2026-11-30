@@ -1,7 +1,7 @@
 /* ================= HOME ================= */
 
 /* ---- Hero (pinned) — one headline, one line, two CTAs; options tucked into a floating dock ---- */
-.hero { position: relative; height: 230vh; }
+.hero { position: relative; height: 150vh; }
 .hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; padding-top: var(--header-h); }
 .hero-pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 70% at 72% 55%, var(--bg-2) 0%, transparent 70%); opacity: .9; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 80px); align-items: center; width: 100%; }
@@ -44,7 +44,7 @@
 .hero.is-exploded .hero-scrollcue { opacity: 0; }
 @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 @media (max-width: 960px) {
-  .hero { height: 220vh; }
+  .hero { height: 140vh; }
   .hero-pin { align-items: flex-start; padding-top: calc(var(--header-h) + 4px); }
   .hero-pin::before { background: radial-gradient(90% 40% at 50% 26%, var(--bg-2) 0%, transparent 70%); }
   .hero-grid { grid-template-columns: 1fr; gap: 6px; }
