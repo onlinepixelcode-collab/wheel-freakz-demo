@@ -27,9 +27,9 @@ sizeIn.addEventListener('input', () => {
 async function init() {
   if (!webglOK()) return;   // poster image stays
   stage = await WheelStage.create(el, {
-    faceImage: 'assets/img/wheels/face/w08.png', size: 19, width: 9.5, pedestal: true,
+    faceImage: 'assets/img/wheels/face/wf-forged.png', size: 20, width: 10, pedestal: true,
     controls: true, zoom: false, spin: reduce ? 0 : 0.35, view: 'hero', maxDPR: 1.75,
-    tyreSize: '255/35 ZR19  ·  96Y  ·  EXTRA LOAD',
+    tyreSize: '265/30 ZR20  ·  94Y  ·  EXTRA LOAD',
   });
   window.WFHeroStage = stage;
 

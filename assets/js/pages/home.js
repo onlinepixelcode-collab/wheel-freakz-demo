@@ -106,14 +106,14 @@
     dockBtn.addEventListener('click', () => setOpen(dockPanel.hidden));
     document.addEventListener('click', e => { if (!dockPanel.hidden && !dock.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dockPanel.hidden) { setOpen(false); dockBtn.focus(); } });
-    const names = { w08: ['Arrow FF · Gloss black', 'arrow-ff'], w18: ['Bronze 10 · Bronze', 'bronze-10'], w30: ['Split Y · Brushed silver', 'split-y'], w12: ['LM Mesh · Polished lip', 'lm-mesh'], w07: ['Turbine 20 · Gunmetal', 'turbine-20-dark'] };
+    const names = { 'wf-forged': ['Custom forged · Hyper silver', null, 'brand.html?b=forged-sa'], w08: ['Arrow FF · Gloss black', 'arrow-ff'], w18: ['Bronze 10 · Bronze', 'bronze-10'], w30: ['Split Y · Brushed silver', 'split-y'], w12: ['LM Mesh · Polished lip', 'lm-mesh'], w07: ['Turbine 20 · Gunmetal', 'turbine-20-dark'] };
     const sws = [...document.querySelectorAll('.hc-sw')];
     sws.forEach((b, i) => {
       b.addEventListener('click', () => {
         sws.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; });
         const n = b.dataset.face, nm = names[n];
         $('#hero-wheel-name').textContent = nm[0];
-        $('#hero-wheel-link').href = 'wheel.html?id=' + nm[1];
+        $('#hero-wheel-link').href = nm[2] || ('wheel.html?id=' + nm[1]);
         $('#hd-dot').style.setProperty('--sw', b.style.getPropertyValue('--sw'));
         const poster = $('#hero-poster'); if (poster) poster.src = `assets/img/wheels/cut/${n}.webp`;
       });
