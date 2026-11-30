@@ -1456,3 +1456,113 @@ html { overflow-x: clip; }
 .rft-seg-f label { flex: 1; } .rft-seg-f label span { width: 100%; justify-content: center; padding: 0 8px; }
 .rft-seg-f .rft-lbl { width: 100%; padding: 4px 8px 2px; }
 .badge-rft { background: var(--red-soft); color: var(--red-ink); }
+
+/* =========================================================
+   Mega menus v2 — aligned to the header container; big category column(s) + feature area
+   ========================================================= */
+.mega { width: calc(min(100vw, 1680px) - 2 * var(--gutter)); border-radius: 26px; }
+.mega-in { padding: 34px 38px 30px; }
+.mg2 { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 25vw, 400px); gap: clamp(28px, 3vw, 56px); align-items: start; }
+.mg2-main { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(24px, 2.6vw, 48px); }
+.mg2-main.mg2-two { grid-template-columns: 1fr 1fr; }
+.mg2.mg2-builds { grid-template-columns: minmax(260px, .9fr) minmax(0, 2fr); }
+.mg2-col { min-width: 0; }
+.mg2 .mg-label { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: .8rem; }
+.mg2-col .mg-label:not(:first-child) { margin-top: 24px; }
+.mg-bigs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mg-big { position: relative; display: grid; gap: 3px; padding: 11px 42px 11px 14px; margin: 0 -14px; border-radius: 16px; transition: background .2s; }
+.mg-big strong { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 750; text-transform: uppercase; letter-spacing: -.01em; font-size: clamp(.98rem, 1vw, 1.12rem); line-height: 1.15; color: var(--text); }
+.mg-big > span:not(.mi) { font-size: .86rem; line-height: 1.4; color: var(--text-3); }
+.mg-big .mg-go { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .3s var(--ease); }
+.mg-big:hover, .mg-big:focus-visible { background: var(--bg-2); }
+.mg-big:hover .mg-go, .mg-big:focus-visible .mg-go { opacity: 1; transform: none; }
+.mg-big[aria-current="page"] strong, .mg-big.is-promo strong { color: var(--red-ink); }
+.mg-big.is-promo strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); flex: none; }
+.mg-pill { font: 800 .7rem/1 var(--f-body); font-style: normal; padding: 4px 8px; border-radius: var(--pill); background: var(--red); color: #fff; letter-spacing: 0; }
+.mg-big.has-ic { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.mg-big.has-ic .mi { grid-row: span 2; width: 44px; height: 44px; }
+.mg-svcs .mg-big { padding-top: 8px; padding-bottom: 8px; }
+.mg-svcs .mg-big strong { font-size: .95rem; }
+.mg-also { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .86rem; color: var(--text-3); }
+.mg-also a { font-weight: 800; color: var(--text); }
+.mg-also a:hover { color: var(--red-ink); }
+.mg2 .mg-list a { font-size: .95rem; }
+.mg2 .mg-sizes a { height: 42px; }
+.mg-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mg-logos a { display: grid; place-items: center; height: 52px; padding: 0 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); transition: border-color .2s, transform .25s var(--ease); }
+.mg-logos img { max-width: 100%; max-height: 22px; object-fit: contain; }
+.mg-logos a:hover { border-color: var(--text); transform: translateY(-2px); }
+:root[data-theme="dark"] .mg-logos a { border-color: transparent; }
+/* feature column */
+.mg2 .mg-feat { display: flex; flex-direction: column; gap: 12px; }
+.mg2 .mg-feat-card, .mg-garage, .mg-book { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.mg-garage, .mg-book { gap: 0 !important; }
+.mg2 .mg-feat-media { position: relative; aspect-ratio: 4 / 3; }
+.mg2 .mg-feat-media .studio img { width: 58%; bottom: 22%; }
+.mg-feat-k { position: absolute; left: 14px; top: 14px; z-index: 2; padding: 6px 10px; border-radius: var(--pill); background: var(--card); color: var(--red-ink); font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .76rem; box-shadow: var(--shadow-sm); }
+.mg2 .mg-feat-body { display: grid; gap: 4px; padding: 16px 18px 18px; }
+.mg2 .mg-feat-body strong { font-family: var(--f-display); font-weight: 750; text-transform: uppercase; font-size: 1.12rem; line-height: 1.15; color: var(--text); }
+.mg2 .mg-sub { font-size: .86rem; line-height: 1.45; }
+.mg-photo { position: relative; aspect-ratio: 16 / 9; background: #0B0B0C; overflow: hidden; }
+.mg-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.mg-photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
+.mg-photo .open-pill { position: absolute; left: 14px; top: 14px; z-index: 2; }
+.mg-garage:hover .mg-photo img, .mg-book:hover .mg-photo img { transform: scale(1.04); }
+.mg2 .mg-gacts { margin-top: 8px; }
+.mg2 .mg-spec { margin: 8px 0 2px; }
+.mg2 .mg-spec div { background: var(--bg-2); }
+.mg-book .mg-feat-body > .btn { margin-top: 8px; }
+.mg-book .mg-visit { margin-top: 10px; }
+.mg-new { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: var(--bg-2); transition: background .2s; }
+.mg-new-k { font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--text); white-space: nowrap; }
+.mg-new-th { display: flex; gap: 6px; margin-left: auto; }
+.mg-new-th img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: var(--card); padding: 3px; }
+.mg-new .mg-go { width: 16px; height: 16px; color: var(--red); flex: none; }
+.mg-new:hover { background: var(--bg-3); }
+/* build wall mosaic */
+.mg-mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 380px; }
+.mg-mosaic li.is-lead { grid-row: span 2; }
+.mg-mosaic a { position: relative; display: block; height: 100%; min-height: 160px; border-radius: 18px; overflow: hidden; background: #0B0B0C; }
+.mg-mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.mg-mosaic a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
+.mg-mosaic span { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; display: grid; gap: 2px; color: #fff; }
+.mg-mosaic strong { font-family: var(--f-display); font-weight: 750; text-transform: uppercase; font-size: .9rem; line-height: 1.15; }
+.mg-mosaic .is-lead strong { font-size: 1.15rem; }
+.mg-mosaic em { font-style: normal; font-size: .8rem; color: #D5D7DB; }
+.mg-mosaic a:hover img { transform: scale(1.05); }
+.mg2 + .mg-bar { margin-top: 28px; }
+@media (max-width: 1439px) { .mega-in { padding: 28px 30px 26px; } }
+@media (max-width: 1279px) {
+  .mg2 { grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; }
+  .mg2-main { gap: 22px; grid-template-columns: 1.15fr 1fr 1fr; }
+  .mg-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-mosaic { grid-template-columns: 1.4fr 1fr; }
+  .mg-mosaic li:nth-child(n+4) { display: none; }
+}
+/* Tools: three hero tool cards + a grid of planning links */
+.mg2-main.mg2-stack { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.mg-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mg-card { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 20px 20px 22px; border-radius: 20px; background: var(--bg-2); border: 1px solid transparent; transition: border-color .25s, transform .35s var(--ease), background .25s; }
+.mg-card .mi { width: 48px; height: 48px; margin-bottom: 14px; background: var(--card); }
+.mg-card strong { font-family: var(--f-display); font-weight: 750; text-transform: uppercase; font-size: clamp(.98rem, 1vw, 1.12rem); line-height: 1.15; color: var(--text); }
+.mg-card > span:not(.mi) { font-size: .86rem; line-height: 1.4; color: var(--text-3); }
+.mg-card .mg-go { position: absolute; top: 22px; right: 20px; width: 18px; height: 18px; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .3s var(--ease); }
+.mg-card:hover, .mg-card:focus-visible { border-color: var(--text); transform: translateY(-2px); background: var(--card); }
+.mg-card:hover .mg-go, .mg-card:focus-visible .mg-go { opacity: 1; transform: none; }
+.mg-card[aria-current="page"] { border-color: var(--red); }
+.mg-rows-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 28px; }
+@media (max-width: 1279px) { .mg-rows-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1279px) { .mega-in { padding: 24px 26px 22px; } .mg2 + .mg-bar { margin-top: 20px; } .mg-big { padding-top: 9px; padding-bottom: 9px; } }
+
+/* ---------- Wheels sit ON the pedestal ----------
+   Pedestal top ellipse centre = 10% of the studio height from the bottom.
+   Cut-outs carry ~3% transparent padding (of their own width), so pull them down by
+   3% of the image width via margin (vertical % margins resolve against width). */
+.studio img { width: 70%; bottom: 10.5%; margin-bottom: -2.1%; }
+.wc .studio img { width: 70%; bottom: 10.5%; margin-bottom: -2.1%; }
+.is-showroom .wc .studio img { width: min(60%, 330px); bottom: 10.5%; margin-bottom: -1.8%; }
+.mg-feat-media .studio img { width: 62%; bottom: 10.5%; margin-bottom: -1.9%; }
+.studio.is-tyre img { width: 66%; bottom: 10%; margin-bottom: -1%; }
+.studio img.is-photo { bottom: 0; margin-bottom: 0; }
+.studio .ped::after { content: ""; position: absolute; left: 22%; right: 22%; top: 6%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.38), rgba(0,0,0,0)); filter: blur(2px); pointer-events: none; }
+:root[data-theme="dark"] .studio .ped::after { background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
