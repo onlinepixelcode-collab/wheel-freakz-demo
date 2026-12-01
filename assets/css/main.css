@@ -1923,3 +1923,13 @@ html { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .main-nav > a.nav-hot span { animation: none; -webkit-text-fill-color: var(--red); } }
 .m-quick a[href$="promotions.html"], .m-quick a[href$="deals.html"] { border-color: rgba(225, 6, 0, .35); background: linear-gradient(110deg, var(--red-soft) 30%, rgba(255, 255, 255, .65) 50%, var(--red-soft) 70%); background-size: 250% 100%; animation: navShimmer 3s linear infinite; }
 .m-quick a[href$="promotions.html"] strong, .m-quick a[href$="deals.html"] strong, .m-quick a[href$="promotions.html"] svg, .m-quick a[href$="deals.html"] svg { color: var(--red); }
+
+/* ---------- Menu hover: red pill behind the page name ---------- */
+.main-nav > a:hover, .main-nav .nav-top:hover, .main-nav .has-menu.open .nav-top,
+.main-nav .has-menu:hover .nav-split, .main-nav .has-menu:hover .nav-chev,
+.main-nav .has-menu.open .nav-split, .main-nav .has-menu.open .nav-chev { background: var(--red); color: #fff; }
+.main-nav > a:hover[aria-current="page"], .main-nav .has-menu:hover .nav-split[aria-current="page"] { color: #fff; }
+.main-nav > a:hover::after, .main-nav .has-menu:hover .nav-top::after, .main-nav .has-menu.open .nav-top::after { background: #fff !important; }
+.main-nav > a.nav-hot:hover span { animation: none; background: none; -webkit-text-fill-color: #fff; }
+.main-nav > a, .main-nav .nav-top, .main-nav .nav-chev { transition: background-color .2s var(--ease), color .2s var(--ease); }
+@media (min-width: 1181px) { .site-header .main-nav > a, .site-header .main-nav .nav-top, .site-header .main-nav .nav-chev { height: 38px; } }
