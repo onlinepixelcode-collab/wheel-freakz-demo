@@ -306,6 +306,8 @@
     suv: `<path d="M3 23 V17 Q3 14.5 7 14 L16 13 L22 6 Q23 5 25 5 H54 Q57 5 58 7.5 L60 13 Q61 14 61 16 V23 M3 23 H8 M20 23 H44 M56 23 H61 ${A(14, 5)} ${A(50, 5)} M20 12.8 H59.5 M38 5.5 V12.8 M27 3 H52"/>${W(14, 4.4)}${W(50, 4.4)}`,
     bakkie: `<path d="M3 23 V17 Q3 14.5 7 14 L15 13 L21 6 Q22 5 24 5 H35 Q37 5 37 7 V14 H61 V23 M3 23 H8 M20 23 H45 M57 23 H61 ${A(14, 5)} ${A(51, 5)} M19 12.8 H37 M37 14 V23 M40 14 V11 H61 V14"/>${W(14, 4.4)}${W(51, 4.4)}`,
     performance: `<path d="M2 23 V20 Q2 17.6 6 17 L20 15.5 L29 10.2 Q31 9 34 9 H40 Q44 9 48 12 L54 15.5 L60 16.5 Q62 17 62 19.5 V23 M2 23 H10 M21 23 H44 M55 23 H62 ${A(15.5, 4.5)} ${A(49.5, 4.5)} M26 15 H52 M55 14.2 L61 13.4 V15.8"/>${W(15.5, 4)}${W(49.5, 4)}`,
+    passenger: `<path d="M3 23 V19 Q3 16.5 7 16 L19 14.5 L27 8.5 Q29 7.2 32 7.2 H41 Q44 7.2 46 9 L51 14 L59 15 Q61 15.5 61 18 V23 M3 23 H10 M20 23 H44 M54 23 H61 ${A(15, 4)} ${A(49, 4)} M24 14.3 H50 M37 7.6 V14.3"/>${W(15, 3.6)}${W(49, 3.6)}`,
+    commercial: `<path d="M3 23 V9 Q3 5 7 5 H43 Q46 5 48 7 L57 14 Q61 15 61 18 V23 M3 23 H8 M20 23 H44 M56 23 H61 ${A(14, 5)} ${A(50, 5)} M44 6.5 V14 H57.5 M30 5 V23"/>${W(14, 4.4)}${W(50, 4.4)}`,
     classic: `<path d="M3 23 V17.5 Q3 16 5 16 L19 15 L25 8.5 Q26 8 28 8 H42 Q44 8 45 9 L50 15 L59 15.5 Q61 16 61 17.5 V23 M3 23 H10 M20 23 H44 M54 23 H61 ${A(15, 4)} ${A(49, 4)} M23 15 H49 M35 8.4 V15 M1.5 19.5 H5 M59 19.5 H62.5"/>${W(15, 3.4)}${W(49, 3.4)}`,
   };
   const svg = id => `<svg viewBox="0 0 64 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${SIL[id].replace(/<(path|circle) /g, '<$1 pathLength="1" ')}</svg>`;
@@ -315,10 +317,8 @@
   tabsEl.innerHTML = L.map((t, i) => `<button type="button" class="vt-tab" role="tab" id="vt-tab-${t.id}" aria-controls="vt-panel" aria-selected="false" tabindex="-1" data-i="${i}">
     <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span></button>`).join('');
   const tabs = [...tabsEl.children];
-  // photo stack: src assigned on first need, so only the active (and hovered) photos download
-  photo.insertAdjacentHTML('afterbegin', L.map(t => `<img alt="${esc(t.alt)}" data-src="${t.img}" data-srcset="${t.img.replace('.jpg', '-sm.jpg')} 640w, ${t.img} 1280w" sizes="(max-width: 900px) 100vw, 62vw" style="object-position:${t.pos}" decoding="async" draggable="false">`).join(''));
-  const imgs = [...photo.querySelectorAll('img')];
-  const load = i => { const im = imgs[i]; if (im && !im.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } };
+  const art = document.createElement('div'); art.className = 'vt-art'; photo.prepend(art);
+  const load = () => {};
 
   let cur = -1;
   const tween = (el, to) => {
@@ -335,7 +335,7 @@
     if (focus) tabs[i].focus();
     panel.setAttribute('aria-labelledby', tabs[i].id);
     load(i); load((i + 1) % N);
-    imgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); im.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    art.innerHTML = svg(t.id).replace('stroke-width="1.6"', 'stroke-width="0.34"');
     big.textContent = t.short; idx.textContent = `${pad(i + 1)} / ${pad(N)}`; cap.textContent = t.examples;
     if (!first && !reduce) big.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
     const prev = info.querySelector('[data-c="w"]') ? [+info.querySelector('[data-c="w"]').textContent, +info.querySelector('[data-c="t"]').textContent] : [0, 0];
@@ -349,8 +349,8 @@
         <div><dt>Tyre type</dt><dd>${esc(t.tyreText)}</dd></div>
         <div><dt>Typical tyre</dt><dd class="mono">${esc(t.size)}</dd></div>
       </dl>
-      <div class="vt-stats" aria-live="polite"><div><b data-c="w">${prev[0]}</b><span>wheels</span></div><div><b data-c="t">${prev[1]}</b><span>tyres</span></div><p class="vt-demo"><span class="vt-pulse" aria-hidden="true"></span>in our catalogue suit this type</p></div>
-      <div class="vt-ctas"><a class="btn btn-primary" href="wheels.html?vt=${t.id}">Shop wheels</a><a class="btn btn-ghost" href="tyres.html?vt=${t.id}">Shop tyres</a></div>
+      ${t.quoteOnly ? `<p class="vt-quote">Sourced to order for your exact van. Tell us the make, model and year and we’ll quote wheels and tyres.</p>` : ''}<div class="vt-stats"${t.quoteOnly ? ' hidden' : ''} aria-live="polite"><div><b data-c="w">${prev[0]}</b><span>wheels</span></div><div><b data-c="t">${prev[1]}</b><span>tyres</span></div><p class="vt-demo"><span class="vt-pulse" aria-hidden="true"></span>in our catalogue suit this type</p></div>
+      <div class="vt-ctas">${t.quoteOnly ? `<a class="btn btn-primary" href="quote.html">Request a quote</a><a class="btn btn-ghost" href="book.html">Book a fitment</a>` : `<a class="btn btn-primary" href="wheels.html?vt=${t.id}">Shop wheels</a><a class="btn btn-ghost" href="tyres.html?vt=${t.id}">Shop tyres</a>`}</div>
       <a class="vt-exact" href="#finder" data-vt-finder><span class="vt-exact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M6 17l1.5-5h9L18 17M8.5 12l1-3h5l1 3"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></span><span><b>Want an exact fit?</b><small>Pick your make, model and year</small></span><svg class="vt-exact-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       ${t.note ? `<p class="vt-note">${esc(t.note)}</p>` : ''}
     </div>`;

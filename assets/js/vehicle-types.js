@@ -14,20 +14,12 @@
   const has = (arr, list) => arr.some(p => list.includes(p)) || (arr.includes('custom') && list.some(p => parseInt(p, 10) < 6));
   const T = [
     {
-      id: 'hatch', label: 'Hatchback', short: 'Hatch', examples: 'Polo · Golf · Swift · i20 · 1 Series',
-      img: 'assets/img/builds/polo-grey.jpg', pos: '50% 62%', alt: 'Grey VW Polo hatchback on black wheels in the Wheel Freakz bay',
-      d: [15, 18], wMax: 8, pcd: ['4x100', '4x108', '5x100', '5x112', '5x114.3', '5x120'],
-      tyreTypes: ['touring', 'all-season', 'performance'], size: '205/55 R16',
-      line: 'Light, low-offset sets that keep the ride sweet on Joburg roads.',
-      tyreText: 'Comfort · All-season · Sport',
-    },
-    {
-      id: 'sedan', label: 'Sedan & coupé', short: 'Sedan', examples: '3 Series · C-Class · A4 · Corolla · Jetta',
-      img: 'assets/img/builds/f30-white.jpg', pos: '58% 60%', alt: 'White BMW 3 Series sedan on silver mesh wheels in our bay',
-      d: [16, 20], pcd: ['5x112', '5x120', '5x114.3'],
-      tyreTypes: ['touring', 'performance', 'run-flat'], size: '225/45 R18',
-      line: 'Plus-one or plus-two over factory, with run-flat options for BMW.',
-      tyreText: 'Comfort · Sport · Run-flat',
+      id: 'passenger', label: 'Passenger car', short: 'Car', examples: 'Polo · Golf · Corolla · Swift · 3 Series · C-Class',
+      img: 'assets/img/builds/g20-white.jpg', pos: '55% 60%', alt: 'White BMW 3 Series sedan on aftermarket wheels in the Wheel Freakz bay',
+      d: [14, 20], pcd: ['4x100', '4x108', '5x100', '5x108', '5x112', '5x114.3', '5x120'],
+      tyreTypes: ['touring', 'all-season', 'performance', 'run-flat'], size: '205/55 R16',
+      line: 'Hatchbacks, sedans and coupés: from comfortable 15" sets to staggered 20" performance fitments.',
+      tyreText: 'Comfort · All-season · Sport · Run-flat',
     },
     {
       id: 'suv', label: 'SUV & crossover', short: 'SUV', examples: 'Tiguan · X3 · GLC · Q5 · RAV4 · Haval H6',
@@ -48,6 +40,18 @@
       note: 'Half-ton bakkies (Utility, NP200, Bantam) are 4-stud, and the 2010–2022 Amarok is 5x120: use the finder for those.',
     },
     {
+      id: 'commercial', label: 'Light commercial', short: 'Van', examples: 'Quantum · H-1 / Staria · Transporter · Vito · Sprinter',
+      img: '', d: [15, 18], pcd: ['5x112', '5x120', '5x130', '5x160', '6x130', '6x139.7'], quoteOnly: true,
+      tyreTypes: ['commercial'], size: '215/65 R16',
+      line: 'Vans, taxis and panel vans need load-rated wheels and C-rated tyres, sourced to your van’s exact PCD, offset and load rating.',
+      emptyText: 'Load-rated van wheels aren’t in the online catalogue: we source them to your van’s exact PCD, offset and load rating. Request a quote, or add your van in the finder to check fitment.',
+      tyreText: 'C-rated commercial',
+      note: 'Bakkies are under Bakkie & 4x4.',
+    },
+  ];
+  // no longer shown as groups; kept so older ?vt=performance / ?vt=classic links still filter
+  const EXTRA = [
+    {
       id: 'performance', label: 'Performance', short: 'Sport', examples: 'M3 / M4 · AMG · RS · GTI / R · Type R',
       img: 'assets/img/builds/m4-orange.jpg', pos: '42% 55%', alt: 'Orange BMW M4 on black wheels outside the shop',
       d: [18, 20], pcd: ['5x112', '5x120', '5x114.3'],
@@ -66,9 +70,9 @@
       tyreText: 'Comfort · All-season',
     },
   ];
-  const byId = id => T.find(t => t.id === id) || null;
+  const byId = id => T.concat(EXTRA).find(t => t.id === id) || null;
   const sizeOK = (vt, s) => s.d >= vt.d[0] && s.d <= vt.d[1] && (!vt.wMax || s.w <= vt.wMax) && has(s.pcd, vt.pcd);
-  const wheelOK = (vt, w) => !!vt && (!vt.style || vt.style(w)) && w.sizes.some(s => sizeOK(vt, s));
+  const wheelOK = (vt, w) => !!vt && !vt.quoteOnly && (!vt.style || vt.style(w)) && w.sizes.some(s => sizeOK(vt, s));
   const tyreOK = (vt, t) => {
     const F = window.WFFit; if (!vt || !vt.tyreTypes.includes(t.type)) return false;
     return F ? F.tyreAvail(t, vt.size) : true;
