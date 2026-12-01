@@ -1913,3 +1913,4 @@ html { overflow-x: clip; }
   .site-header .book-cta .bk-x { display: inline; }
 }
 .empty.nofit { text-align: center; padding: clamp(28px, 4vw, 48px) 20px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); background: var(--card); grid-column: 1 / -1; } .empty.nofit .h4 { margin: 0 0 6px; } .empty.nofit .small { max-width: 52ch; margin: 0 auto 16px; }
+.m-quick .m-quick-wide { grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 0; padding-top: 14px; padding-bottom: 14px; } .m-quick .m-quick-wide strong { margin: 0; }

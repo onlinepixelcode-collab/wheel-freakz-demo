@@ -53,7 +53,7 @@
     pcd: q.get('pcd') || '', et: q.get('et') || '', cb: q.get('cb') || '',
     price: null, range: 'all', sort: 'rec',
     // an explicit search from a link (wheel specs, vehicle type, style…) shows exactly that — the saved car doesn't silently narrow it further
-    fits: !!WF.garage.get() && !['d', 'w', 'pcd', 'et', 'cb', 'vt', 'look', 'colour', 'build'].some(k => q.get(k)),
+    fits: q.get('fits') === '1',   // off by default: customers switch it on to see only wheels that fit their car
     vt: VT && VT.byId(q.get('vt')) ? q.get('vt') : '',
   };
   const sizeOK = (s, skip) => (skip === 'd' || !S.d.size || S.d.has(s.d)) && (skip === 'w' || !S.w.size || S.w.has(s.w)) &&
