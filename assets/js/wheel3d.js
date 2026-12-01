@@ -454,10 +454,11 @@ async function buildWheel(o, base) {
   await ensureFonts();
   const st = { ...STYLES['split-5'], ...(STYLES[o.style] || {}) };
   const D = o.size, Rr = D / 2;                 // rim (bead seat) radius
-  const OD = Math.max(26.6, D + 4.6), R = OD / 2;
   const rimW = o.width, W = rimW + 1.1;          // tyre section (in)
   const hw = W / 2, rhw = rimW / 2;
-  const sh = R - Rr;
+  // low-profile tyre: ~25-series sidewall (thin wall), same look on every rim size
+  const sh = o.sidewall || Math.min(2.6, Math.max(1.8, W * 0.24));
+  const OD = D + 2 * sh, R = OD / 2;
 
   const root = new THREE.Group(); root.name = 'wheel';
   const spin = new THREE.Group(); spin.name = 'spin'; root.add(spin);
