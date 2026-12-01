@@ -10,6 +10,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 /* ---------- Style presets ---------- */
 export const STYLES = {
@@ -51,7 +53,7 @@ const DEFAULTS = {
   tyreBrand: 'WHEEL FREAKZ', tyreModel: 'SPORT', tyreSize: null,
   pedestal: true, controls: true, zoom: true, autoRotate: 0, spin: 0,
   theme: 'auto', capture: false, view: 'front', exposure: 1.05, maxDPR: 2,
-  faceImage: null, faceTint: null,
+  faceImage: null, faceTint: null, rimModel: null,
 };
 
 /* ---------- Helpers ---------- */
@@ -519,9 +521,30 @@ async function buildWheel(o, base) {
   }
   spin.add(reg('barrel', barrelG, 'Rim barrel', 0));
 
-  const photoTex = o.faceImage ? await loadTex(base + o.faceImage) : null;
+  /* Real 3D rim model (GLB): replaces the lathed barrel + photo/procedural face. Model axis = Z, face towards +Z. */
+  let rimModel = null;
+  if (o.rimModel) {
+    try {
+      const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+      const gl = await new GLTFLoader().setDRACOLoader(draco).loadAsync(base + o.rimModel);
+      rimModel = gl.scene;
+      const box = new THREE.Box3().setFromObject(rimModel), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+      const sc = (2 * flange) / Math.max(size.x, size.y);
+      rimModel.position.set(-ctr.x * sc, -ctr.y * sc, rhw + 0.05 - box.max.z * sc);
+      rimModel.scale.setScalar(sc);
+      rimModel.traverse(m => { if (m.isMesh) { m.material.envMapIntensity = 1.25; m.castShadow = true; } });
+    } catch (e) { console.warn('rim model failed, using the photo face', e); rimModel = null; }
+  }
+  if (rimModel) {
+    barrelG.visible = false;
+    const faceG = new THREE.Group(); faceG.add(rimModel);
+    spin.add(reg('face', faceG, 'Wheel', 9));
+  }
+  const photoTex = !rimModel && o.faceImage ? await loadTex(base + o.faceImage) : null;
   let faceZ_ = faceZ, conc = 0, hubZ;
-  if (photoTex) {
+  if (rimModel) {
+    hubZ = rhw - 1.2;
+  } else if (photoTex) {
     barrelG.children[0].visible = false;     // the photo carries its own lip
     const faceG = new THREE.Group();
     const fm = new THREE.MeshBasicMaterial({ map: photoTex, transparent: true, alphaTest: 0.04, toneMapped: false, side: THREE.DoubleSide });
@@ -602,7 +625,7 @@ async function buildWheel(o, base) {
   const discR = Math.min(Rr - 2.2, 7.6 + (D - 17) * 0.45);
   const hubR0 = Math.max(3.1, D * 0.17) * 0.95;
   const fr = 0.62, fIn = discR * fr, T = 1.1, hT = T / 2;
-  const discZ = photoTex ? rhw - 4.0 : Math.min(hubZ - 2.6, faceZ - st.depth - conc - 1.2) - 0.5;
+  const discZ = (photoTex || rimModel) ? rhw - (rimModel ? 5.2 : 4.0) : Math.min(hubZ - 2.6, faceZ - st.depth - conc - 1.2) - 0.5;
   const dTex = discTextures(fr);
   const discMat = new THREE.MeshPhysicalMaterial({
     map: dTex.map, roughnessMap: dTex.rough, bumpMap: dTex.bump, bumpScale: 1.2, metalness: 0.8, roughness: 1,

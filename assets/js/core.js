@@ -503,6 +503,8 @@
             <div class="m-quick" data-mstag>
               <a href="${BASE}wheels.html#finder">${icon('fitment')}<strong>Find my fitment</strong></a>
               <a href="${BASE}visualise.html">${icon('camera')}<strong>Visualise on my car</strong></a>
+              <a href="${BASE}promotions.html">${icon('tag')}<strong>Promotions</strong></a>
+              <a href="${BASE}deals.html">${icon('bolt')}<strong>Deals</strong></a>
               <a href="${BASE}brands.html" class="m-quick-wide">${icon('tag')}<strong>Brands we stock</strong></a>
             </div>
             ${mSec('shop', 'Parts &amp; deals', NAV.shop.length, NAV.shop.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
@@ -570,6 +572,8 @@
           <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Find &amp; Fit')}${panel('tools', 'Find &amp; Fit')}</div>
           <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Portfolio', 'portfolio.html')}${panel('builds', 'Portfolio')}</div>
           <div class="has-menu${grpCur('services')}" data-menu="services">${split('services', 'Services', 'services.html')}${panel('services', 'Services')}</div>
+          <a href="${BASE}promotions.html" ${isCur('promotions.html')}>Promotions</a>
+          <a href="${BASE}deals.html" ${isCur('deals.html')}>Deals</a>
           <a href="${BASE}brands.html" ${isCur('brands.html')}>Brands</a>
           <a href="${BASE}about.html" ${isCur('about.html')}>About</a>
           <a href="${BASE}contact.html" ${isCur('contact.html')}>Contact</a>
