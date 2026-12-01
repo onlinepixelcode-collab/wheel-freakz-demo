@@ -16,7 +16,7 @@ window.WF_VEHICLES = [
 {code:"939",years:[2005,2011],pcd:"5x110",cb:65.1,thread:"M12x1.25",fastener:"bolt",oem:[{name:"2.2 JTS",f:["225/50 R17",7.5,17,41]},{name:"Ti",f:["235/40 R19",8,19,41]}],et:[35,41],dia:[16,19],w:[7,8.5]},
 ]},
 {model:"Giulia",body:"Sedan",gens:[
-{code:"952",years:[2016,2026],pcd:"5x110",cb:65.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Super",f:["225/50 R17",7.5,17,33]},{name:"Veloce",f:["225/45 R18",8,18,33],r:["255/40 R18",9,18,41]},{name:"Quadrifoglio",f:["245/35 R19",8.5,19,30],r:["285/30 R19",10,19,37]}],et:[28,38],dia:[17,20],w:[7.5,9.5]},
+{code:"952",years:[2016,2026],pcd:"5x110",cb:65.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Super",f:["225/50 R17",7.5,17,33]},{name:"Veloce",f:["225/45 R18",8,18,33],r:["255/40 R18",9,18,41]},{name:"Quadrifoglio",f:["245/35 R19",8.5,19,30],r:["285/30 R19",10,19,37]}],et:[28,41],dia:[17,20],w:[7.5,9.5]},
 ]},
 {model:"Giulietta",body:"Hatch",gens:[
 {code:"940",years:[2010,2020],pcd:"5x110",cb:65.1,thread:"M12x1.25",fastener:"bolt",oem:[{name:"Progression",f:["205/55 R16",6.5,16,41]},{name:"Quadrifoglio Verde",f:["225/40 R18",7.5,18,41]}],et:[35,41],dia:[16,19],w:[7,8]},
@@ -36,23 +36,23 @@ window.WF_VEHICLES = [
 {code:"VH (DB9)",years:[2004,2016],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"DB9",f:["245/40 R19",8.5,19,43],r:["275/35 R19",9.5,19,47]}],et:[35,50],dia:[19,20],w:[8.5,10],notes:"Exotic fitment - confirm hub spec with the team"},
 ]},
 {model:"DB11",body:"Coupe",gens:[
-{code:"DB11",years:[2016,2023],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V8 / V12",f:["255/40 R20",9,20,33],r:["295/35 R20",11,20,43]}],et:[25,40],dia:[20,21],w:[9,11.5],notes:"Exotic fitment - confirm hub spec with the team"},
+{code:"DB11",years:[2016,2023],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V8 / V12",f:["255/40 R20",9,20,33],r:["295/35 R20",11,20,43]}],et:[25,43],dia:[20,21],w:[9,11.5],notes:"Exotic fitment - confirm hub spec with the team"},
 ]},
 {model:"Vantage",body:"Coupe",gens:[
-{code:"VH (V8 Vantage)",years:[2005,2017],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V8 Vantage",f:["235/40 R19",8.5,19,44],r:["275/35 R19",9.5,19,51]}],et:[35,50],dia:[19,20],w:[8.5,10],notes:"Exotic fitment - confirm hub spec with the team"},
+{code:"VH (V8 Vantage)",years:[2005,2017],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V8 Vantage",f:["235/40 R19",8.5,19,44],r:["275/35 R19",9.5,19,51]}],et:[35,51],dia:[19,20],w:[8.5,10],notes:"Exotic fitment - confirm hub spec with the team"},
 {code:"AM6",years:[2018,2026],pcd:"5x114.3",cb:60.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Vantage",f:["255/40 R20",9,20,32],r:["295/30 R20",11,20,40]}],et:[25,40],dia:[20,21],w:[9,11.5],notes:"Exotic fitment - confirm hub spec with the team"},
 ]},
 ]},
 {make:"Audi",models:[
 {model:"A1",body:"Hatch",gens:[
-{code:"8X",years:[2010,2018],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["215/45 R16",7,16,46]},{name:"S line",f:["215/40 R17",7.5,17,36]}],et:[35,45],dia:[15,18],w:[6,7.5]},
+{code:"8X",years:[2010,2018],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["215/45 R16",7,16,46]},{name:"S line",f:["215/40 R17",7.5,17,36]}],et:[35,46],dia:[15,18],w:[6,7.5]},
 {code:"GB",years:[2019,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"30 TFSI",f:["195/55 R16",6.5,16,41]},{name:"S line",f:["215/45 R17",7,17,41]}],et:[35,45],dia:[16,18],w:[6.5,8]},
 ]},
 {model:"A3",body:"Hatch",gens:[
-{code:"8L",years:[1996,2003],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8T",f:["205/55 R16",6.5,16,42]},{name:"S3",f:["225/45 R17",7.5,17,32]}],et:[35,45],dia:[15,18],w:[6.5,8]},
-{code:"8P",years:[2003,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 FSI",f:["205/55 R16",6.5,16,50]},{name:"S line",f:["225/45 R17",7.5,17,56]},{name:"S3",f:["225/40 R18",7.5,18,54]}],et:[35,50],dia:[16,19],w:[6.5,8.5]},
-{code:"8V",years:[2012,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["205/55 R16",6.5,16,46]},{name:"S line",f:["225/45 R17",7.5,17,51]},{name:"S3",f:["225/40 R18",8,18,46]}],et:[35,50],dia:[16,20],w:[6.5,9]},
-{code:"8Y",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"35 TFSI",f:["225/45 R17",7.5,17,51]},{name:"S3",f:["235/35 R19",8,19,49]}],et:[35,50],dia:[17,20],w:[7,9]},
+{code:"8L",years:[1996,2003],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8T",f:["205/55 R16",6.5,16,42]},{name:"S3",f:["225/45 R17",7.5,17,32]}],et:[32,45],dia:[15,18],w:[6.5,8]},
+{code:"8P",years:[2003,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 FSI",f:["205/55 R16",6.5,16,50]},{name:"S line",f:["225/45 R17",7.5,17,56]},{name:"S3",f:["225/40 R18",7.5,18,54]}],et:[35,56],dia:[16,19],w:[6.5,8.5]},
+{code:"8V",years:[2012,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["205/55 R16",6.5,16,46]},{name:"S line",f:["225/45 R17",7.5,17,51]},{name:"S3",f:["225/40 R18",8,18,46]}],et:[35,51],dia:[16,20],w:[6.5,9]},
+{code:"8Y",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"35 TFSI",f:["225/45 R17",7.5,17,51]},{name:"S3",f:["235/35 R19",8,19,49]}],et:[35,51],dia:[17,20],w:[7,9]},
 ]},
 {model:"A4",body:"Sedan",gens:[
 {code:"B5",years:[1995,2001],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8",f:["205/60 R15",6.5,15,42]},{name:"S4",f:["225/45 R17",7.5,17,45]}],et:[35,45],dia:[15,18],w:[7,8]},
@@ -69,7 +69,7 @@ window.WF_VEHICLES = [
 {code:"C5",years:[1997,2004],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.4",f:["215/55 R16",7,16,42]},{name:"S line",f:["235/45 R17",7.5,17,45]}],et:[35,45],dia:[16,18],w:[7,8.5]},
 {code:"C6",years:[2004,2011],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0T",f:["225/55 R16",7.5,16,45]},{name:"S line",f:["245/40 R18",8,18,43]}],et:[30,45],dia:[16,20],w:[7.5,9]},
 {code:"C7",years:[2011,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0T",f:["225/55 R17",7.5,17,37]},{name:"S line",f:["255/40 R19",8.5,19,32]}],et:[25,40],dia:[17,21],w:[8,9.5]},
-{code:"C8",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"40 TDI",f:["225/55 R18",8,18,39]},{name:"S line",f:["245/45 R19",8.5,19,37]},{name:"S line 20",f:["255/40 R20",8.5,20,43]}],et:[25,40],dia:[18,21],w:[8,9.5]},
+{code:"C8",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"40 TDI",f:["225/55 R18",8,18,39]},{name:"S line",f:["245/45 R19",8.5,19,37]},{name:"S line 20",f:["255/40 R20",8.5,20,43]}],et:[25,43],dia:[18,21],w:[8,9.5]},
 ]},
 {model:"A7",body:"Sportback",gens:[
 {code:"4G",years:[2010,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"3.0 TFSI",f:["255/45 R18",8.5,18,37]},{name:"S line",f:["255/40 R19",9,19,37]},{name:"RS7",f:["275/30 R21",9,21,33]}],et:[25,40],dia:[18,21],w:[8.5,9.5]},
@@ -84,7 +84,7 @@ window.WF_VEHICLES = [
 {code:"GE",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"55 quattro",f:["255/55 R19",8,19,38]},{name:"S line",f:["265/45 R21",9,21,35]}],et:[20,38],dia:[19,22],w:[8,10],notes:"Heavy EV - use load-rated (XL) tyres"},
 ]},
 {model:"Q2",body:"SUV",gens:[
-{code:"GA",years:[2016,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["215/60 R16",6.5,16,43]},{name:"S line",f:["215/50 R18",7,18,43]},{name:"SQ2",f:["235/40 R19",8,19,46]}],et:[35,45],dia:[16,19],w:[6.5,8]},
+{code:"GA",years:[2016,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TFSI",f:["215/60 R16",6.5,16,43]},{name:"S line",f:["215/50 R18",7,18,43]},{name:"SQ2",f:["235/40 R19",8,19,46]}],et:[35,46],dia:[16,19],w:[6.5,8]},
 ]},
 {model:"Q3",body:"SUV",gens:[
 {code:"8U",years:[2011,2018],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 TFSI",f:["235/55 R17",7,17,43]},{name:"S line",f:["235/50 R18",8,18,39]},{name:"RS Q3",f:["255/35 R20",8.5,20,40]}],et:[35,45],dia:[17,20],w:[7,8.5]},
@@ -107,22 +107,22 @@ window.WF_VEHICLES = [
 {code:"4S",years:[2015,2024],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V10",f:["245/35 R19",8.5,19,42],r:["295/35 R19",11,19,50]},{name:"V10 Performance",f:["245/30 R20",8.5,20,42],r:["305/30 R20",11,20,50]}],et:[35,50],dia:[19,20],w:[8.5,11]},
 ]},
 {model:"RS3",body:"Sportback",gens:[
-{code:"8V",years:[2015,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS3",f:["235/35 R19",8,19,49]},{name:"RS3 Sedan",f:["255/30 R19",8.5,19,44],r:["235/35 R19",8,19,49]}],et:[30,45],dia:[18,20],w:[8,9.5]},
-{code:"8Y",years:[2021,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS3",f:["265/30 R19",9,19,45],r:["245/35 R19",8.5,19,49]}],et:[30,45],dia:[19,20],w:[8.5,9.5]},
+{code:"8V",years:[2015,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS3",f:["235/35 R19",8,19,49]},{name:"RS3 Sedan",f:["255/30 R19",8.5,19,44],r:["235/35 R19",8,19,49]}],et:[30,49],dia:[18,20],w:[8,9.5]},
+{code:"8Y",years:[2021,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS3",f:["265/30 R19",9,19,45],r:["245/35 R19",8.5,19,49]}],et:[30,49],dia:[19,20],w:[8.5,9.5]},
 ]},
 {model:"RS4",body:"Avant",gens:[
-{code:"B7",years:[2006,2008],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS4",f:["255/40 R18",8.5,18,29]},{name:"RS4 19",f:["255/35 R19",9,19,29]}],et:[30,45],dia:[18,20],w:[8,9]},
+{code:"B7",years:[2006,2008],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS4",f:["255/40 R18",8.5,18,29]},{name:"RS4 19",f:["255/35 R19",9,19,29]}],et:[29,45],dia:[18,20],w:[8,9]},
 {code:"B8",years:[2012,2015],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS4",f:["265/35 R19",9,19,29]},{name:"RS4 20",f:["265/30 R20",9,20,29]}],et:[25,40],dia:[19,20],w:[8.5,9.5]},
 {code:"B9",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS4",f:["265/35 R19",9,19,25]},{name:"RS4 20",f:["275/30 R20",9,20,26]}],et:[20,35],dia:[19,21],w:[9,10]},
 ]},
 {model:"RS6",body:"Avant",gens:[
-{code:"C7",years:[2013,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS6",f:["275/35 R20",9,20,37]},{name:"RS6 21",f:["285/30 R21",9.5,21,29]}],et:[20,35],dia:[20,22],w:[9,10]},
+{code:"C7",years:[2013,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS6",f:["275/35 R20",9,20,37]},{name:"RS6 21",f:["285/30 R21",9.5,21,29]}],et:[20,37],dia:[20,22],w:[9,10]},
 {code:"C8",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"RS6",f:["275/35 R21",10,21,19]},{name:"RS6 22",f:["285/30 R22",10,22,20]}],et:[15,30],dia:[21,23],w:[9.5,10.5],notes:"Big ceramic brakes need min 21\""},
 ]},
 {model:"TT",body:"Coupe",gens:[
 {code:"8N",years:[1998,2006],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8T",f:["205/55 R16",7,16,31]},{name:"225 quattro",f:["225/45 R17",7.5,17,32]}],et:[30,45],dia:[16,19],w:[7,8.5]},
 {code:"8J",years:[2006,2014],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 TFSI",f:["225/50 R17",8,17,47]},{name:"S line",f:["245/40 R18",9,18,52]},{name:"TT RS",f:["255/35 R19",9,19,52]}],et:[35,52],dia:[17,20],w:[7.5,9]},
-{code:"8S",years:[2014,2023],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"45 TFSI",f:["245/45 R17",8,17,43]},{name:"S line",f:["245/40 R18",9,18,52]},{name:"TT RS",f:["255/35 R19",9,19,52]}],et:[35,50],dia:[17,20],w:[8,9.5]},
+{code:"8S",years:[2014,2023],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"45 TFSI",f:["245/45 R17",8,17,43]},{name:"S line",f:["245/40 R18",9,18,52]},{name:"TT RS",f:["255/35 R19",9,19,52]}],et:[35,52],dia:[17,20],w:[8,9.5]},
 ]},
 ]},
 {make:"Bentley",models:[
@@ -141,59 +141,59 @@ window.WF_VEHICLES = [
 ]},
 {make:"BMW",models:[
 {model:"1 Series",body:"Hatch",gens:[
-{code:"E87",years:[2004,2011],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,44]},{name:"120i M Sport",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,50]}],et:[35,47],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
-{code:"E82 / E88 Coupe",years:[2007,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"125i",f:["205/50 R17",7,17,47],r:["225/45 R17",8,17,52]},{name:"135i",f:["215/40 R18",7.5,18,49],r:["245/35 R18",8.5,18,52]}],et:[35,47],dia:[17,19],w:[7,8.5],notes:"Run-flat tyres standard"},
-{code:"F20",years:[2011,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,40]},{name:"M Sport",f:["225/45 R17",7.5,17,45],r:["245/40 R17",8,17,52]},{name:"M135i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]},{name:"M140i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,45],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
-{code:"F40",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["225/45 R17",7.5,17,54]},{name:"M Sport",f:["225/40 R18",8,18,57]},{name:"M135i",f:["235/35 R19",8,19,57]}],et:[40,54],dia:[17,19],w:[7,8.5],notes:"5x112 PCD from F40 onwards"},
+{code:"E87",years:[2004,2011],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,44]},{name:"120i M Sport",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,50]}],et:[35,50],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
+{code:"E82 / E88 Coupe",years:[2007,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"125i",f:["205/50 R17",7,17,47],r:["225/45 R17",8,17,52]},{name:"135i",f:["215/40 R18",7.5,18,49],r:["245/35 R18",8.5,18,52]}],et:[35,52],dia:[17,19],w:[7,8.5],notes:"Run-flat tyres standard"},
+{code:"F20",years:[2011,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,40]},{name:"M Sport",f:["225/45 R17",7.5,17,45],r:["245/40 R17",8,17,52]},{name:"M135i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]},{name:"M140i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,52],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
+{code:"F40",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["225/45 R17",7.5,17,54]},{name:"M Sport",f:["225/40 R18",8,18,57]},{name:"M135i",f:["235/35 R19",8,19,57]}],et:[40,57],dia:[17,19],w:[7,8.5],notes:"5x112 PCD from F40 onwards"},
 ]},
 {model:"1M Coupe",body:"Coupe",gens:[
 {code:"E82 1M",years:[2011,2012],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"1M",f:["245/35 R19",9,19,29],r:["265/35 R19",10,19,40]}],et:[25,40],dia:[19,19],w:[9,10]},
 ]},
 {model:"2 Series",body:"Coupe",gens:[
-{code:"F22 / F23",years:[2014,2021],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"220i",f:["205/50 R17",7.5,17,43]},{name:"M Sport",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]},{name:"M240i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,45],dia:[17,19],w:[7.5,9],notes:"Run-flat tyres standard"},
-{code:"F44 Gran Coupe",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"218i",f:["225/45 R17",7.5,17,54]},{name:"M235i",f:["225/40 R18",8,18,57]}],et:[40,54],dia:[17,19],w:[7.5,8.5]},
+{code:"F22 / F23",years:[2014,2021],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"220i",f:["205/50 R17",7.5,17,43]},{name:"M Sport",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]},{name:"M240i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,52],dia:[17,19],w:[7.5,9],notes:"Run-flat tyres standard"},
+{code:"F44 Gran Coupe",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"218i",f:["225/45 R17",7.5,17,54]},{name:"M235i",f:["225/40 R18",8,18,57]}],et:[40,57],dia:[17,19],w:[7.5,8.5]},
 {code:"G42",years:[2022,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"220i",f:["225/45 R18",8,18,29],r:["255/40 R18",8.5,18,40]},{name:"M240i",f:["225/40 R19",8,19,29],r:["255/35 R19",8.5,19,40]}],et:[20,40],dia:[18,20],w:[8,9.5]},
 ]},
 {model:"3 Series",body:"Sedan",gens:[
 {code:"E30",years:[1985,1994],pcd:"4x100",cb:57.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"318i",f:["195/65 R14",6,14,35]},{name:"325iS",f:["205/55 R15",7,15,25]}],et:[15,35],dia:[14,17],w:[6,7.5],notes:"4x100 PCD (not 5x120); M3 E30 is 5x120"},
 {code:"E36",years:[1991,2000],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"318i",f:["185/65 R15",7,15,47]},{name:"328i",f:["225/50 R16",7.5,16,41]},{name:"M Sport",f:["225/45 R17",7.5,17,41],r:["245/40 R17",8.5,17,41]}],et:[20,47],dia:[15,18],w:[7,8.5]},
-{code:"E46",years:[1998,2006],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"320i",f:["205/55 R16",7,16,47]},{name:"330i M Sport",f:["225/45 R17",8,17,47],r:["245/40 R17",8.5,17,50]},{name:"330Ci Clubsport",f:["225/40 R18",8,18,47],r:["255/35 R18",8.5,18,50]}],et:[20,47],dia:[16,19],w:[7,9]},
+{code:"E46",years:[1998,2006],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"320i",f:["205/55 R16",7,16,47]},{name:"330i M Sport",f:["225/45 R17",8,17,47],r:["245/40 R17",8.5,17,50]},{name:"330Ci Clubsport",f:["225/40 R18",8,18,47],r:["255/35 R18",8.5,18,50]}],et:[20,50],dia:[16,19],w:[7,9]},
 {code:"E90 / E92",years:[2005,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"320i",f:["205/55 R16",7,16,34]},{name:"M Sport",f:["225/45 R17",8,17,34],r:["255/40 R17",8.5,17,37]},{name:"335i M Sport",f:["225/40 R18",8,18,34],r:["255/35 R18",8.5,18,37]}],et:[25,40],dia:[16,19],w:[7,9],notes:"Run-flat tyres standard"},
-{code:"F30",years:[2012,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"320i",f:["225/50 R17",7.5,17,37]},{name:"M Sport",f:["225/45 R18",8,18,34],r:["255/40 R18",8.5,18,47]},{name:"340i M Sport",f:["225/40 R19",8,19,36],r:["255/35 R19",8.5,19,47]}],et:[25,45],dia:[17,20],w:[7.5,9],notes:"Run-flat tyres standard"},
+{code:"F30",years:[2012,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"320i",f:["225/50 R17",7.5,17,37]},{name:"M Sport",f:["225/45 R18",8,18,34],r:["255/40 R18",8.5,18,47]},{name:"340i M Sport",f:["225/40 R19",8,19,36],r:["255/35 R19",8.5,19,47]}],et:[25,47],dia:[17,20],w:[7.5,9],notes:"Run-flat tyres standard"},
 {code:"G20",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"320i",f:["225/50 R17",7.5,17,27]},{name:"M Sport",f:["225/45 R18",8,18,27],r:["255/40 R18",8.5,18,40]},{name:"M340i",f:["225/40 R19",8,19,27],r:["255/35 R19",8.5,19,40]}],et:[20,40],dia:[17,20],w:[7.5,9.5],notes:"5x112 PCD - E/F-series wheels will not fit"},
 ]},
 {model:"4 Series",body:"Coupe",gens:[
-{code:"F32 / F33 / F36",years:[2013,2020],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"420i",f:["225/50 R17",7.5,17,37]},{name:"M Sport",f:["225/45 R18",8,18,34],r:["255/40 R18",8.5,18,47]},{name:"440i",f:["225/40 R19",8,19,36],r:["255/35 R19",8.5,19,47]}],et:[25,45],dia:[18,20],w:[8,9],notes:"Run-flat tyres standard"},
+{code:"F32 / F33 / F36",years:[2013,2020],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"420i",f:["225/50 R17",7.5,17,37]},{name:"M Sport",f:["225/45 R18",8,18,34],r:["255/40 R18",8.5,18,47]},{name:"440i",f:["225/40 R19",8,19,36],r:["255/35 R19",8.5,19,47]}],et:[25,47],dia:[17,20],w:[8,9],notes:"Run-flat tyres standard"},
 {code:"G22 / G23 / G26",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"420i",f:["225/45 R18",8,18,27],r:["255/40 R18",8.5,18,40]},{name:"M440i",f:["225/40 R19",8,19,27],r:["255/35 R19",8.5,19,40]}],et:[20,40],dia:[18,20],w:[8,9.5]},
 ]},
 {model:"5 Series",body:"Sedan",gens:[
 {code:"E34",years:[1988,1996],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"525i",f:["205/65 R15",7,15,20]},{name:"540i",f:["225/60 R15",7,15,20]}],et:[15,30],dia:[15,17],w:[7,8.5]},
-{code:"E39",years:[1996,2003],pcd:"5x120",cb:74.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"525i",f:["225/55 R16",7,16,20]},{name:"M Sport",f:["235/45 R17",8,17,20],r:["255/40 R17",9,17,41]}],et:[15,25],dia:[16,18],w:[7,9.5],notes:"74.1mm centre bore"},
-{code:"E60",years:[2003,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"520i",f:["225/55 R16",7.5,16,20]},{name:"M Sport",f:["245/40 R18",8,18,14],r:["275/35 R18",9,18,18]}],et:[15,25],dia:[16,19],w:[7.5,9],notes:"Run-flat tyres standard"},
-{code:"F10",years:[2010,2017],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"520i",f:["225/55 R17",8,17,30]},{name:"M Sport",f:["245/40 R19",8.5,19,33],r:["275/35 R19",9,19,44]}],et:[20,40],dia:[17,20],w:[8,9.5],notes:"Run-flat tyres standard"},
-{code:"G30",years:[2017,2023],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"520d",f:["225/55 R17",7.5,17,27]},{name:"M Sport",f:["245/40 R19",8,19,27],r:["275/35 R19",9,19,44]},{name:"M550i",f:["245/35 R20",8,20,30],r:["275/30 R20",9,20,44]}],et:[20,40],dia:[17,21],w:[7.5,10]},
+{code:"E39",years:[1996,2003],pcd:"5x120",cb:74.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"525i",f:["225/55 R16",7,16,20]},{name:"M Sport",f:["235/45 R17",8,17,20],r:["255/40 R17",9,17,41]}],et:[15,41],dia:[16,18],w:[7,9.5],notes:"74.1mm centre bore"},
+{code:"E60",years:[2003,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"520i",f:["225/55 R16",7.5,16,20]},{name:"M Sport",f:["245/40 R18",8,18,14],r:["275/35 R18",9,18,18]}],et:[14,25],dia:[16,19],w:[7.5,9],notes:"Run-flat tyres standard"},
+{code:"F10",years:[2010,2017],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"520i",f:["225/55 R17",8,17,30]},{name:"M Sport",f:["245/40 R19",8.5,19,33],r:["275/35 R19",9,19,44]}],et:[20,44],dia:[17,20],w:[8,9.5],notes:"Run-flat tyres standard"},
+{code:"G30",years:[2017,2023],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"520d",f:["225/55 R17",7.5,17,27]},{name:"M Sport",f:["245/40 R19",8,19,27],r:["275/35 R19",9,19,44]},{name:"M550i",f:["245/35 R20",8,20,30],r:["275/30 R20",9,20,44]}],et:[20,44],dia:[17,21],w:[7.5,10]},
 {code:"G60",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"520i",f:["225/55 R18",8,18,27]},{name:"M Sport",f:["245/40 R20",8,20,27],r:["275/35 R20",9,20,39]},{name:"i5 M60",f:["255/40 R20",8.5,20,25],r:["285/35 R20",9.5,20,38]}],et:[20,40],dia:[18,21],w:[8,10]},
 ]},
 {model:"6 Series",body:"Coupe",gens:[
-{code:"E63 / E64",years:[2004,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"630i",f:["245/45 R18",8,18,14],r:["275/40 R18",9,18,24]}],et:[15,25],dia:[18,19],w:[8,9.5],notes:"Run-flat tyres standard"},
-{code:"F12 / F13 / F06",years:[2011,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"640i",f:["245/45 R18",8,18,30],r:["275/40 R18",9,18,44]},{name:"M Sport",f:["245/35 R20",8.5,20,33],r:["275/30 R20",9,20,44]}],et:[20,40],dia:[18,20],w:[8.5,10]},
+{code:"E63 / E64",years:[2004,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"630i",f:["245/45 R18",8,18,14],r:["275/40 R18",9,18,24]}],et:[14,25],dia:[18,19],w:[8,9.5],notes:"Run-flat tyres standard"},
+{code:"F12 / F13 / F06",years:[2011,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"640i",f:["245/45 R18",8,18,30],r:["275/40 R18",9,18,44]},{name:"M Sport",f:["245/35 R20",8.5,20,33],r:["275/30 R20",9,20,44]}],et:[20,44],dia:[18,20],w:[8.5,10]},
 ]},
 {model:"7 Series",body:"Sedan",gens:[
 {code:"E38",years:[1994,2001],pcd:"5x120",cb:74.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"735i",f:["235/60 R16",7.5,16,20]},{name:"740i",f:["235/50 R18",8,18,20],r:["255/45 R18",9.5,18,22]}],et:[15,25],dia:[16,19],w:[7.5,9.5],notes:"74.1mm centre bore"},
-{code:"E65 / E66",years:[2002,2008],pcd:"5x120",cb:74.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"745i",f:["245/50 R18",8,18,24]},{name:"Sport",f:["245/45 R19",9,19,24],r:["275/40 R19",10,19,41]}],et:[15,30],dia:[18,21],w:[8,10],notes:"Run-flat tyres standard"},
+{code:"E65 / E66",years:[2002,2008],pcd:"5x120",cb:74.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"745i",f:["245/50 R18",8,18,24]},{name:"Sport",f:["245/45 R19",9,19,24],r:["275/40 R19",10,19,41]}],et:[15,41],dia:[18,21],w:[8,10],notes:"Run-flat tyres standard"},
 {code:"F01 / F02",years:[2008,2015],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"740i",f:["245/50 R18",8,18,24]},{name:"M Sport",f:["245/45 R19",8.5,19,25],r:["275/40 R19",9.5,19,39]}],et:[20,40],dia:[18,21],w:[8,10]},
-{code:"G11 / G12",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"740i",f:["245/50 R18",8,18,30]},{name:"M Sport",f:["245/40 R20",8.5,20,25],r:["275/35 R20",10,20,41]}],et:[20,40],dia:[18,21],w:[8,10]},
-{code:"G70",years:[2022,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"740i",f:["255/45 R20",8.5,20,25],r:["285/40 R20",10,20,37]},{name:"M760e",f:["255/40 R21",9,21,22],r:["285/35 R21",10,21,27]}],et:[15,35],dia:[20,22],w:[8.5,10.5]},
+{code:"G11 / G12",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"740i",f:["245/50 R18",8,18,30]},{name:"M Sport",f:["245/40 R20",8.5,20,25],r:["275/35 R20",10,20,41]}],et:[20,41],dia:[18,21],w:[8,10]},
+{code:"G70",years:[2022,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"740i",f:["255/45 R20",8.5,20,25],r:["285/40 R20",10,20,37]},{name:"M760e",f:["255/40 R21",9,21,22],r:["285/35 R21",10,21,27]}],et:[15,37],dia:[20,22],w:[8.5,10.5]},
 ]},
 {model:"8 Series",body:"Coupe",gens:[
 {code:"E31",years:[1990,1999],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"850i",f:["235/50 R16",7.5,16,20]},{name:"850CSi",f:["245/40 R17",8,17,20],r:["265/40 R17",9.5,17,20]}],et:[15,25],dia:[16,18],w:[7.5,9]},
-{code:"G14 / G15 / G16",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"840i",f:["245/40 R19",8,19,30],r:["275/35 R19",9,19,44]},{name:"M850i",f:["245/35 R20",8,20,30],r:["275/30 R20",9,20,44]}],et:[20,40],dia:[19,21],w:[8,10]},
+{code:"G14 / G15 / G16",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"840i",f:["245/40 R19",8,19,30],r:["275/35 R19",9,19,44]},{name:"M850i",f:["245/35 R20",8,20,30],r:["275/30 R20",9,20,44]}],et:[20,44],dia:[19,21],w:[8,10]},
 ]},
 {model:"i3",body:"Hatch",gens:[
-{code:"I01",years:[2013,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"i3",f:["155/70 R19",5,19,43],r:["175/60 R19",5.5,19,53]},{name:"i3s",f:["175/55 R20",5.5,20,53],r:["195/50 R20",6,20,46]}],et:[35,45],dia:[19,20],w:[5,6],notes:"Narrow special tyre sizes"},
+{code:"I01",years:[2013,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"i3",f:["155/70 R19",5,19,43],r:["175/60 R19",5.5,19,53]},{name:"i3s",f:["175/55 R20",5.5,20,53],r:["195/50 R20",6,20,46]}],et:[35,53],dia:[19,20],w:[5,6],notes:"Narrow special tyre sizes"},
 ]},
 {model:"i4",body:"Gran Coupe",gens:[
-{code:"G26",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"eDrive40",f:["225/55 R17",7.5,17,27]},{name:"M Sport",f:["245/40 R19",8,19,27],r:["255/40 R19",8.5,19,40]},{name:"M50",f:["255/35 R19",8.5,19,25],r:["285/30 R19",9.5,19,40]}],et:[20,40],dia:[18,20],w:[8,9.5],notes:"Heavy EV - use XL load-rated tyres"},
+{code:"G26",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"eDrive40",f:["225/55 R17",7.5,17,27]},{name:"M Sport",f:["245/40 R19",8,19,27],r:["255/40 R19",8.5,19,40]},{name:"M50",f:["255/35 R19",8.5,19,25],r:["285/30 R19",9.5,19,40]}],et:[20,40],dia:[17,20],w:[8,9.5],notes:"Heavy EV - use XL load-rated tyres"},
 ]},
 {model:"iX",body:"SUV",gens:[
 {code:"I20",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive40",f:["235/60 R20",8.5,20,26]},{name:"xDrive50 Sport",f:["255/50 R21",9,21,31],r:["275/45 R21",9.5,21,36]},{name:"M60",f:["255/40 R22",9,22,31],r:["275/40 R22",10,22,36]}],et:[20,40],dia:[20,22],w:[8.5,10],notes:"Heavy EV - use XL load-rated tyres"},
@@ -205,19 +205,19 @@ window.WF_VEHICLES = [
 {model:"M3",body:"Sedan",gens:[
 {code:"E30 M3",years:[1986,1991],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["205/55 R15",7,15,25]}],et:[15,25],dia:[15,17],w:[7,8],notes:"5x120 PCD (normal E30 is 4x100)"},
 {code:"E36 M3",years:[1993,1999],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["225/45 R17",7.5,17,41],r:["245/40 R17",8.5,17,41]}],et:[20,41],dia:[17,18],w:[7.5,9.5]},
-{code:"E46 M3",years:[2000,2006],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["225/45 R18",8,18,47],r:["255/40 R18",9.5,18,26]},{name:"M3 19",f:["225/40 R19",8,19,47],r:["255/35 R19",9.5,19,27]}],et:[20,35],dia:[18,19],w:[8,10]},
-{code:"E90 / E92 M3",years:[2007,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["245/40 R18",8.5,18,29],r:["265/40 R18",9.5,18,23]},{name:"M3 19",f:["245/35 R19",9,19,29],r:["265/35 R19",10,19,40]}],et:[20,35],dia:[18,20],w:[8.5,10]},
-{code:"F80",years:[2014,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M3",f:["255/35 R19",9,19,29],r:["275/35 R19",10,19,40]},{name:"Competition",f:["265/30 R20",9,20,29],r:["285/30 R20",10,20,40]}],et:[20,35],dia:[18,20],w:[9,10.5]},
+{code:"E46 M3",years:[2000,2006],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["225/45 R18",8,18,47],r:["255/40 R18",9.5,18,26]},{name:"M3 19",f:["225/40 R19",8,19,47],r:["255/35 R19",9.5,19,27]}],et:[20,47],dia:[18,19],w:[8,10]},
+{code:"E90 / E92 M3",years:[2007,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M3",f:["245/40 R18",8.5,18,29],r:["265/40 R18",9.5,18,23]},{name:"M3 19",f:["245/35 R19",9,19,29],r:["265/35 R19",10,19,40]}],et:[20,40],dia:[18,20],w:[8.5,10]},
+{code:"F80",years:[2014,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M3",f:["255/35 R19",9,19,29],r:["275/35 R19",10,19,40]},{name:"Competition",f:["265/30 R20",9,20,29],r:["285/30 R20",10,20,40]}],et:[20,40],dia:[18,20],w:[9,10.5]},
 {code:"G80",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M3 Competition",f:["275/35 R19",9.5,19,20],r:["285/30 R20",10.5,20,20]}],et:[15,30],dia:[19,21],w:[9.5,11],notes:"Staggered 19/20 factory"},
 ]},
 {model:"M4",body:"Coupe",gens:[
-{code:"F82 / F83",years:[2014,2020],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M4",f:["255/35 R19",9,19,29],r:["275/35 R19",10,19,40]},{name:"Competition",f:["265/30 R20",9,20,29],r:["285/30 R20",10,20,40]}],et:[20,35],dia:[18,20],w:[9,10.5]},
+{code:"F82 / F83",years:[2014,2020],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M4",f:["255/35 R19",9,19,29],r:["275/35 R19",10,19,40]},{name:"Competition",f:["265/30 R20",9,20,29],r:["285/30 R20",10,20,40]}],et:[20,40],dia:[18,20],w:[9,10.5]},
 {code:"G82 / G83",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M4 Competition",f:["275/35 R19",9.5,19,20],r:["285/30 R20",10.5,20,20]}],et:[15,30],dia:[19,21],w:[9.5,11],notes:"Staggered 19/20 factory"},
 ]},
 {model:"M5",body:"Sedan",gens:[
 {code:"E34 M5",years:[1988,1995],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M5",f:["235/45 R17",8,17,20],r:["255/40 R17",9,17,20]}],et:[15,25],dia:[17,18],w:[8,9]},
 {code:"E39 M5",years:[1998,2003],pcd:"5x120",cb:74.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M5",f:["245/40 R18",8,18,20],r:["275/35 R18",9.5,18,22]}],et:[15,25],dia:[18,19],w:[8,10],notes:"74.1mm centre bore"},
-{code:"E60 M5",years:[2005,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M5",f:["255/40 R19",8.5,19,12],r:["285/35 R19",9.5,19,28]}],et:[15,25],dia:[19,20],w:[8.5,10]},
+{code:"E60 M5",years:[2005,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"M5",f:["255/40 R19",8.5,19,12],r:["285/35 R19",9.5,19,28]}],et:[12,28],dia:[19,20],w:[8.5,10]},
 {code:"F10 M5",years:[2011,2016],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M5",f:["265/40 R19",9,19,32],r:["295/35 R19",10,19,32]},{name:"M5 20",f:["265/35 R20",9,20,32],r:["295/30 R20",10,20,32]}],et:[20,35],dia:[19,20],w:[9,10.5]},
 {code:"F90",years:[2018,2024],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M5",f:["275/40 R19",9.5,19,28],r:["285/40 R19",10,19,34]},{name:"Competition",f:["275/35 R20",9.5,20,28],r:["285/35 R20",10.5,20,34]}],et:[15,35],dia:[19,21],w:[9.5,11]},
 {code:"G90",years:[2025,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M5 (standard)",f:["285/40 R20",9.5,20,20],r:["295/35 R21",10.5,21,20]}],et:[15,35],dia:[20,22],w:[9.5,11],notes:"Staggered 20/21 factory - very heavy car, use XL tyres"},
@@ -226,17 +226,17 @@ window.WF_VEHICLES = [
 {code:"F91 / F92 / F93",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"M8 Competition",f:["275/35 R20",9.5,20,28],r:["285/35 R20",10.5,20,34]}],et:[15,35],dia:[20,21],w:[9.5,11]},
 ]},
 {model:"X1",body:"SUV",gens:[
-{code:"E84",years:[2009,2015],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"sDrive20i",f:["225/50 R17",7.5,17,34]},{name:"M Sport",f:["225/45 R18",8,18,30],r:["255/40 R18",8.5,18,47]}],et:[25,40],dia:[17,19],w:[7.5,9],notes:"Run-flat tyres standard"},
-{code:"F48",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive18i",f:["225/55 R17",7.5,17,54]},{name:"M Sport",f:["225/45 R19",8,19,57]}],et:[35,50],dia:[17,20],w:[7.5,8.5],notes:"5x112 PCD"},
+{code:"E84",years:[2009,2015],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"sDrive20i",f:["225/50 R17",7.5,17,34]},{name:"M Sport",f:["225/45 R18",8,18,30],r:["255/40 R18",8.5,18,47]}],et:[25,47],dia:[17,19],w:[7.5,9],notes:"Run-flat tyres standard"},
+{code:"F48",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive18i",f:["225/55 R17",7.5,17,54]},{name:"M Sport",f:["225/45 R19",8,19,57]}],et:[35,57],dia:[17,20],w:[7.5,8.5],notes:"5x112 PCD"},
 {code:"U11",years:[2022,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive18i",f:["225/55 R18",7.5,18,50]},{name:"M Sport",f:["245/45 R19",8,19,47]},{name:"M35i",f:["245/40 R20",8,20,48]}],et:[35,50],dia:[18,21],w:[7.5,8.5]},
 ]},
 {model:"X2",body:"SUV",gens:[
-{code:"F39",years:[2018,2023],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive20i",f:["225/50 R18",7.5,18,51]},{name:"M Sport X",f:["225/40 R20",8,20,57]}],et:[35,50],dia:[17,20],w:[7.5,8.5]},
+{code:"F39",years:[2018,2023],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive20i",f:["225/50 R18",7.5,18,51]},{name:"M Sport X",f:["225/40 R20",8,20,57]}],et:[35,57],dia:[17,20],w:[7.5,8.5]},
 {code:"U10",years:[2024,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive20i",f:["245/45 R19",8,19,47]},{name:"M35i",f:["245/40 R20",8,20,48]}],et:[35,50],dia:[19,21],w:[8,8.5]},
 ]},
 {model:"X3",body:"SUV",gens:[
 {code:"E83",years:[2003,2010],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"2.0d",f:["235/55 R17",8,17,46]},{name:"Sport",f:["235/50 R18",8,18,46]}],et:[30,46],dia:[17,19],w:[8,9]},
-{code:"F25",years:[2010,2017],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["225/60 R17",7.5,17,32]},{name:"M Sport",f:["245/45 R19",8.5,19,38],r:["275/40 R19",9.5,19,48]}],et:[30,43],dia:[17,20],w:[8,9]},
+{code:"F25",years:[2010,2017],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["225/60 R17",7.5,17,32]},{name:"M Sport",f:["245/45 R19",8.5,19,38],r:["275/40 R19",9.5,19,48]}],et:[30,48],dia:[17,20],w:[8,9]},
 {code:"G01",years:[2017,2024],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["225/60 R18",7.5,18,32]},{name:"M Sport",f:["245/45 R20",8,20,27],r:["275/40 R20",9.5,20,40]}],et:[20,40],dia:[18,21],w:[7.5,10]},
 {code:"G45",years:[2024,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"20 xDrive",f:["245/50 R19",8,19,27]},{name:"M Sport",f:["245/45 R20",8,20,27],r:["275/40 R20",9.5,20,40]}],et:[20,40],dia:[19,21],w:[8,10]},
 ]},
@@ -244,35 +244,35 @@ window.WF_VEHICLES = [
 {code:"F97 / F98",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Competition",f:["255/40 R21",9.5,21,33],r:["265/40 R21",10,21,27]}],et:[15,35],dia:[20,21],w:[9.5,10.5]},
 ]},
 {model:"X4",body:"SUV",gens:[
-{code:"F26",years:[2014,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["245/50 R18",8,18,43]},{name:"M Sport",f:["245/45 R19",8.5,19,38],r:["275/40 R19",9.5,19,48]}],et:[30,43],dia:[18,20],w:[8,9.5]},
+{code:"F26",years:[2014,2018],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["245/50 R18",8,18,43]},{name:"M Sport",f:["245/45 R19",8.5,19,38],r:["275/40 R19",9.5,19,48]}],et:[30,48],dia:[18,20],w:[8,9.5]},
 {code:"G02",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive20d",f:["245/50 R19",8,19,27]},{name:"M Sport",f:["245/45 R20",8,20,27],r:["275/40 R20",9.5,20,40]}],et:[20,40],dia:[19,21],w:[8,10]},
 ]},
 {model:"X5",body:"SUV",gens:[
 {code:"E53",years:[1999,2006],pcd:"5x120",cb:74.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"3.0i",f:["255/55 R18",8.5,18,46]},{name:"4.8is",f:["275/40 R20",9,20,48],r:["315/35 R20",10,20,45]}],et:[35,48],dia:[17,20],w:[8,10],notes:"74.1mm centre bore, M14x1.5 bolts"},
 {code:"E70",years:[2007,2013],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["255/55 R18",8.5,18,46]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,46],dia:[18,21],w:[8.5,11],notes:"Run-flat tyres standard"},
 {code:"F15",years:[2013,2018],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["255/55 R18",8.5,18,46]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,46],dia:[18,21],w:[8.5,11]},
-{code:"G05",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["265/50 R19",9,19,31]},{name:"M Sport",f:["275/40 R21",9.5,21,35],r:["315/35 R21",10.5,21,43]},{name:"22 inch",f:["275/35 R22",9.5,22,37],r:["315/30 R22",10.5,22,43]}],et:[15,35],dia:[19,22],w:[9,11],notes:"5x112 PCD"},
+{code:"G05",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["265/50 R19",9,19,31]},{name:"M Sport",f:["275/40 R21",9.5,21,35],r:["315/35 R21",10.5,21,43]},{name:"22 inch",f:["275/35 R22",9.5,22,37],r:["315/30 R22",10.5,22,43]}],et:[15,43],dia:[19,22],w:[9,11],notes:"5x112 PCD"},
 ]},
 {model:"X5 M",body:"SUV",gens:[
 {code:"F85",years:[2015,2018],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"X5 M",f:["285/40 R20",10,20,40],r:["325/35 R20",11,20,37]}],et:[25,40],dia:[20,21],w:[10,11.5]},
-{code:"F95",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Competition",f:["295/35 R21",10,21,32],r:["315/30 R22",11,22,45]}],et:[15,30],dia:[21,22],w:[10,11.5]},
+{code:"F95",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Competition",f:["295/35 R21",10,21,32],r:["315/30 R22",11,22,45]}],et:[15,45],dia:[21,22],w:[10,11.5]},
 ]},
 {model:"X6",body:"SUV",gens:[
-{code:"E71",years:[2008,2014],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive35i",f:["255/50 R19",9,19,48]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,46],dia:[19,21],w:[9,11]},
-{code:"F16",years:[2014,2019],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["255/50 R19",9,19,48]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,46],dia:[19,21],w:[9,11]},
-{code:"G06",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["275/45 R20",9.5,20,37],r:["305/40 R20",10.5,20,43]},{name:"M Sport",f:["275/40 R21",9.5,21,35],r:["315/35 R21",10.5,21,43]}],et:[15,35],dia:[20,22],w:[9,11]},
+{code:"E71",years:[2008,2014],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive35i",f:["255/50 R19",9,19,48]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,48],dia:[19,21],w:[9,11]},
+{code:"F16",years:[2014,2019],pcd:"5x120",cb:74.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["255/50 R19",9,19,48]},{name:"M Sport",f:["275/40 R20",10,20,40],r:["315/35 R20",11,20,37]}],et:[30,48],dia:[19,21],w:[9,11]},
+{code:"G06",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive30d",f:["275/45 R20",9.5,20,37],r:["305/40 R20",10.5,20,43]},{name:"M Sport",f:["275/40 R21",9.5,21,35],r:["315/35 R21",10.5,21,43]}],et:[15,43],dia:[20,22],w:[9,11]},
 ]},
 {model:"X7",body:"SUV",gens:[
-{code:"G07",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive40d",f:["275/45 R21",9.5,21,37],r:["315/40 R21",10.5,21,43]},{name:"M Sport",f:["275/40 R22",9.5,22,35],r:["315/35 R22",10.5,22,43]}],et:[15,35],dia:[21,23],w:[9.5,11]},
+{code:"G07",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"xDrive40d",f:["275/45 R21",9.5,21,37],r:["315/40 R21",10.5,21,43]},{name:"M Sport",f:["275/40 R22",9.5,22,35],r:["315/35 R22",10.5,22,43]}],et:[15,43],dia:[21,23],w:[9.5,11]},
 ]},
 {model:"XM",body:"SUV",gens:[
 {code:"G09",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"XM",f:["275/40 R22",10,22,31],r:["315/35 R22",11,22,35]},{name:"Label",f:["285/35 R23",10,23,31],r:["315/30 R23",11,23,35]}],et:[15,35],dia:[22,23],w:[10,11]},
 ]},
 {model:"Z3",body:"Roadster",gens:[
-{code:"E36/7",years:[1996,2002],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"2.8",f:["225/50 R16",7,16,47]},{name:"M Roadster",f:["225/45 R17",7.5,17,41],r:["245/40 R17",9,17,26]}],et:[30,47],dia:[16,17],w:[7,8.5]},
+{code:"E36/7",years:[1996,2002],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"2.8",f:["225/50 R16",7,16,47]},{name:"M Roadster",f:["225/45 R17",7.5,17,41],r:["245/40 R17",9,17,26]}],et:[26,47],dia:[16,17],w:[7,8.5]},
 ]},
 {model:"Z4",body:"Roadster",gens:[
-{code:"E85 / E86",years:[2002,2008],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"2.5i",f:["225/45 R17",8,17,47],r:["245/40 R17",8.5,17,50]},{name:"Z4 M",f:["225/45 R18",8,18,47],r:["255/40 R18",9,18,29]}],et:[30,47],dia:[17,19],w:[8,9],notes:"Run-flat tyres standard"},
+{code:"E85 / E86",years:[2002,2008],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"2.5i",f:["225/45 R17",8,17,47],r:["245/40 R17",8.5,17,50]},{name:"Z4 M",f:["225/45 R18",8,18,47],r:["255/40 R18",9,18,29]}],et:[29,50],dia:[17,19],w:[8,9],notes:"Run-flat tyres standard"},
 {code:"E89",years:[2009,2016],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"sDrive23i",f:["225/45 R17",8,17,29]},{name:"sDrive35i",f:["225/40 R18",8,18,29],r:["255/35 R18",8.5,18,37]}],et:[25,40],dia:[17,19],w:[8,9.5],notes:"Run-flat tyres standard"},
 {code:"G29",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"sDrive20i",f:["225/45 R18",8,18,29],r:["255/40 R18",9,18,40]},{name:"M40i",f:["255/35 R19",9,19,32],r:["275/35 R19",10,19,40]}],et:[25,40],dia:[18,20],w:[8,9.5]},
 ]},
@@ -304,11 +304,11 @@ window.WF_VEHICLES = [
 ]},
 {make:"Chevrolet",models:[
 {model:"Camaro",body:"Coupe",gens:[
-{code:"6th gen",years:[2016,2024],pcd:"5x120",cb:67.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"LT",f:["245/40 R20",8.5,20,35],r:["275/35 R20",9.5,20,35]},{name:"SS",f:["245/40 R20",8.5,20,35],r:["275/35 R20",9.5,20,35]},{name:"ZL1",f:["285/30 R20",10,20,23],r:["305/30 R20",11,20,43]}],et:[25,45],dia:[18,22],w:[8.5,11]},
+{code:"6th gen",years:[2016,2024],pcd:"5x120",cb:67.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"LT",f:["245/40 R20",8.5,20,35],r:["275/35 R20",9.5,20,35]},{name:"SS",f:["245/40 R20",8.5,20,35],r:["275/35 R20",9.5,20,35]},{name:"ZL1",f:["285/30 R20",10,20,23],r:["305/30 R20",11,20,43]}],et:[23,45],dia:[18,22],w:[8.5,11]},
 ]},
 {model:"Corvette",body:"Coupe",gens:[
-{code:"C7",years:[2014,2019],pcd:"5x120.65",cb:70.3,thread:"M12x1.5",fastener:"nut",oem:[{name:"Stingray",f:["245/40 R18",8.5,18,56],r:["285/35 R19",10,19,79]},{name:"Z06",f:["285/30 R19",10,19,60],r:["335/25 R20",12,20,59]}],et:[50,65],dia:[18,20],w:[8.5,12],notes:"5x120.65 PCD - very specific fitment"},
-{code:"C8",years:[2020,2026],pcd:"5x120",cb:70.3,thread:"M14x1.5",fastener:"nut",oem:[{name:"Stingray",f:["245/35 R19",8.5,19,43],r:["305/30 R20",11,20,70]}],et:[35,60],dia:[19,21],w:[8.5,12],notes:"Mid-engine - confirm fitment with the team"},
+{code:"C7",years:[2014,2019],pcd:"5x120.65",cb:70.3,thread:"M12x1.5",fastener:"nut",oem:[{name:"Stingray",f:["245/40 R18",8.5,18,56],r:["285/35 R19",10,19,79]},{name:"Z06",f:["285/30 R19",10,19,60],r:["335/25 R20",12,20,59]}],et:[50,79],dia:[18,20],w:[8.5,12],notes:"5x120.65 PCD - very specific fitment"},
+{code:"C8",years:[2020,2026],pcd:"5x120",cb:70.3,thread:"M14x1.5",fastener:"nut",oem:[{name:"Stingray",f:["245/35 R19",8.5,19,43],r:["305/30 R20",11,20,70]}],et:[35,70],dia:[19,21],w:[8.5,12],notes:"Mid-engine - confirm fitment with the team"},
 ]},
 {model:"Lumina SS",body:"Sedan",gens:[
 {code:"VE / VF",years:[2006,2017],pcd:"5x120",cb:67.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"SS",f:["245/45 R18",8,18,48]},{name:"SS-V",f:["245/40 R19",8,19,48],r:["275/35 R19",9,19,45]}],et:[35,50],dia:[18,20],w:[8,9.5],notes:"Holden Commodore based"},
@@ -424,8 +424,8 @@ window.WF_VEHICLES = [
 {code:"B515",years:[2013,2022],pcd:"4x108",cb:63.4,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Trend",f:["205/60 R16",6.5,16,43]},{name:"Titanium",f:["205/50 R17",7,17,43]}],et:[35,47],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"Everest",body:"SUV",gens:[
-{code:"U375 (UA)",years:[2015,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XLS",f:["265/65 R17",7.5,17,55]},{name:"Limited",f:["265/50 R20",8.5,20,55]}],et:[10,40],dia:[17,20],w:[7.5,9],notes:"Lifted vehicles often run ET 0-20 with flares"},
-{code:"U704 (Next-Gen)",years:[2022,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XLT",f:["255/70 R18",8,18,55]},{name:"Platinum",f:["255/55 R21",8.5,21,55]}],et:[10,40],dia:[18,22],w:[8,9.5]},
+{code:"U375 (UA)",years:[2015,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XLS",f:["265/65 R17",7.5,17,55]},{name:"Limited",f:["265/50 R20",8.5,20,55]}],et:[10,55],dia:[17,20],w:[7.5,9],notes:"Lifted vehicles often run ET 0-20 with flares"},
+{code:"U704 (Next-Gen)",years:[2022,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XLT",f:["255/70 R18",8,18,55]},{name:"Platinum",f:["255/55 R21",8.5,21,55]}],et:[10,55],dia:[18,22],w:[8,9.5]},
 ]},
 {model:"F-150",body:"Bakkie",gens:[
 {code:"P702 (Raptor)",years:[2021,2026],pcd:"6x135",cb:87.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"Raptor",f:["315/70 R17",8.5,17,34]},{name:"Raptor R",f:["315/65 R18",8.5,18,34]}],et:[0,44],dia:[17,20],w:[8.5,10]},
@@ -451,16 +451,16 @@ window.WF_VEHICLES = [
 ]},
 {model:"Mustang",body:"Coupe",gens:[
 {code:"S197",years:[2005,2014],pcd:"5x114.3",cb:70.5,thread:"1/2-20 UNF",fastener:"nut",oem:[{name:"GT",f:["235/50 R18",8,18,45]},{name:"Shelby GT500",f:["255/40 R19",9.5,19,45],r:["285/35 R19",9.5,19,45]}],et:[35,50],dia:[17,20],w:[8,10],notes:"1/2-20 UNF studs"},
-{code:"S550",years:[2015,2023],pcd:"5x114.3",cb:70.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"2.3 EcoBoost",f:["235/55 R17",8,17,44]},{name:"GT",f:["255/40 R19",9,19,45],r:["275/40 R19",9.5,19,52.5]},{name:"GT Performance",f:["255/40 R19",9,19,33],r:["275/40 R19",9.5,19,45]}],et:[30,52],dia:[18,20],w:[8,10.5],notes:"Brembo brakes need min 19\""},
-{code:"S650",years:[2024,2026],pcd:"5x114.3",cb:70.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"EcoBoost",f:["255/40 R19",9,19,45]},{name:"GT",f:["255/40 R19",9,19,45],r:["275/40 R19",9.5,19,52.5]},{name:"Dark Horse",f:["255/40 R19",9.5,19,33],r:["275/40 R19",10,19,45]}],et:[30,52],dia:[18,20],w:[8,10.5],notes:"Brembo brakes need min 19\""},
+{code:"S550",years:[2015,2023],pcd:"5x114.3",cb:70.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"2.3 EcoBoost",f:["235/55 R17",8,17,44]},{name:"GT",f:["255/40 R19",9,19,45],r:["275/40 R19",9.5,19,52.5]},{name:"GT Performance",f:["255/40 R19",9,19,33],r:["275/40 R19",9.5,19,45]}],et:[30,52.5],dia:[17,20],w:[8,10.5],notes:"Brembo brakes need min 19\""},
+{code:"S650",years:[2024,2026],pcd:"5x114.3",cb:70.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"EcoBoost",f:["255/40 R19",9,19,45]},{name:"GT",f:["255/40 R19",9,19,45],r:["275/40 R19",9.5,19,52.5]},{name:"Dark Horse",f:["255/40 R19",9.5,19,33],r:["275/40 R19",10,19,45]}],et:[30,52.5],dia:[18,20],w:[8,10.5],notes:"Brembo brakes need min 19\""},
 ]},
 {model:"Ranger",body:"Bakkie",gens:[
 {code:"PE/PJ/PK (Mazda-based)",years:[1998,2011],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XL",f:["215/75 R15",6,15,10]},{name:"XLT 4x4",f:["245/70 R16",7,16,10]}],et:[0,30],dia:[15,18],w:[7,8.5]},
-{code:"PX (T6)",years:[2011,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XL",f:["215/70 R16",6.5,16,55]},{name:"XLT",f:["265/65 R17",8,17,55]},{name:"Wildtrak",f:["265/60 R18",8,18,55]}],et:[10,40],dia:[16,20],w:[7.5,9],notes:"Lifted vehicles often run ET 0-20 with flares"},
-{code:"P703 (Next-Gen)",years:[2022,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XL",f:["255/70 R16",7,16,55]},{name:"XLT",f:["255/70 R17",7.5,17,55]},{name:"Wildtrak",f:["255/65 R18",8,18,55]},{name:"Platinum",f:["255/55 R20",8.5,20,55]}],et:[10,40],dia:[16,22],w:[7.5,9.5]},
+{code:"PX (T6)",years:[2011,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XL",f:["215/70 R16",6.5,16,55]},{name:"XLT",f:["265/65 R17",8,17,55]},{name:"Wildtrak",f:["265/60 R18",8,18,55]}],et:[10,55],dia:[16,20],w:[7.5,9],notes:"Lifted vehicles often run ET 0-20 with flares"},
+{code:"P703 (Next-Gen)",years:[2022,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"XL",f:["255/70 R16",7,16,55]},{name:"XLT",f:["255/70 R17",7.5,17,55]},{name:"Wildtrak",f:["255/65 R18",8,18,55]},{name:"Platinum",f:["255/55 R20",8.5,20,55]}],et:[10,55],dia:[16,22],w:[7.5,9.5]},
 ]},
 {model:"Ranger Raptor",body:"Bakkie",gens:[
-{code:"P375",years:[2019,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Raptor",f:["285/70 R17",8.5,17,44]}],et:[10,40],dia:[17,18],w:[8.5,9]},
+{code:"P375",years:[2019,2022],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Raptor",f:["285/70 R17",8.5,17,44]}],et:[10,44],dia:[17,18],w:[8.5,9]},
 {code:"P703 Raptor",years:[2023,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Raptor",f:["285/70 R17",8.5,17,30]}],et:[10,40],dia:[17,18],w:[8.5,9]},
 ]},
 {model:"Sierra",body:"Hatch",gens:[
@@ -532,8 +532,8 @@ window.WF_VEHICLES = [
 {model:"Jazz",body:"Hatch",gens:[
 {code:"GD",years:[2002,2008],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.4",f:["175/65 R14",5.5,14,45]}],et:[40,50],dia:[14,16],w:[5.5,6.5]},
 {code:"GE",years:[2008,2014],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.5 EX",f:["185/55 R16",6,16,50]}],et:[40,50],dia:[15,17],w:[5.5,7]},
-{code:"GK",years:[2014,2020],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.5 Elegance",f:["185/55 R16",6,16,53]}],et:[40,50],dia:[15,17],w:[5.5,7]},
-{code:"GR",years:[2020,2026],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Comfort",f:["185/60 R15",6,15,53]},{name:"Crosstar",f:["185/60 R16",6,16,53]}],et:[40,50],dia:[15,17],w:[6,7]},
+{code:"GK",years:[2014,2020],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.5 Elegance",f:["185/55 R16",6,16,53]}],et:[40,53],dia:[15,17],w:[5.5,7]},
+{code:"GR",years:[2020,2026],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Comfort",f:["185/60 R15",6,15,53]},{name:"Crosstar",f:["185/60 R16",6,16,53]}],et:[40,53],dia:[15,17],w:[6,7]},
 ]},
 {model:"S2000",body:"Roadster",gens:[
 {code:"AP1 / AP2",years:[1999,2009],pcd:"5x114.3",cb:64.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"S2000",f:["205/55 R16",6.5,16,55],r:["225/50 R16",7.5,16,65]},{name:"AP2",f:["215/45 R17",7,17,55],r:["245/40 R17",8.5,17,65]}],et:[45,65],dia:[16,18],w:[7,9]},
@@ -547,13 +547,13 @@ window.WF_VEHICLES = [
 {code:"RB",years:[2011,2019],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 GL",f:["185/65 R14",5.5,14,46]},{name:"1.6 Fluid",f:["195/50 R16",6,16,49]}],et:[40,50],dia:[14,17],w:[5.5,7]},
 ]},
 {model:"Creta",body:"SUV",gens:[
-{code:"GS",years:[2015,2021],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 Executive",f:["205/65 R16",6.5,16,45]},{name:"1.6 Limited",f:["215/60 R17",7,17,51]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
-{code:"SU2",years:[2022,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Premium",f:["205/65 R16",6.5,16,45]},{name:"Executive",f:["215/60 R17",7,17,51]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
+{code:"GS",years:[2015,2021],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 Executive",f:["205/65 R16",6.5,16,45]},{name:"1.6 Limited",f:["215/60 R17",7,17,51]}],et:[40,51],dia:[16,18],w:[6.5,7.5]},
+{code:"SU2",years:[2022,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Premium",f:["205/65 R16",6.5,16,45]},{name:"Executive",f:["215/60 R17",7,17,51]}],et:[40,51],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"Elantra",body:"Sedan",gens:[
 {code:"MD",years:[2011,2015],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 GLS",f:["205/55 R16",6.5,16,46]},{name:"1.8 Elite",f:["215/45 R17",7,17,46]}],et:[40,50],dia:[15,18],w:[6.5,8]},
-{code:"AD",years:[2016,2020],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/55 R16",6.5,16,51]},{name:"Elite",f:["225/45 R17",7,17,50]}],et:[40,50],dia:[16,18],w:[6.5,8]},
-{code:"CN7",years:[2021,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/55 R16",6.5,16,51]},{name:"N",f:["245/35 R19",8,19,55]}],et:[40,50],dia:[16,19],w:[6.5,8]},
+{code:"AD",years:[2016,2020],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/55 R16",6.5,16,51]},{name:"Elite",f:["225/45 R17",7,17,50]}],et:[40,51],dia:[16,18],w:[6.5,8]},
+{code:"CN7",years:[2021,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/55 R16",6.5,16,51]},{name:"N",f:["245/35 R19",8,19,55]}],et:[40,55],dia:[16,19],w:[6.5,8]},
 ]},
 {model:"Getz",body:"Hatch",gens:[
 {code:"TB",years:[2002,2011],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.4",f:["175/65 R14",5,14,46]},{name:"1.6",f:["185/55 R15",5.5,15,46]}],et:[40,50],dia:[13,16],w:[5,6.5]},
@@ -573,13 +573,13 @@ window.WF_VEHICLES = [
 {model:"i30",body:"Hatch",gens:[
 {code:"FD",years:[2007,2012],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 GLS",f:["205/55 R16",6.5,16,46]},{name:"2.0 GLS",f:["225/45 R17",7,17,46]}],et:[40,50],dia:[15,18],w:[6,7.5]},
 {code:"GD",years:[2012,2017],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 GLS",f:["205/55 R16",6.5,16,46]},{name:"1.8 Elite",f:["225/45 R17",7,17,49]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
-{code:"PD (incl. i30 N)",years:[2017,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.4T Elite",f:["225/45 R17",7,17,49]},{name:"i30 N",f:["235/35 R19",8,19,55]}],et:[40,50],dia:[16,19],w:[6.5,8.5],notes:"i30 N big brakes need min 18\""},
+{code:"PD (incl. i30 N)",years:[2017,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.4T Elite",f:["225/45 R17",7,17,49]},{name:"i30 N",f:["235/35 R19",8,19,55]}],et:[40,55],dia:[16,19],w:[6.5,8.5],notes:"i30 N big brakes need min 18\""},
 ]},
 {model:"Ioniq 5",body:"Hatch",gens:[
 {code:"NE",years:[2021,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Ioniq 5",f:["235/55 R19",7.5,19,50]},{name:"Ioniq 5 20",f:["255/45 R20",8.5,20,48]}],et:[40,52],dia:[19,21],w:[7.5,9],notes:"Heavy EV - use XL load-rated tyres"},
 ]},
 {model:"Kona",body:"SUV",gens:[
-{code:"OS",years:[2017,2023],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/60 R16",6.5,16,51]},{name:"N-Line",f:["235/45 R18",7.5,18,50]},{name:"Kona N",f:["235/40 R19",8,19,55]}],et:[40,50],dia:[16,19],w:[6.5,8]},
+{code:"OS",years:[2017,2023],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["205/60 R16",6.5,16,51]},{name:"N-Line",f:["235/45 R18",7.5,18,50]},{name:"Kona N",f:["235/40 R19",8,19,55]}],et:[40,55],dia:[16,19],w:[6.5,8]},
 {code:"SX2",years:[2023,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Executive",f:["215/60 R17",7,17,50]},{name:"N-Line",f:["235/45 R19",7.5,19,50]}],et:[40,50],dia:[17,19],w:[7,8]},
 ]},
 {model:"Palisade",body:"SUV",gens:[
@@ -594,12 +594,12 @@ window.WF_VEHICLES = [
 {model:"Tucson",body:"SUV",gens:[
 {code:"JM",years:[2004,2010],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.0 GLS",f:["215/65 R16",6.5,16,46]},{name:"2.7 V6",f:["235/60 R16",6.5,16,46]}],et:[35,50],dia:[16,18],w:[6.5,7.5]},
 {code:"LM (ix35)",years:[2010,2015],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.0 GL",f:["225/60 R17",6.5,17,48]},{name:"2.4 Elite",f:["225/55 R18",7,18,48]}],et:[35,50],dia:[17,18],w:[6.5,7.5]},
-{code:"TL",years:[2015,2021],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Premium",f:["225/60 R17",7,17,51]},{name:"Elite",f:["245/45 R19",7.5,19,49]}],et:[35,50],dia:[17,19],w:[7,8]},
+{code:"TL",years:[2015,2021],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Premium",f:["225/60 R17",7,17,51]},{name:"Elite",f:["245/45 R19",7.5,19,49]}],et:[35,51],dia:[17,19],w:[7,8]},
 {code:"NX4",years:[2021,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Premium",f:["235/65 R17",7,17,50]},{name:"N-Line",f:["235/55 R19",7.5,19,50]}],et:[35,50],dia:[17,19],w:[7,8]},
 ]},
 {model:"Veloster",body:"Hatch",gens:[
 {code:"FS",years:[2011,2017],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 GDI",f:["215/45 R17",7,17,48]},{name:"Turbo",f:["215/40 R18",7.5,18,48]}],et:[40,50],dia:[17,18],w:[7,7.5]},
-{code:"JS (incl. N)",years:[2018,2022],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Turbo Elite",f:["225/40 R18",7.5,18,55]},{name:"Veloster N",f:["235/35 R19",8,19,55]}],et:[40,50],dia:[18,19],w:[7.5,8]},
+{code:"JS (incl. N)",years:[2018,2022],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Turbo Elite",f:["225/40 R18",7.5,18,55]},{name:"Veloster N",f:["235/35 R19",8,19,55]}],et:[40,55],dia:[18,19],w:[7.5,8]},
 ]},
 {model:"Venue",body:"SUV",gens:[
 {code:"QX",years:[2019,2026],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Motion",f:["195/65 R15",6,15,46]},{name:"Fluid",f:["205/55 R17",6.5,17,46]}],et:[40,50],dia:[15,17],w:[6,7]},
@@ -647,11 +647,11 @@ window.WF_VEHICLES = [
 {code:"X152",years:[2013,2024],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"P300",f:["245/45 R18",8.5,18,49],r:["275/40 R18",9.5,18,40]},{name:"R",f:["255/35 R20",9,20,39],r:["295/30 R20",10.5,20,33]}],et:[30,50],dia:[18,20],w:[8,11]},
 ]},
 {model:"XE",body:"Sedan",gens:[
-{code:"X760",years:[2015,2024],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"20d",f:["225/55 R17",7.5,17,52.5]},{name:"R-Sport",f:["225/40 R19",8,19,42],r:["255/35 R19",8.5,19,49]}],et:[35,52],dia:[17,20],w:[7.5,9]},
+{code:"X760",years:[2015,2024],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"20d",f:["225/55 R17",7.5,17,52.5]},{name:"R-Sport",f:["225/40 R19",8,19,42],r:["255/35 R19",8.5,19,49]}],et:[35,52.5],dia:[17,20],w:[7.5,9]},
 ]},
 {model:"XF",body:"Sedan",gens:[
 {code:"X250",years:[2008,2015],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"2.2D",f:["245/45 R18",8.5,18,49]},{name:"Portfolio",f:["255/35 R20",9,20,49],r:["285/30 R20",9.5,20,52]}],et:[40,52],dia:[18,20],w:[8,9.5]},
-{code:"X260",years:[2015,2024],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"20d",f:["225/55 R17",7.5,17,52.5]},{name:"R-Sport",f:["245/40 R19",8.5,19,49],r:["275/35 R19",9.5,19,49]}],et:[35,52],dia:[17,20],w:[7.5,9]},
+{code:"X260",years:[2015,2024],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"20d",f:["225/55 R17",7.5,17,52.5]},{name:"R-Sport",f:["245/40 R19",8.5,19,49],r:["275/35 R19",9.5,19,49]}],et:[35,52.5],dia:[17,20],w:[7.5,9]},
 ]},
 {model:"XJ",body:"Sedan",gens:[
 {code:"X351",years:[2010,2019],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"nut",oem:[{name:"3.0D",f:["245/45 R19",9,19,50],r:["275/40 R19",9.5,19,52]},{name:"Supersport",f:["255/35 R20",9,20,49],r:["295/30 R20",10,20,52]}],et:[40,52],dia:[19,20],w:[8.5,10]},
@@ -670,7 +670,7 @@ window.WF_VEHICLES = [
 {model:"Grand Cherokee",body:"SUV",gens:[
 {code:"WJ",years:[1999,2004],pcd:"5x127",cb:71.5,thread:"1/2-20 UNF",fastener:"nut",oem:[{name:"Limited",f:["245/70 R16",7,16,40]}],et:[20,40],dia:[16,17],w:[7,8],notes:"1/2-20 UNF studs"},
 {code:"WK",years:[2005,2010],pcd:"5x127",cb:71.5,thread:"1/2-20 UNF",fastener:"nut",oem:[{name:"Laredo",f:["245/65 R17",7.5,17,44]},{name:"SRT8",f:["255/45 R20",9,20,38]}],et:[25,45],dia:[17,20],w:[7.5,9],notes:"1/2-20 UNF studs"},
-{code:"WK2",years:[2011,2021],pcd:"5x127",cb:71.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"Laredo",f:["265/60 R18",8,18,56.4]},{name:"SRT",f:["295/45 R20",10,20,50]}],et:[25,45],dia:[17,20],w:[8,10]},
+{code:"WK2",years:[2011,2021],pcd:"5x127",cb:71.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"Laredo",f:["265/60 R18",8,18,56.4]},{name:"SRT",f:["295/45 R20",10,20,50]}],et:[25,56.4],dia:[17,20],w:[8,10]},
 {code:"WL",years:[2022,2026],pcd:"5x127",cb:71.5,thread:"M14x1.5",fastener:"nut",oem:[{name:"Laredo",f:["265/60 R18",8,18,44]},{name:"Summit",f:["275/45 R21",8.5,21,44]}],et:[25,45],dia:[18,22],w:[8,9.5]},
 ]},
 {model:"Renegade",body:"SUV",gens:[
@@ -697,7 +697,7 @@ window.WF_VEHICLES = [
 {model:"Cerato",body:"Sedan",gens:[
 {code:"TD",years:[2008,2013],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 EX",f:["205/55 R16",6.5,16,46]}],et:[40,50],dia:[15,17],w:[6,7]},
 {code:"YD",years:[2013,2018],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 EX",f:["205/55 R16",6.5,16,46]},{name:"2.0 SX",f:["225/45 R17",7,17,46]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
-{code:"BD",years:[2018,2024],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"EX",f:["205/55 R16",6.5,16,51]},{name:"GT-Line",f:["225/40 R18",7.5,18,49]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
+{code:"BD",years:[2018,2024],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"EX",f:["205/55 R16",6.5,16,51]},{name:"GT-Line",f:["225/40 R18",7.5,18,49]}],et:[40,51],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"EV6",body:"Crossover",gens:[
 {code:"CV",years:[2021,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"GT-Line",f:["235/55 R19",7.5,19,50],r:["255/45 R20",8.5,20,48]},{name:"GT",f:["255/40 R21",8.5,21,48]}],et:[40,52],dia:[19,21],w:[7.5,9],notes:"Heavy EV - use XL load-rated tyres"},
@@ -716,7 +716,7 @@ window.WF_VEHICLES = [
 {code:"YB",years:[2017,2023],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.4 EX",f:["185/65 R15",6,15,46]},{name:"1.4 Tec",f:["205/45 R17",6.5,17,46]}],et:[40,50],dia:[15,17],w:[5.5,7]},
 ]},
 {model:"Seltos",body:"SUV",gens:[
-{code:"SP2",years:[2019,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"EX",f:["205/65 R16",6.5,16,45]},{name:"GT-Line",f:["215/55 R18",7,18,51]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
+{code:"SP2",years:[2019,2026],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"EX",f:["205/65 R16",6.5,16,45]},{name:"GT-Line",f:["215/55 R18",7,18,51]}],et:[40,51],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"Sonet",body:"SUV",gens:[
 {code:"QY",years:[2020,2026],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"LX",f:["195/65 R15",6,15,46]},{name:"EX+",f:["215/60 R16",6.5,16,46]}],et:[40,50],dia:[15,17],w:[6,7]},
@@ -728,7 +728,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"Soul",body:"Crossover",gens:[
 {code:"AM",years:[2008,2013],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6",f:["195/65 R15",6,15,46]},{name:"2.0",f:["225/45 R18",7.5,18,46]}],et:[40,50],dia:[15,18],w:[6,7.5]},
-{code:"PS",years:[2014,2019],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 Start",f:["205/60 R16",6.5,16,51]},{name:"2.0 Smart",f:["235/45 R18",7.5,18,51]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
+{code:"PS",years:[2014,2019],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.6 Start",f:["205/60 R16",6.5,16,51]},{name:"2.0 Smart",f:["235/45 R18",7.5,18,51]}],et:[40,51],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"Sportage",body:"SUV",gens:[
 {code:"JE",years:[2004,2010],pcd:"5x114.3",cb:67.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.0",f:["215/65 R16",6.5,16,46]}],et:[35,50],dia:[16,17],w:[6.5,7]},
@@ -758,7 +758,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"Discovery",body:"SUV",gens:[
 {code:"Series I",years:[1989,1998],pcd:"5x165.1",cb:125.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"Discovery 1",f:["235/70 R16",7,16,33]}],et:[-10,35],dia:[16,16],w:[7,8],notes:"5x165.1 PCD - confirm stud thread"},
-{code:"Series II",years:[1998,2004],pcd:"5x165.1",cb:125.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"Discovery 2",f:["255/65 R16",7,16,33]},{name:"ES",f:["255/55 R18",8,18,53]}],et:[-10,35],dia:[16,18],w:[7,8],notes:"5x165.1 PCD - confirm stud thread"},
+{code:"Series II",years:[1998,2004],pcd:"5x165.1",cb:125.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"Discovery 2",f:["255/65 R16",7,16,33]},{name:"ES",f:["255/55 R18",8,18,53]}],et:[-10,53],dia:[16,18],w:[7,8],notes:"5x165.1 PCD - confirm stud thread"},
 {code:"L319 (Discovery 3/4)",years:[2004,2016],pcd:"5x120",cb:72.6,thread:"M14x1.5",fastener:"nut",oem:[{name:"TDV6",f:["255/60 R18",8,18,53]},{name:"HSE",f:["255/55 R19",8,19,53]},{name:"HSE 20",f:["275/40 R20",8.5,20,53]}],et:[35,55],dia:[18,22],w:[8,9.5],notes:"Heavy vehicle - use high load-index tyres"},
 {code:"L462 (Discovery 5)",years:[2017,2026],pcd:"5x120",cb:72.6,thread:"M14x1.5",fastener:"nut",oem:[{name:"S",f:["255/60 R19",8,19,45]},{name:"HSE",f:["275/45 R21",9.5,21,49]}],et:[35,50],dia:[19,22],w:[8,9.5],notes:"Heavy vehicle - use high load-index tyres"},
 ]},
@@ -767,7 +767,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"Freelander",body:"SUV",gens:[
 {code:"L314 (Freelander 1)",years:[1997,2006],pcd:"5x114.3",cb:64.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Td4",f:["215/65 R16",7,16,45]}],et:[35,50],dia:[16,18],w:[6.5,8]},
-{code:"L359 (Freelander 2)",years:[2006,2014],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"bolt",oem:[{name:"TD4 S",f:["235/65 R17",7,17,52.5]},{name:"HSE",f:["235/55 R19",8,19,55]}],et:[40,52.5],dia:[17,19],w:[7,8.5]},
+{code:"L359 (Freelander 2)",years:[2006,2014],pcd:"5x108",cb:63.4,thread:"M14x1.5",fastener:"bolt",oem:[{name:"TD4 S",f:["235/65 R17",7,17,52.5]},{name:"HSE",f:["235/55 R19",8,19,55]}],et:[40,55],dia:[17,19],w:[7,8.5]},
 ]},
 {model:"Range Rover",body:"SUV",gens:[
 {code:"P38",years:[1994,2002],pcd:"5x120",cb:72.6,thread:"M14x1.5",fastener:"nut",oem:[{name:"4.0 SE",f:["255/65 R16",7,16,57]},{name:"4.6 HSE",f:["255/55 R18",8,18,57]}],et:[33,57],dia:[16,18],w:[7,8]},
@@ -840,22 +840,22 @@ window.WF_VEHICLES = [
 ]},
 {make:"Maserati",models:[
 {model:"Ghibli",body:"Sedan",gens:[
-{code:"M157",years:[2013,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ghibli",f:["235/50 R18",8,18,33],r:["275/45 R18",9,18,49]},{name:"GranSport",f:["245/40 R20",8.5,20,33],r:["285/35 R20",10,20,51]}],et:[25,45],dia:[18,21],w:[8,10.5]},
+{code:"M157",years:[2013,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ghibli",f:["235/50 R18",8,18,33],r:["275/45 R18",9,18,49]},{name:"GranSport",f:["245/40 R20",8.5,20,33],r:["285/35 R20",10,20,51]}],et:[25,51],dia:[18,21],w:[8,10.5]},
 ]},
 {model:"Grecale",body:"SUV",gens:[
 {code:"M182",years:[2022,2026],pcd:"5x110",cb:65.1,thread:"M14x1.25",fastener:"bolt",oem:[{name:"GT",f:["235/55 R19",8,19,35],r:["255/50 R19",9,19,41]},{name:"Trofeo",f:["255/40 R21",9,21,35],r:["295/35 R21",10.5,21,41]}],et:[30,45],dia:[19,21],w:[8,10],notes:"Verify fitment before ordering"},
 ]},
 {model:"Levante",body:"SUV",gens:[
-{code:"M161",years:[2016,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Levante",f:["265/50 R19",8.5,19,45],r:["295/45 R19",9.5,19,49]},{name:"GranSport",f:["265/40 R21",9,21,45],r:["295/35 R21",10,21,49]}],et:[25,45],dia:[19,22],w:[8.5,10.5]},
+{code:"M161",years:[2016,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Levante",f:["265/50 R19",8.5,19,45],r:["295/45 R19",9.5,19,49]},{name:"GranSport",f:["265/40 R21",9,21,45],r:["295/35 R21",10,21,49]}],et:[25,49],dia:[19,22],w:[8.5,10.5]},
 ]},
 {model:"Quattroporte",body:"Sedan",gens:[
-{code:"M156",years:[2013,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"S Q4",f:["245/45 R19",8.5,19,33],r:["275/40 R19",10,19,51]},{name:"GTS",f:["245/40 R20",9,20,33],r:["285/35 R20",10.5,20,51]}],et:[25,45],dia:[19,21],w:[8.5,10.5]},
+{code:"M156",years:[2013,2024],pcd:"5x114.3",cb:67.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"S Q4",f:["245/45 R19",8.5,19,33],r:["275/40 R19",10,19,51]},{name:"GTS",f:["245/40 R20",9,20,33],r:["285/35 R20",10.5,20,51]}],et:[25,51],dia:[19,21],w:[8.5,10.5]},
 ]},
 ]},
 {make:"Mazda",models:[
 {model:"BT-50",body:"Bakkie",gens:[
 {code:"UN",years:[2006,2011],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.5 SLE",f:["245/70 R16",7,16,10]}],et:[0,30],dia:[15,17],w:[7,8],notes:"Ford Ranger twin"},
-{code:"UP / UR",years:[2011,2020],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.2 SLE",f:["255/70 R16",7,16,55]},{name:"3.2 SLE",f:["265/65 R17",8,17,55]}],et:[10,40],dia:[16,18],w:[7.5,8.5],notes:"Ford Ranger T6 twin"},
+{code:"UP / UR",years:[2011,2020],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"2.2 SLE",f:["255/70 R16",7,16,55]},{name:"3.2 SLE",f:["265/65 R17",8,17,55]}],et:[10,55],dia:[16,18],w:[7.5,8.5],notes:"Ford Ranger T6 twin"},
 {code:"TF",years:[2021,2026],pcd:"6x139.7",cb:108,thread:"M12x1.5",fastener:"nut",oem:[{name:"Active",f:["255/65 R17",7,17,38]},{name:"Individual",f:["265/60 R18",7.5,18,38]}],et:[10,38],dia:[17,20],w:[7.5,9],notes:"Isuzu D-Max twin"},
 ]},
 {model:"CX-3",body:"SUV",gens:[
@@ -893,13 +893,13 @@ window.WF_VEHICLES = [
 ]},
 {make:"McLaren",models:[
 {model:"570S",body:"Coupe",gens:[
-{code:"P13",years:[2015,2021],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"570S",f:["225/35 R19",8,19,44],r:["285/35 R20",10,20,49]}],et:[30,45],dia:[19,20],w:[8,10],notes:"Exotic - confirm hub spec with the team"},
+{code:"P13",years:[2015,2021],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"570S",f:["225/35 R19",8,19,44],r:["285/35 R20",10,20,49]}],et:[30,49],dia:[19,20],w:[8,10],notes:"Exotic - confirm hub spec with the team"},
 ]},
 {model:"720S",body:"Coupe",gens:[
-{code:"P14",years:[2017,2023],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"720S",f:["245/35 R19",9,19,44],r:["305/30 R20",11,20,49]}],et:[30,45],dia:[19,20],w:[9,11],notes:"Exotic - confirm hub spec with the team"},
+{code:"P14",years:[2017,2023],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"720S",f:["245/35 R19",9,19,44],r:["305/30 R20",11,20,49]}],et:[30,49],dia:[19,20],w:[9,11],notes:"Exotic - confirm hub spec with the team"},
 ]},
 {model:"Artura",body:"Coupe",gens:[
-{code:"P16",years:[2022,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Artura",f:["235/35 R19",8.5,19,44],r:["295/35 R20",11,20,49]}],et:[30,45],dia:[19,20],w:[8.5,11],notes:"Exotic - confirm hub spec with the team"},
+{code:"P16",years:[2022,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Artura",f:["235/35 R19",8.5,19,44],r:["295/35 R20",11,20,49]}],et:[30,49],dia:[19,20],w:[8.5,11],notes:"Exotic - confirm hub spec with the team"},
 ]},
 ]},
 {make:"Mercedes-Benz",models:[
@@ -908,7 +908,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"A 45 AMG",body:"Hatch",gens:[
 {code:"W176 A45",years:[2013,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"A45 AMG",f:["235/40 R18",8,18,48]},{name:"A45 19",f:["235/35 R19",8,19,48]}],et:[40,52],dia:[18,19],w:[7.5,8.5]},
-{code:"W177 A45 S",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"A45 S",f:["245/35 R19",8,19,49.5]},{name:"A45 S 20",f:["255/30 R20",8.5,20,52]}],et:[35,50],dia:[19,20],w:[8,9]},
+{code:"W177 A45 S",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"A45 S",f:["245/35 R19",8,19,49.5]},{name:"A45 S 20",f:["255/30 R20",8.5,20,52]}],et:[35,52],dia:[19,20],w:[8,9]},
 ]},
 {model:"A-Class",body:"Hatch",gens:[
 {code:"W169",years:[2004,2012],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"A180",f:["185/55 R16",6,16,46]}],et:[40,54],dia:[15,17],w:[6,7]},
@@ -916,21 +916,21 @@ window.WF_VEHICLES = [
 {code:"W177",years:[2018,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"A200",f:["205/55 R17",6.5,17,44]},{name:"AMG Line",f:["225/45 R18",7.5,18,49]}],et:[40,52],dia:[16,19],w:[6.5,8]},
 ]},
 {model:"AMG GT",body:"Coupe",gens:[
-{code:"C190",years:[2014,2021],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GT S",f:["265/35 R19",9,19,61],r:["295/30 R20",11,20,69]}],et:[25,45],dia:[19,20],w:[9,11],notes:"Very high factory offsets - specialist fitment"},
-{code:"C192",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GT 63",f:["295/35 R20",10,20,59],r:["305/30 R21",11,21,68]}],et:[25,45],dia:[20,21],w:[9.5,11],notes:"Specialist fitment - confirm with the team"},
+{code:"C190",years:[2014,2021],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GT S",f:["265/35 R19",9,19,61],r:["295/30 R20",11,20,69]}],et:[25,69],dia:[19,20],w:[9,11],notes:"Very high factory offsets - specialist fitment"},
+{code:"C192",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GT 63",f:["295/35 R20",10,20,59],r:["305/30 R21",11,21,68]}],et:[25,68],dia:[20,21],w:[9.5,11],notes:"Specialist fitment - confirm with the team"},
 ]},
 {model:"B-Class",body:"Hatch",gens:[
 {code:"W246",years:[2011,2018],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"B200",f:["205/55 R16",6.5,16,44]},{name:"Sport",f:["225/45 R17",7,17,48]}],et:[40,52],dia:[16,18],w:[6.5,7.5]},
 ]},
 {model:"C 63 AMG",body:"Sedan",gens:[
 {code:"W204 C63",years:[2008,2014],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C63",f:["235/40 R18",8,18,43],r:["255/35 R18",9,18,48]},{name:"C63 19",f:["235/35 R19",8,19,43],r:["255/30 R19",9,19,48]}],et:[35,50],dia:[18,19],w:[8,9.5]},
-{code:"W205 C63",years:[2015,2021],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C63 S",f:["245/35 R19",8.5,19,43],r:["265/35 R19",9.5,19,42]},{name:"C63 S 20",f:["255/35 R20",8.5,20,43],r:["285/30 R20",10,20,52]}],et:[30,45],dia:[18,20],w:[8,10]},
-{code:"W206 C63",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C63 S E Performance",f:["265/35 R20",9,20,29],r:["295/30 R20",10.5,20,22]}],et:[25,45],dia:[19,20],w:[8.5,10.5]},
+{code:"W205 C63",years:[2015,2021],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C63 S",f:["245/35 R19",8.5,19,43],r:["265/35 R19",9.5,19,42]},{name:"C63 S 20",f:["255/35 R20",8.5,20,43],r:["285/30 R20",10,20,52]}],et:[30,52],dia:[18,20],w:[8,10]},
+{code:"W206 C63",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C63 S E Performance",f:["265/35 R20",9,20,29],r:["295/30 R20",10.5,20,22]}],et:[22,45],dia:[19,20],w:[8.5,10.5]},
 ]},
 {model:"C-Class",body:"Sedan",gens:[
 {code:"W202",years:[1993,2000],pcd:"5x112",cb:66.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"C200",f:["195/65 R15",6.5,15,37]},{name:"C36 AMG",f:["225/45 R17",7.5,17,37],r:["245/40 R17",8.5,17,30]}],et:[25,40],dia:[15,17],w:[6.5,8],notes:"M12x1.5 bolts"},
 {code:"W203",years:[2000,2007],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C200K",f:["205/55 R16",7,16,31]},{name:"Sport",f:["225/45 R17",7.5,17,37],r:["245/40 R17",8.5,17,30]}],et:[30,40],dia:[15,18],w:[7,8.5]},
-{code:"W204",years:[2007,2014],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C200",f:["205/55 R16",7,16,43]},{name:"AMG Sport",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,54]},{name:"AMG 18",f:["225/40 R18",7.5,18,44],r:["255/35 R18",8.5,18,53]}],et:[35,48],dia:[16,19],w:[7,9]},
+{code:"W204",years:[2007,2014],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C200",f:["205/55 R16",7,16,43]},{name:"AMG Sport",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,54]},{name:"AMG 18",f:["225/40 R18",7.5,18,44],r:["255/35 R18",8.5,18,53]}],et:[35,54],dia:[16,19],w:[7,9]},
 {code:"W205",years:[2014,2021],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C200",f:["205/60 R16",7,16,43]},{name:"AMG Line",f:["225/45 R18",7.5,18,44],r:["245/40 R18",8.5,18,49]},{name:"AMG 19",f:["225/40 R19",7.5,19,44],r:["255/35 R19",8.5,19,44]}],et:[35,50],dia:[16,19],w:[7,9]},
 {code:"W206",years:[2021,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"C200",f:["225/50 R17",7,17,40]},{name:"AMG Line",f:["225/45 R18",7.5,18,44],r:["245/40 R18",8.5,18,40]},{name:"AMG 19",f:["225/40 R19",7.5,19,44],r:["255/35 R19",8.5,19,40]}],et:[30,50],dia:[17,20],w:[7,9]},
 ]},
@@ -940,7 +940,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"CLS",body:"Coupe",gens:[
 {code:"C219",years:[2004,2010],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CLS350",f:["245/40 R18",8.5,18,30],r:["275/35 R18",9.5,18,36]}],et:[30,45],dia:[17,19],w:[8,9.5]},
-{code:"C218",years:[2011,2017],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CLS350",f:["255/40 R18",8.5,18,48],r:["285/35 R18",9.5,18,54]},{name:"AMG Sport",f:["255/35 R19",8.5,19,48],r:["285/30 R19",9.5,19,54]}],et:[30,45],dia:[18,20],w:[8,9.5]},
+{code:"C218",years:[2011,2017],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CLS350",f:["255/40 R18",8.5,18,48],r:["285/35 R18",9.5,18,54]},{name:"AMG Sport",f:["255/35 R19",8.5,19,48],r:["285/30 R19",9.5,19,54]}],et:[30,54],dia:[18,20],w:[8,9.5]},
 {code:"C257",years:[2018,2023],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CLS450",f:["245/40 R19",8,19,39],r:["275/35 R19",9,19,37]},{name:"AMG Line",f:["245/35 R20",8,20,38],r:["275/30 R20",9,20,32]}],et:[30,45],dia:[18,20],w:[8,9.5]},
 ]},
 {model:"E 63 AMG",body:"Sedan",gens:[
@@ -948,15 +948,15 @@ window.WF_VEHICLES = [
 {code:"W213 E63",years:[2017,2023],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E63 S",f:["265/35 R20",9.5,20,43],r:["295/30 R20",10,20,36]}],et:[25,45],dia:[19,20],w:[9,10.5]},
 ]},
 {model:"E-Class",body:"Sedan",gens:[
-{code:"W124",years:[1985,1995],pcd:"5x112",cb:66.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"230E",f:["195/65 R15",6.5,15,49]},{name:"E500",f:["225/55 R16",8,16,34]}],et:[15,30],dia:[15,16],w:[6.5,7.5],notes:"M12x1.5 bolts"},
-{code:"W210",years:[1995,2002],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E240",f:["205/65 R15",7,15,37]},{name:"Avantgarde",f:["225/45 R17",7.5,17,41],r:["245/40 R17",8.5,17,30]}],et:[25,40],dia:[15,18],w:[7,8.5]},
+{code:"W124",years:[1985,1995],pcd:"5x112",cb:66.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"230E",f:["195/65 R15",6.5,15,49]},{name:"E500",f:["225/55 R16",8,16,34]}],et:[15,49],dia:[15,16],w:[6.5,7.5],notes:"M12x1.5 bolts"},
+{code:"W210",years:[1995,2002],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E240",f:["205/65 R15",7,15,37]},{name:"Avantgarde",f:["225/45 R17",7.5,17,41],r:["245/40 R17",8.5,17,30]}],et:[25,41],dia:[15,18],w:[7,8.5]},
 {code:"W211",years:[2002,2009],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E200",f:["225/55 R16",7.5,16,42]},{name:"Avantgarde",f:["245/40 R18",8.5,18,30],r:["265/35 R18",9,18,36]}],et:[30,45],dia:[16,18],w:[7.5,9]},
-{code:"W212",years:[2009,2016],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E250",f:["225/55 R16",7.5,16,41]},{name:"AMG Sport",f:["245/40 R18",8.5,18,48],r:["265/35 R18",9,18,54]}],et:[30,45],dia:[16,19],w:[7.5,9]},
+{code:"W212",years:[2009,2016],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E250",f:["225/55 R16",7.5,16,41]},{name:"AMG Sport",f:["245/40 R18",8.5,18,48],r:["265/35 R18",9,18,54]}],et:[30,54],dia:[16,19],w:[7.5,9]},
 {code:"W213",years:[2016,2023],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E200",f:["225/55 R17",7.5,17,41]},{name:"AMG Line",f:["245/40 R19",8,19,38],r:["275/35 R19",9,19,41]}],et:[30,45],dia:[17,20],w:[7.5,9.5]},
 {code:"W214",years:[2023,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"E200",f:["225/55 R18",7.5,18,42]},{name:"AMG Line",f:["245/45 R19",8,19,38],r:["275/40 R19",9,19,41]}],et:[30,45],dia:[18,21],w:[7.5,9.5]},
 ]},
 {model:"G-Class",body:"SUV",gens:[
-{code:"W463",years:[1990,2018],pcd:"5x130",cb:84.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"G350d",f:["265/60 R18",7.5,18,63]},{name:"G63 AMG",f:["275/50 R20",9.5,20,50]}],et:[25,50],dia:[16,22],w:[7.5,10],notes:"5x130 PCD, 84.1mm bore"},
+{code:"W463",years:[1990,2018],pcd:"5x130",cb:84.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"G350d",f:["265/60 R18",7.5,18,63]},{name:"G63 AMG",f:["275/50 R20",9.5,20,50]}],et:[25,63],dia:[16,22],w:[7.5,10],notes:"5x130 PCD, 84.1mm bore"},
 {code:"W463A",years:[2018,2026],pcd:"5x130",cb:84.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"G400d",f:["275/55 R19",8.5,19,50]},{name:"G63",f:["295/40 R22",10,22,40]}],et:[25,50],dia:[19,23],w:[8,10],notes:"5x130 PCD, 84.1mm bore"},
 ]},
 {model:"GLA",body:"SUV",gens:[
@@ -964,19 +964,19 @@ window.WF_VEHICLES = [
 {code:"H247",years:[2020,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLA200",f:["215/60 R17",7,17,45]},{name:"AMG Line",f:["235/50 R19",7.5,19,44]}],et:[40,52],dia:[17,20],w:[7,8.5]},
 ]},
 {model:"GLC",body:"SUV",gens:[
-{code:"X253",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLC250",f:["235/60 R18",7.5,18,44]},{name:"AMG Line",f:["255/45 R20",8,20,38],r:["285/40 R20",9,20,52]}],et:[30,45],dia:[17,21],w:[7.5,9.5]},
+{code:"X253",years:[2015,2022],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLC250",f:["235/60 R18",7.5,18,44]},{name:"AMG Line",f:["255/45 R20",8,20,38],r:["285/40 R20",9,20,52]}],et:[30,52],dia:[17,21],w:[7.5,9.5]},
 {code:"X254",years:[2022,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLC220d",f:["235/60 R18",7.5,18,41]},{name:"AMG Line",f:["255/45 R20",8,20,38],r:["285/40 R20",9,20,43]}],et:[30,45],dia:[18,21],w:[7.5,9.5]},
 ]},
 {model:"GLE",body:"SUV",gens:[
 {code:"W166 (ML / GLE)",years:[2011,2019],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"ML250",f:["255/55 R18",8,18,56]},{name:"AMG Line",f:["265/45 R20",8.5,20,56],r:["295/40 R20",10,20,46]}],et:[35,60],dia:[18,22],w:[8,10]},
-{code:"W167",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLE300d",f:["255/55 R19",8,19,41]},{name:"AMG Line",f:["275/50 R20",9,20,57],r:["315/45 R20",10,20,45]}],et:[25,50],dia:[19,22],w:[8,10.5]},
+{code:"W167",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLE300d",f:["255/55 R19",8,19,41]},{name:"AMG Line",f:["275/50 R20",9,20,57],r:["315/45 R20",10,20,45]}],et:[25,57],dia:[19,22],w:[8,10.5]},
 ]},
 {model:"GLS",body:"SUV",gens:[
-{code:"X166",years:[2016,2019],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLS350d",f:["275/55 R19",8.5,19,62]},{name:"AMG",f:["275/45 R21",10,21,46]}],et:[35,60],dia:[19,21],w:[8,10]},
-{code:"X167",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLS400d",f:["275/50 R20",9,20,57]},{name:"AMG Line",f:["275/45 R21",9.5,21,40],r:["315/40 R21",10.5,21,42]}],et:[25,50],dia:[20,23],w:[8.5,10.5]},
+{code:"X166",years:[2016,2019],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLS350d",f:["275/55 R19",8.5,19,62]},{name:"AMG",f:["275/45 R21",10,21,46]}],et:[35,62],dia:[19,21],w:[8,10]},
+{code:"X167",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"GLS400d",f:["275/50 R20",9,20,57]},{name:"AMG Line",f:["275/45 R21",9.5,21,40],r:["315/40 R21",10.5,21,42]}],et:[25,57],dia:[20,23],w:[8.5,10.5]},
 ]},
 {model:"ML",body:"SUV",gens:[
-{code:"W163",years:[1997,2005],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"ML320",f:["255/65 R16",8,16,62]},{name:"ML55 AMG",f:["275/55 R17",8.5,17,56]}],et:[35,60],dia:[16,19],w:[7.5,8.5]},
+{code:"W163",years:[1997,2005],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"ML320",f:["255/65 R16",8,16,62]},{name:"ML55 AMG",f:["275/55 R17",8.5,17,56]}],et:[35,62],dia:[16,19],w:[7.5,8.5]},
 {code:"W164",years:[2005,2011],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"ML350",f:["235/65 R17",7.5,17,56]},{name:"Sport",f:["255/50 R19",8.5,19,56]}],et:[35,60],dia:[17,20],w:[7.5,9]},
 ]},
 {model:"S-Class",body:"Sedan",gens:[
@@ -988,12 +988,12 @@ window.WF_VEHICLES = [
 ]},
 {model:"SL",body:"Roadster",gens:[
 {code:"R230",years:[2001,2012],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SL500",f:["255/40 R18",8.5,18,34],r:["285/35 R18",9.5,18,41]}],et:[30,45],dia:[17,19],w:[8,9.5]},
-{code:"R231",years:[2012,2020],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SL400",f:["255/40 R18",8.5,18,34],r:["285/35 R18",9.5,18,41]},{name:"AMG",f:["255/35 R19",8.5,19,35],r:["285/30 R19",9.5,19,48]}],et:[30,45],dia:[18,20],w:[8.5,10]},
+{code:"R231",years:[2012,2020],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SL400",f:["255/40 R18",8.5,18,34],r:["285/35 R18",9.5,18,41]},{name:"AMG",f:["255/35 R19",8.5,19,35],r:["285/30 R19",9.5,19,48]}],et:[30,48],dia:[18,20],w:[8.5,10]},
 ]},
 {model:"SLK / SLC",body:"Roadster",gens:[
 {code:"R170",years:[1996,2004],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SLK230",f:["205/55 R16",7,16,37],r:["225/50 R16",8,16,30]}],et:[30,45],dia:[16,17],w:[7,8.5]},
 {code:"R171",years:[2004,2011],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SLK200",f:["205/55 R16",7.5,16,37]},{name:"Sport",f:["225/40 R18",7.5,18,37],r:["245/35 R18",8.5,18,30]}],et:[30,45],dia:[16,18],w:[7.5,9]},
-{code:"R172",years:[2011,2020],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SLK200",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,52]},{name:"AMG Sport",f:["225/40 R18",7.5,18,47],r:["245/35 R18",8.5,18,52]}],et:[30,50],dia:[17,19],w:[7.5,9]},
+{code:"R172",years:[2011,2020],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"SLK200",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,52]},{name:"AMG Sport",f:["225/40 R18",7.5,18,47],r:["245/35 R18",8.5,18,52]}],et:[30,52],dia:[17,19],w:[7.5,9]},
 ]},
 {model:"Sprinter",body:"Van",gens:[
 {code:"W906",years:[2006,2018],pcd:"6x130",cb:84.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"316 CDI",f:["235/65 R16",6.5,16,62]}],et:[50,62],dia:[16,18],w:[6.5,7.5],notes:"6x130 PCD - commercial load-rated (C) tyres required"},
@@ -1004,7 +1004,7 @@ window.WF_VEHICLES = [
 {code:"W447",years:[2014,2026],pcd:"5x112",cb:66.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Vito",f:["205/65 R16",6.5,16,52]},{name:"V-Class AMG Line",f:["245/45 R19",8,19,48]}],et:[40,55],dia:[16,19],w:[6.5,8],notes:"Commercial load-rated tyres on Vito"},
 ]},
 {model:"X-Class",body:"Bakkie",gens:[
-{code:"470",years:[2017,2020],pcd:"6x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"X250d",f:["255/65 R17",7,17,45]},{name:"X350d",f:["255/60 R18",7.5,18,45]}],et:[10,40],dia:[17,19],w:[7,8],notes:"Nissan Navara based - 6x114.3 PCD"},
+{code:"470",years:[2017,2020],pcd:"6x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"X250d",f:["255/65 R17",7,17,45]},{name:"X350d",f:["255/60 R18",7.5,18,45]}],et:[10,45],dia:[17,19],w:[7,8],notes:"Nissan Navara based - 6x114.3 PCD"},
 ]},
 ]},
 {make:"MINI",models:[
@@ -1018,7 +1018,7 @@ window.WF_VEHICLES = [
 ]},
 {model:"Hatch",body:"Hatch",gens:[
 {code:"R50 / R53",years:[2001,2006],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Cooper",f:["175/65 R15",5.5,15,45]},{name:"Cooper S",f:["195/55 R16",6.5,16,48]}],et:[35,48],dia:[15,18],w:[6,7.5],notes:"4x100 PCD - run-flat tyres standard"},
-{code:"R56",years:[2006,2013],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Cooper",f:["175/65 R15",5.5,15,45]},{name:"Cooper S",f:["195/55 R16",6.5,16,48]},{name:"JCW",f:["205/40 R18",7,18,52]}],et:[35,48],dia:[15,18],w:[6,7.5],notes:"4x100 PCD - run-flat tyres standard"},
+{code:"R56",years:[2006,2013],pcd:"4x100",cb:56.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Cooper",f:["175/65 R15",5.5,15,45]},{name:"Cooper S",f:["195/55 R16",6.5,16,48]},{name:"JCW",f:["205/40 R18",7,18,52]}],et:[35,52],dia:[15,18],w:[6,7.5],notes:"4x100 PCD - run-flat tyres standard"},
 {code:"F56",years:[2014,2024],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Cooper",f:["175/65 R15",5.5,15,46]},{name:"Cooper S",f:["195/55 R16",6.5,16,54]},{name:"JCW",f:["205/45 R17",7,17,54]}],et:[40,54],dia:[15,18],w:[6,7.5],notes:"5x112 PCD (older R-series is 4x100)"},
 {code:"F66",years:[2024,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"Cooper C",f:["195/55 R16",6.5,16,46]},{name:"Cooper S",f:["205/45 R17",7,17,54]},{name:"JCW",f:["205/40 R18",7.5,18,54]}],et:[40,54],dia:[16,18],w:[6.5,7.5]},
 ]},
@@ -1065,7 +1065,7 @@ window.WF_VEHICLES = [
 {code:"Z33",years:[2003,2009],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"350Z",f:["225/45 R18",8,18,30],r:["245/45 R18",8,18,30]},{name:"Track",f:["225/45 R18",8,18,33],r:["245/45 R18",8.5,18,33]}],et:[25,40],dia:[17,19],w:[8,10]},
 ]},
 {model:"370Z",body:"Coupe",gens:[
-{code:"Z34",years:[2009,2020],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"370Z",f:["225/50 R18",8,18,43],r:["245/45 R18",9,18,15]},{name:"Nismo",f:["245/40 R19",9.5,19,15],r:["285/35 R19",10.5,19,15]}],et:[25,40],dia:[18,20],w:[9,10.5]},
+{code:"Z34",years:[2009,2020],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"370Z",f:["225/50 R18",8,18,43],r:["245/45 R18",9,18,15]},{name:"Nismo",f:["245/40 R19",9.5,19,15],r:["285/35 R19",10.5,19,15]}],et:[15,43],dia:[18,20],w:[9,10.5]},
 ]},
 {model:"1400 Bakkie",body:"Bakkie",gens:[
 {code:"B140",years:[1985,2008],pcd:"4x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"1400 Champ",f:["155/80 R13",4.5,13,35]}],et:[20,40],dia:[13,15],w:[5,6.5],notes:"4x114.3 PCD"},
@@ -1074,7 +1074,7 @@ window.WF_VEHICLES = [
 {code:"N17",years:[2012,2022],pcd:"4x100",cb:60.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"1.5 Acenta",f:["185/65 R15",5.5,15,40]}],et:[40,50],dia:[14,16],w:[5.5,6.5]},
 ]},
 {model:"GT-R",body:"Coupe",gens:[
-{code:"R35",years:[2007,2026],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"GT-R",f:["255/40 R20",9.5,20,45],r:["285/35 R20",10.5,20,25]}],et:[15,30],dia:[20,21],w:[9.5,10.5],notes:"Big Brembo brakes need min 20\"; M12x1.25 nuts"},
+{code:"R35",years:[2007,2026],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"GT-R",f:["255/40 R20",9.5,20,45],r:["285/35 R20",10.5,20,25]}],et:[15,45],dia:[20,21],w:[9.5,10.5],notes:"Big Brembo brakes need min 20\"; M12x1.25 nuts"},
 ]},
 {model:"Juke",body:"SUV",gens:[
 {code:"F15",years:[2010,2019],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"1.6 Acenta",f:["215/60 R16",6.5,16,40]},{name:"1.6T Tekna",f:["225/45 R18",7,18,47]}],et:[40,50],dia:[16,18],w:[6.5,7.5]},
@@ -1118,7 +1118,7 @@ window.WF_VEHICLES = [
 {code:"T33",years:[2022,2026],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Acenta",f:["235/60 R18",7,18,40]},{name:"Tekna",f:["255/45 R20",7.5,20,40]}],et:[35,45],dia:[18,20],w:[7,8.5]},
 ]},
 {model:"Z",body:"Coupe",gens:[
-{code:"RZ34",years:[2022,2026],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Z",f:["245/45 R18",9,18,40],r:["275/40 R18",9.5,18,22]},{name:"Performance",f:["255/40 R19",9.5,19,40],r:["275/35 R19",10,19,22]}],et:[25,40],dia:[18,19],w:[9,10]},
+{code:"RZ34",years:[2022,2026],pcd:"5x114.3",cb:66.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Z",f:["245/45 R18",9,18,40],r:["275/40 R18",9.5,18,22]},{name:"Performance",f:["255/40 R19",9.5,19,40],r:["275/35 R19",10,19,22]}],et:[22,40],dia:[18,19],w:[9,10]},
 ]},
 ]},
 {make:"Omoda",models:[
@@ -1153,7 +1153,7 @@ window.WF_VEHICLES = [
 ]},
 {make:"Peugeot",models:[
 {model:"206",body:"Hatch",gens:[
-{code:"T1",years:[1998,2010],pcd:"4x108",cb:65.1,thread:"M12x1.25",fastener:"bolt",oem:[{name:"1.4",f:["175/65 R14",5.5,14,24]},{name:"GTi",f:["205/45 R16",6.5,16,31]}],et:[15,27],dia:[14,17],w:[5.5,7]},
+{code:"T1",years:[1998,2010],pcd:"4x108",cb:65.1,thread:"M12x1.25",fastener:"bolt",oem:[{name:"1.4",f:["175/65 R14",5.5,14,24]},{name:"GTi",f:["205/45 R16",6.5,16,31]}],et:[15,31],dia:[14,17],w:[5.5,7]},
 ]},
 {model:"208",body:"Hatch",gens:[
 {code:"A9",years:[2012,2019],pcd:"4x108",cb:65.1,thread:"M12x1.25",fastener:"bolt",oem:[{name:"Active",f:["185/65 R15",6,15,23]},{name:"GTi",f:["205/40 R17",7,17,23]}],et:[15,27],dia:[15,18],w:[6,7.5]},
@@ -1181,25 +1181,25 @@ window.WF_VEHICLES = [
 {make:"Porsche",models:[
 {model:"911",body:"Coupe",gens:[
 {code:"964",years:[1989,1994],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera 2",f:["205/55 R16",7,16,55],r:["225/50 R16",8,16,52]}],et:[50,65],dia:[16,17],w:[7,9]},
-{code:"993",years:[1994,1998],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["205/55 R16",7,16,55],r:["245/45 R16",9,16,70]},{name:"Carrera S",f:["225/40 R18",8,18,52],r:["265/35 R18",10,18,65]}],et:[50,65],dia:[16,18],w:[7,10]},
+{code:"993",years:[1994,1998],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["205/55 R16",7,16,55],r:["245/45 R16",9,16,70]},{name:"Carrera S",f:["225/40 R18",8,18,52],r:["265/35 R18",10,18,65]}],et:[50,70],dia:[16,18],w:[7,10]},
 {code:"996",years:[1997,2005],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["205/50 R17",7,17,55],r:["255/40 R17",9,17,55]},{name:"Turbo",f:["225/40 R18",8,18,50],r:["295/30 R18",11,18,45]}],et:[45,65],dia:[17,19],w:[7,11]},
-{code:"997",years:[2004,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R18",8,18,57],r:["265/40 R18",10,18,63]},{name:"Carrera S",f:["235/35 R19",8,19,57],r:["295/30 R19",11,19,67]}],et:[45,65],dia:[18,19],w:[8,11.5],notes:"Centre-lock wheels on some Turbo/GT models"},
-{code:"991",years:[2011,2019],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R19",8.5,19,54],r:["285/35 R19",11,19,67]},{name:"Carrera S",f:["245/35 R20",8.5,20,51],r:["295/30 R20",11,20,70]}],et:[45,65],dia:[19,21],w:[8.5,12],notes:"Centre-lock wheels on Turbo/GT3 models"},
-{code:"992",years:[2019,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R19",8.5,19,53],r:["295/35 R20",11,20,63]},{name:"Carrera S",f:["245/35 R20",8.5,20,53],r:["305/30 R21",11.5,21,67]}],et:[45,65],dia:[20,21],w:[8.5,12],notes:"Staggered 20/21 - centre-lock on Turbo/GT models"},
+{code:"997",years:[2004,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R18",8,18,57],r:["265/40 R18",10,18,63]},{name:"Carrera S",f:["235/35 R19",8,19,57],r:["295/30 R19",11,19,67]}],et:[45,67],dia:[18,19],w:[8,11.5],notes:"Centre-lock wheels on some Turbo/GT models"},
+{code:"991",years:[2011,2019],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R19",8.5,19,54],r:["285/35 R19",11,19,67]},{name:"Carrera S",f:["245/35 R20",8.5,20,51],r:["295/30 R20",11,20,70]}],et:[45,70],dia:[19,21],w:[8.5,12],notes:"Centre-lock wheels on Turbo/GT3 models"},
+{code:"992",years:[2019,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Carrera",f:["235/40 R19",8.5,19,53],r:["295/35 R20",11,20,63]},{name:"Carrera S",f:["245/35 R20",8.5,20,53],r:["305/30 R21",11.5,21,67]}],et:[45,67],dia:[19,21],w:[8.5,12],notes:"Staggered 20/21 - centre-lock on Turbo/GT models"},
 ]},
 {model:"Boxster",body:"Roadster",gens:[
 {code:"986",years:[1996,2004],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Boxster",f:["205/55 R16",6,16,50],r:["225/50 R16",7,16,55]},{name:"Boxster S",f:["205/50 R17",7,17,55],r:["255/40 R17",8.5,17,50]}],et:[45,65],dia:[16,18],w:[6,9]},
-{code:"987",years:[2004,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Boxster",f:["205/55 R17",7,17,55],r:["235/50 R17",8.5,17,50]},{name:"Boxster S",f:["235/40 R18",8,18,57],r:["265/40 R18",9,18,43]}],et:[45,65],dia:[17,19],w:[7,10]},
+{code:"987",years:[2004,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Boxster",f:["205/55 R17",7,17,55],r:["235/50 R17",8.5,17,50]},{name:"Boxster S",f:["235/40 R18",8,18,57],r:["265/40 R18",9,18,43]}],et:[43,65],dia:[17,19],w:[7,10]},
 {code:"981",years:[2012,2016],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Boxster",f:["235/45 R18",8,18,57],r:["265/45 R18",9.5,18,49]},{name:"Boxster S",f:["235/40 R19",8,19,57],r:["265/40 R19",9.5,19,45]}],et:[45,65],dia:[18,20],w:[8,10]},
 {code:"982 (718)",years:[2016,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"718",f:["235/45 R18",8,18,57],r:["265/45 R18",9.5,18,49]},{name:"718 S",f:["235/40 R19",8,19,57],r:["265/40 R19",10,19,45]}],et:[45,65],dia:[18,20],w:[8,11]},
 ]},
 {model:"Cayenne",body:"SUV",gens:[
 {code:"955 / 957",years:[2002,2010],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"V6",f:["255/55 R18",8,18,57]},{name:"Turbo",f:["275/45 R19",9,19,60]}],et:[45,60],dia:[17,22],w:[7.5,10]},
-{code:"958",years:[2010,2017],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Diesel",f:["255/55 R18",8,18,53]},{name:"S",f:["265/50 R19",8.5,19,59]},{name:"Turbo",f:["295/40 R20",9.5,20,65]}],et:[45,60],dia:[18,22],w:[8,10]},
+{code:"958",years:[2010,2017],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Diesel",f:["255/55 R18",8,18,53]},{name:"S",f:["265/50 R19",8.5,19,59]},{name:"Turbo",f:["295/40 R20",9.5,20,65]}],et:[45,65],dia:[18,22],w:[8,10]},
 {code:"9YA / 9YB",years:[2017,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Cayenne",f:["255/55 R19",9,19,50],r:["275/50 R19",10,19,55]},{name:"S",f:["275/45 R20",9.5,20,50],r:["305/40 R20",10.5,20,55]},{name:"Turbo",f:["285/40 R21",9.5,21,46],r:["315/35 R21",11,21,58]}],et:[45,60],dia:[19,22],w:[8.5,11.5]},
 ]},
 {model:"Cayman",body:"Coupe",gens:[
-{code:"987c",years:[2005,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Cayman",f:["205/55 R17",7,17,55],r:["235/50 R17",8.5,17,50]},{name:"Cayman S",f:["235/40 R18",8,18,57],r:["265/40 R18",9,18,43]}],et:[45,65],dia:[17,19],w:[7,10]},
+{code:"987c",years:[2005,2012],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Cayman",f:["205/55 R17",7,17,55],r:["235/50 R17",8.5,17,50]},{name:"Cayman S",f:["235/40 R18",8,18,57],r:["265/40 R18",9,18,43]}],et:[43,65],dia:[17,19],w:[7,10]},
 {code:"981c",years:[2013,2016],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Cayman",f:["235/45 R18",8,18,57],r:["265/45 R18",9.5,18,49]},{name:"Cayman S",f:["235/40 R19",8,19,57],r:["265/40 R19",9.5,19,45]}],et:[45,65],dia:[18,20],w:[8,10]},
 {code:"982c (718)",years:[2016,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"718 Cayman",f:["235/45 R18",8,18,57],r:["265/45 R18",9.5,18,49]},{name:"GTS",f:["235/35 R20",8,20,57],r:["265/35 R20",10,20,47]}],et:[45,65],dia:[18,20],w:[8,11]},
 ]},
@@ -1208,8 +1208,8 @@ window.WF_VEHICLES = [
 ]},
 {model:"Panamera",body:"Sedan",gens:[
 {code:"970",years:[2009,2016],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Panamera",f:["245/50 R18",8,18,59],r:["275/45 R18",9,18,68]},{name:"4S",f:["255/45 R19",9,19,60],r:["285/40 R19",10,19,68]}],et:[45,70],dia:[18,21],w:[8,11]},
-{code:"971",years:[2016,2023],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Panamera",f:["265/45 R19",9,19,64],r:["295/40 R19",10.5,19,71]},{name:"Turbo",f:["275/40 R20",9.5,20,71],r:["315/35 R20",11.5,20,68]}],et:[45,70],dia:[19,21],w:[9,11.5]},
-{code:"972",years:[2024,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Panamera",f:["265/45 R19",9,19,64],r:["295/40 R19",10.5,19,71]},{name:"Turbo E-Hybrid",f:["275/35 R21",9.5,21,71],r:["325/30 R21",11.5,21,68]}],et:[45,70],dia:[19,21],w:[9,11.5]},
+{code:"971",years:[2016,2023],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Panamera",f:["265/45 R19",9,19,64],r:["295/40 R19",10.5,19,71]},{name:"Turbo",f:["275/40 R20",9.5,20,71],r:["315/35 R20",11.5,20,68]}],et:[45,71],dia:[19,21],w:[9,11.5]},
+{code:"972",years:[2024,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Panamera",f:["265/45 R19",9,19,64],r:["295/40 R19",10.5,19,71]},{name:"Turbo E-Hybrid",f:["275/35 R21",9.5,21,71],r:["325/30 R21",11.5,21,68]}],et:[45,71],dia:[19,21],w:[9,11.5]},
 ]},
 {model:"Taycan",body:"Sedan",gens:[
 {code:"Y1A",years:[2019,2026],pcd:"5x130",cb:71.6,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Taycan",f:["225/55 R19",8,19,57],r:["275/45 R19",10,19,59]},{name:"Turbo S",f:["265/35 R21",9.5,21,54],r:["305/30 R21",11.5,21,66]}],et:[45,70],dia:[19,21],w:[8,11.5],notes:"Heavy EV - use XL load-rated tyres"},
@@ -1229,7 +1229,7 @@ window.WF_VEHICLES = [
 {code:"J87",years:[2015,2019],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Dynamique",f:["205/60 R16",6.5,16,40]},{name:"Dynamique 17",f:["205/55 R17",7,17,40]}],et:[35,45],dia:[16,17],w:[6.5,7]},
 ]},
 {model:"Clio",body:"Hatch",gens:[
-{code:"Clio II",years:[1998,2005],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"1.4",f:["175/65 R14",5.5,14,36]},{name:"RS 2.0",f:["205/45 R16",7,16,31]}],et:[35,49],dia:[14,16],w:[5.5,7]},
+{code:"Clio II",years:[1998,2005],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"1.4",f:["175/65 R14",5.5,14,36]},{name:"RS 2.0",f:["205/45 R16",7,16,31]}],et:[31,49],dia:[14,16],w:[5.5,7]},
 {code:"Clio III",years:[2005,2012],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"1.6 Dynamique",f:["185/60 R15",6,15,43]},{name:"RS",f:["215/45 R17",7.5,17,44]}],et:[35,49],dia:[15,17],w:[6,7.5]},
 {code:"Clio IV",years:[2012,2019],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Expression",f:["185/65 R15",6,15,40]},{name:"GT-Line",f:["205/45 R17",7,17,37]},{name:"RS",f:["205/40 R18",7.5,18,43]}],et:[35,49],dia:[15,18],w:[6,7.5]},
 {code:"Clio V",years:[2019,2026],pcd:"4x100",cb:60.1,thread:"M12x1.5",fastener:"bolt",oem:[{name:"Zen",f:["195/55 R16",6.5,16,40]},{name:"Intens",f:["205/45 R17",7,17,40]}],et:[35,49],dia:[16,17],w:[6.5,7]},
@@ -1263,42 +1263,42 @@ window.WF_VEHICLES = [
 {code:"KJ7",years:[2017,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/60 R16",6,16,40]},{name:"FR",f:["215/45 R18",7,18,43]}],et:[35,45],dia:[16,18],w:[6,7.5]},
 ]},
 {model:"Ateca",body:"SUV",gens:[
-{code:"KH7",years:[2016,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["215/55 R17",7,17,40]},{name:"FR",f:["225/45 R19",7.5,19,51]}],et:[35,48],dia:[17,19],w:[7,8]},
+{code:"KH7",years:[2016,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["215/55 R17",7,17,40]},{name:"FR",f:["225/45 R19",7.5,19,51]}],et:[35,51],dia:[17,19],w:[7,8]},
 ]},
 {model:"Ibiza",body:"Hatch",gens:[
 {code:"6L",years:[2002,2008],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["185/60 R14",6,14,38]},{name:"Cupra",f:["215/40 R17",7,17,38]}],et:[35,45],dia:[14,17],w:[5.5,7]},
-{code:"6J",years:[2008,2017],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4",f:["185/60 R15",6,15,38]},{name:"Cupra",f:["215/40 R17",7,17,46]}],et:[35,45],dia:[15,18],w:[6,7.5]},
+{code:"6J",years:[2008,2017],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4",f:["185/60 R15",6,15,38]},{name:"Cupra",f:["215/40 R17",7,17,46]}],et:[35,46],dia:[15,18],w:[6,7.5]},
 {code:"KJ1",years:[2017,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["185/65 R15",6,15,40]},{name:"FR",f:["215/45 R17",7,17,43]}],et:[35,45],dia:[15,18],w:[6,7.5]},
 ]},
 {model:"Leon",body:"Hatch",gens:[
 {code:"1M",years:[1999,2005],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["195/65 R15",6,15,38]},{name:"Cupra R",f:["225/40 R18",7.5,18,42]}],et:[35,45],dia:[15,18],w:[6,7.5]},
-{code:"1P",years:[2005,2012],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"Cupra",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[16,19],w:[6.5,8]},
+{code:"1P",years:[2005,2012],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"Cupra",f:["225/40 R18",7.5,18,51]}],et:[35,51],dia:[16,19],w:[6.5,8]},
 {code:"5F",years:[2012,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"Cupra 300",f:["235/35 R19",8,19,49]}],et:[35,50],dia:[16,19],w:[6.5,8]},
-{code:"KL",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"FR",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[16,19],w:[6.5,8]},
+{code:"KL",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"FR",f:["225/40 R18",7.5,18,51]}],et:[35,51],dia:[16,19],w:[6.5,8]},
 ]},
 ]},
 {make:"Skoda",models:[
 {model:"Fabia",body:"Hatch",gens:[
 {code:"6Y",years:[2000,2007],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4",f:["185/60 R14",5.5,14,35]},{name:"RS",f:["205/45 R16",7,16,37]}],et:[35,45],dia:[14,17],w:[5.5,7]},
-{code:"5J",years:[2007,2014],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Ambiente",f:["185/60 R15",6,15,38]},{name:"RS",f:["205/40 R17",7,17,46]}],et:[35,45],dia:[14,17],w:[5.5,7]},
-{code:"NJ",years:[2014,2021],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.0 TSI",f:["185/60 R15",6,15,38]},{name:"Monte Carlo",f:["215/40 R17",7,17,46]}],et:[35,45],dia:[15,17],w:[6,7]},
-{code:"PJ",years:[2021,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"Monte Carlo",f:["215/40 R18",7,18,46]}],et:[35,45],dia:[15,18],w:[6,7.5]},
+{code:"5J",years:[2007,2014],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Ambiente",f:["185/60 R15",6,15,38]},{name:"RS",f:["205/40 R17",7,17,46]}],et:[35,46],dia:[14,17],w:[5.5,7]},
+{code:"NJ",years:[2014,2021],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.0 TSI",f:["185/60 R15",6,15,38]},{name:"Monte Carlo",f:["215/40 R17",7,17,46]}],et:[35,46],dia:[15,17],w:[6,7]},
+{code:"PJ",years:[2021,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"Monte Carlo",f:["215/40 R18",7,18,46]}],et:[35,46],dia:[15,18],w:[6,7.5]},
 ]},
 {model:"Kamiq",body:"SUV",gens:[
-{code:"NW4",years:[2019,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["205/60 R16",6.5,16,46]},{name:"Monte Carlo",f:["215/45 R18",7,18,46]}],et:[35,45],dia:[16,18],w:[6,7.5]},
+{code:"NW4",years:[2019,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["205/60 R16",6.5,16,46]},{name:"Monte Carlo",f:["215/45 R18",7,18,46]}],et:[35,46],dia:[16,18],w:[6,7.5]},
 ]},
 {model:"Karoq",body:"SUV",gens:[
-{code:"NU7",years:[2017,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["215/55 R17",7,17,40]},{name:"Sportline",f:["225/45 R19",7.5,19,51]}],et:[35,48],dia:[17,19],w:[7,8]},
+{code:"NU7",years:[2017,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["215/55 R17",7,17,40]},{name:"Sportline",f:["225/45 R19",7.5,19,51]}],et:[35,51],dia:[17,19],w:[7,8]},
 ]},
 {model:"Kodiaq",body:"SUV",gens:[
-{code:"NS7",years:[2016,2024],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["215/65 R17",7,17,40]},{name:"Sportline",f:["235/50 R19",7.5,19,51]},{name:"RS",f:["235/45 R20",8,20,47]}],et:[35,48],dia:[17,20],w:[7,8.5]},
+{code:"NS7",years:[2016,2024],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Ambition",f:["215/65 R17",7,17,40]},{name:"Sportline",f:["235/50 R19",7.5,19,51]},{name:"RS",f:["235/45 R20",8,20,47]}],et:[35,51],dia:[17,20],w:[7,8.5]},
 {code:"PS7",years:[2024,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Selection",f:["235/55 R18",7.5,18,43]},{name:"Sportline",f:["235/45 R20",8,20,43]}],et:[35,48],dia:[18,20],w:[7.5,8.5]},
 ]},
 {model:"Octavia",body:"Sedan",gens:[
 {code:"1U",years:[1996,2010],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["195/65 R15",6,15,38]},{name:"RS",f:["205/55 R16",7,16,37]}],et:[35,45],dia:[14,17],w:[6,7.5]},
-{code:"1Z",years:[2004,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"RS",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[15,18],w:[6,7.5]},
-{code:"5E",years:[2013,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"RS",f:["225/40 R18",7.5,18,51]},{name:"RS 245",f:["225/35 R19",8,19,49]}],et:[35,50],dia:[16,19],w:[6.5,8]},
-{code:"NX",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"RS",f:["225/40 R18",7.5,18,51]},{name:"RS 19",f:["225/35 R19",8,19,49]}],et:[35,50],dia:[16,19],w:[6.5,8]},
+{code:"1Z",years:[2004,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"RS",f:["225/40 R18",7.5,18,51]}],et:[35,51],dia:[15,18],w:[6,7.5]},
+{code:"5E",years:[2013,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"RS",f:["225/40 R18",7.5,18,51]},{name:"RS 245",f:["225/35 R19",8,19,49]}],et:[35,51],dia:[16,19],w:[6.5,8]},
+{code:"NX",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Style",f:["205/55 R16",6.5,16,46]},{name:"RS",f:["225/40 R18",7.5,18,51]},{name:"RS 19",f:["225/35 R19",8,19,49]}],et:[35,51],dia:[16,19],w:[6.5,8]},
 ]},
 {model:"Superb",body:"Sedan",gens:[
 {code:"3T",years:[2008,2015],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8 TSI",f:["205/55 R16",6.5,16,42]},{name:"Elegance",f:["225/45 R17",7,17,45]}],et:[35,50],dia:[16,19],w:[7,8]},
@@ -1324,7 +1324,7 @@ window.WF_VEHICLES = [
 {model:"Outback",body:"Estate",gens:[
 {code:"BR",years:[2009,2014],pcd:"5x114.3",cb:56.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"2.5i",f:["225/60 R17",7,17,48]},{name:"3.6R",f:["225/60 R18",7,18,55]}],et:[45,55],dia:[17,18],w:[7,7.5]},
 {code:"BS",years:[2014,2020],pcd:"5x114.3",cb:56.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"2.5i",f:["225/65 R17",7,17,55]},{name:"Premium",f:["225/60 R18",7,18,55]}],et:[45,55],dia:[17,18],w:[7,7.5]},
-{code:"BT",years:[2020,2026],pcd:"5x114.3",cb:56.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"2.5i",f:["225/65 R17",7,17,55]},{name:"Touring",f:["225/60 R18",7,18,55]}],et:[45,55],dia:[18,19],w:[7,8]},
+{code:"BT",years:[2020,2026],pcd:"5x114.3",cb:56.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"2.5i",f:["225/65 R17",7,17,55]},{name:"Touring",f:["225/60 R18",7,18,55]}],et:[45,55],dia:[17,19],w:[7,8]},
 ]},
 {model:"WRX",body:"Sedan",gens:[
 {code:"VA (WRX / STI)",years:[2014,2021],pcd:"5x114.3",cb:56.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"WRX",f:["235/45 R17",8,17,55]},{name:"STI",f:["245/40 R18",8.5,18,55]}],et:[45,55],dia:[17,19],w:[8,9]},
@@ -1360,7 +1360,7 @@ window.WF_VEHICLES = [
 {code:"MF",years:[2017,2026],pcd:"4x100",cb:54.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"GL",f:["175/65 R15",5,15,40]},{name:"GLX",f:["175/60 R16",5.5,16,40]}],et:[40,50],dia:[15,16],w:[5,6]},
 ]},
 {model:"Jimny",body:"SUV",gens:[
-{code:"JB43",years:[1998,2018],pcd:"5x139.7",cb:108.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Jimny",f:["205/70 R15",5.5,15,22]}],et:[-15,20],dia:[15,16],w:[5.5,7],notes:"5x139.7 PCD; lifted builds often run ET -20 to 0"},
+{code:"JB43",years:[1998,2018],pcd:"5x139.7",cb:108.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Jimny",f:["205/70 R15",5.5,15,22]}],et:[-15,22],dia:[15,16],w:[5.5,7],notes:"5x139.7 PCD; lifted builds often run ET -20 to 0"},
 {code:"JB74",years:[2018,2026],pcd:"5x139.7",cb:108.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"GA",f:["195/80 R15",5.5,15,5]},{name:"GLX",f:["195/80 R15",5.5,15,5]}],et:[-15,20],dia:[15,16],w:[5.5,7],notes:"5x139.7 PCD; 108.1mm bore"},
 {code:"JC74 (5-door)",years:[2023,2026],pcd:"5x139.7",cb:108.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"GLX",f:["195/80 R15",5.5,15,5]}],et:[-15,20],dia:[15,16],w:[5.5,7],notes:"5x139.7 PCD; 108.1mm bore"},
 ]},
@@ -1459,7 +1459,7 @@ window.WF_VEHICLES = [
 {code:"J76 / J78 / J79",years:[2007,2026],pcd:"5x150",cb:110.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"LC79 S/C",f:["7.50 R16",5.5,16,0]},{name:"LX V8",f:["265/70 R16",7,16,25]}],et:[-25,35],dia:[16,18],w:[6.5,8.5],notes:"5x150 PCD; wide front/rear track on single cab"},
 ]},
 {model:"Land Cruiser 200",body:"SUV",gens:[
-{code:"J200",years:[2007,2021],pcd:"5x150",cb:110.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"GX",f:["285/65 R17",7.5,17,60]},{name:"VX",f:["285/60 R18",8,18,60]}],et:[20,60],dia:[18,22],w:[8,9.5],notes:"5x150 PCD"},
+{code:"J200",years:[2007,2021],pcd:"5x150",cb:110.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"GX",f:["285/65 R17",7.5,17,60]},{name:"VX",f:["285/60 R18",8,18,60]}],et:[20,60],dia:[17,22],w:[8,9.5],notes:"5x150 PCD"},
 ]},
 {model:"Land Cruiser 300",body:"SUV",gens:[
 {code:"J300",years:[2021,2026],pcd:"6x139.7",cb:95.1,thread:"M14x1.5",fastener:"nut",oem:[{name:"GX-R",f:["265/65 R18",8,18,55]},{name:"ZX",f:["265/55 R20",8,20,55]}],et:[15,55],dia:[18,22],w:[8,9.5],notes:"6x139.7 with 95.1mm bore, M14x1.5 nuts"},
@@ -1484,8 +1484,8 @@ window.WF_VEHICLES = [
 {code:"Starlet (Baleno based)",years:[2020,2026],pcd:"4x100",cb:54.1,thread:"M12x1.25",fastener:"nut",oem:[{name:"Xi",f:["185/65 R15",5.5,15,40]},{name:"Xr",f:["195/55 R16",6,16,40]}],et:[40,50],dia:[15,16],w:[5.5,6.5],notes:"4x100 with M12x1.25 nuts (Suzuki-built)"},
 ]},
 {model:"Supra",body:"Coupe",gens:[
-{code:"A80",years:[1993,2002],pcd:"5x114.3",cb:60.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Twin Turbo",f:["235/45 R17",8,17,50],r:["255/40 R17",9.5,17,50]}],et:[25,45],dia:[17,19],w:[8,10]},
-{code:"A90 / J29",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"GR Supra 3.0",f:["255/35 R19",9,19,32],r:["275/35 R19",10,19,40]}],et:[20,35],dia:[18,20],w:[9,11],notes:"BMW Z4 based - 5x112 bolts"},
+{code:"A80",years:[1993,2002],pcd:"5x114.3",cb:60.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Twin Turbo",f:["235/45 R17",8,17,50],r:["255/40 R17",9.5,17,50]}],et:[25,50],dia:[17,19],w:[8,10]},
+{code:"A90 / J29",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"GR Supra 3.0",f:["255/35 R19",9,19,32],r:["275/35 R19",10,19,40]}],et:[20,40],dia:[18,20],w:[9,11],notes:"BMW Z4 based - 5x112 bolts"},
 ]},
 {model:"Tazz",body:"Hatch",gens:[
 {code:"E80 (Tazz)",years:[1996,2006],pcd:"4x100",cb:54.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"1.3",f:["175/70 R13",5,13,39]},{name:"Tazz 160i",f:["185/60 R14",5.5,14,39]}],et:[30,45],dia:[13,15],w:[5,6]},
@@ -1503,8 +1503,8 @@ window.WF_VEHICLES = [
 ]},
 {make:"Volkswagen",models:[
 {model:"Amarok",body:"Bakkie",gens:[
-{code:"2H",years:[2010,2022],pcd:"5x120",cb:65.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 BiTDI Trendline",f:["245/70 R16",6.5,16,51]},{name:"Highline",f:["255/55 R19",8,19,45]},{name:"V6 Aventura",f:["255/50 R20",8,20,45]}],et:[25,50],dia:[16,20],w:[7,9],notes:"5x120 PCD, M14x1.5 bolts"},
-{code:"Ranger-based (2nd gen)",years:[2023,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Life",f:["255/70 R17",7.5,17,55]},{name:"Style",f:["255/65 R18",8,18,55]},{name:"PanAmericana",f:["255/60 R20",8.5,20,55]}],et:[10,40],dia:[17,21],w:[7.5,9.5],notes:"Ford Ranger based - 6x139.7 nuts"},
+{code:"2H",years:[2010,2022],pcd:"5x120",cb:65.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"2.0 BiTDI Trendline",f:["245/70 R16",6.5,16,51]},{name:"Highline",f:["255/55 R19",8,19,45]},{name:"V6 Aventura",f:["255/50 R20",8,20,45]}],et:[25,51],dia:[16,20],w:[7,9],notes:"5x120 PCD, M14x1.5 bolts"},
+{code:"Ranger-based (2nd gen)",years:[2023,2026],pcd:"6x139.7",cb:93.1,thread:"M12x1.5",fastener:"nut",oem:[{name:"Life",f:["255/70 R17",7.5,17,55]},{name:"Style",f:["255/65 R18",8,18,55]},{name:"PanAmericana",f:["255/60 R20",8.5,20,55]}],et:[10,55],dia:[17,21],w:[7.5,9.5],notes:"Ford Ranger based - 6x139.7 nuts"},
 ]},
 {model:"Arteon",body:"Sedan",gens:[
 {code:"3H",years:[2017,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Elegance",f:["245/45 R18",8,18,40]},{name:"R-Line",f:["245/35 R20",8.5,20,45]}],et:[35,48],dia:[18,20],w:[8,9]},
@@ -1520,19 +1520,19 @@ window.WF_VEHICLES = [
 {model:"Golf",body:"Hatch",gens:[
 {code:"Mk2",years:[1984,1992],pcd:"4x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["175/70 R13",5,13,38]},{name:"GTI 16V",f:["185/60 R14",6,14,38]}],et:[30,45],dia:[13,16],w:[5,7]},
 {code:"Mk3",years:[1992,1998],pcd:"4x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8 CL",f:["185/60 R14",6,14,38]},{name:"GTI",f:["195/50 R15",6.5,15,35]}],et:[30,45],dia:[14,17],w:[6,7.5],notes:"VR6 Mk3 uses 5x100 PCD"},
-{code:"Mk4",years:[1998,2005],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["195/65 R15",6,15,38]},{name:"GTI",f:["205/55 R16",6.5,16,42]},{name:"R32",f:["225/40 R18",7.5,18,32]}],et:[35,45],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
-{code:"Mk5",years:[2004,2009],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"GTI",f:["225/45 R17",7,17,54]},{name:"GTI 18",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[15,19],w:[6.5,8.5]},
-{code:"Mk6",years:[2009,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,50]},{name:"GTI",f:["225/45 R17",7,17,54]},{name:"Golf R",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[15,19],w:[6.5,8.5]},
+{code:"Mk4",years:[1998,2005],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["195/65 R15",6,15,38]},{name:"GTI",f:["205/55 R16",6.5,16,42]},{name:"R32",f:["225/40 R18",7.5,18,32]}],et:[32,45],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
+{code:"Mk5",years:[2004,2009],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"GTI",f:["225/45 R17",7,17,54]},{name:"GTI 18",f:["225/40 R18",7.5,18,51]}],et:[35,54],dia:[15,19],w:[6.5,8.5]},
+{code:"Mk6",years:[2009,2013],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,50]},{name:"GTI",f:["225/45 R17",7,17,54]},{name:"Golf R",f:["225/40 R18",7.5,18,51]}],et:[35,54],dia:[15,19],w:[6.5,8.5]},
 {code:"Mk7 / Mk7.5",years:[2013,2020],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"GTI",f:["225/40 R18",7.5,18,49]},{name:"Golf R",f:["225/35 R19",7.5,19,49]}],et:[35,50],dia:[16,20],w:[6.5,9]},
-{code:"Mk8",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["225/45 R17",7,17,49]},{name:"GTI",f:["225/40 R18",7.5,18,51]},{name:"Golf R",f:["235/35 R19",8,19,45]}],et:[35,50],dia:[16,20],w:[6.5,9]},
+{code:"Mk8",years:[2020,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["225/45 R17",7,17,49]},{name:"GTI",f:["225/40 R18",7.5,18,51]},{name:"Golf R",f:["235/35 R19",8,19,45]}],et:[35,51],dia:[16,20],w:[6.5,9]},
 ]},
 {model:"Jetta",body:"Sedan",gens:[
 {code:"Mk2",years:[1984,1992],pcd:"4x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CSX",f:["175/70 R13",5,13,38]}],et:[30,45],dia:[13,15],w:[5,6.5]},
 {code:"Mk3",years:[1992,1998],pcd:"4x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"CLX",f:["185/60 R14",6,14,38]},{name:"GLX",f:["195/50 R15",6.5,15,38]}],et:[30,45],dia:[14,16],w:[6,7]},
 {code:"Mk4 (Bora)",years:[1999,2005],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["195/65 R15",6,15,38]},{name:"1.8T GLX",f:["205/55 R16",6.5,16,42]}],et:[35,45],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
-{code:"Mk5",years:[2005,2011],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"2.0T GLI",f:["225/45 R17",7,17,54]}],et:[35,50],dia:[15,18],w:[6.5,8]},
-{code:"Mk6",years:[2011,2018],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,45]},{name:"GLI",f:["225/45 R17",7,17,54]}],et:[35,50],dia:[15,18],w:[6.5,8]},
-{code:"Mk7",years:[2018,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"GLI",f:["225/40 R18",7.5,18,51]}],et:[35,50],dia:[16,18],w:[6.5,8]},
+{code:"Mk5",years:[2005,2011],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.6",f:["205/55 R16",6.5,16,50]},{name:"2.0T GLI",f:["225/45 R17",7,17,54]}],et:[35,54],dia:[15,18],w:[6.5,8]},
+{code:"Mk6",years:[2011,2018],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,45]},{name:"GLI",f:["225/45 R17",7,17,54]}],et:[35,54],dia:[15,18],w:[6.5,8]},
+{code:"Mk7",years:[2018,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["205/55 R16",6.5,16,46]},{name:"GLI",f:["225/40 R18",7.5,18,51]}],et:[35,51],dia:[16,18],w:[6.5,8]},
 ]},
 {model:"Passat",body:"Sedan",gens:[
 {code:"B5",years:[1997,2005],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.8T",f:["205/55 R16",7,16,45]},{name:"V5",f:["215/55 R16",7,16,45]}],et:[35,45],dia:[15,18],w:[6.5,8]},
@@ -1543,16 +1543,16 @@ window.WF_VEHICLES = [
 {model:"Polo",body:"Hatch",gens:[
 {code:"6N",years:[1996,2002],pcd:"4x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4",f:["165/70 R13",5,13,35]},{name:"Playa 16V",f:["185/55 R15",6,15,38]}],et:[35,45],dia:[13,16],w:[5,6.5]},
 {code:"9N",years:[2002,2009],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4",f:["185/60 R14",6,14,38]},{name:"1.6 Comfortline",f:["195/55 R15",6,15,38]},{name:"GTI 9N3",f:["215/40 R17",7,17,35]}],et:[35,45],dia:[14,17],w:[5.5,7],notes:"Base 1.2/1.4 models may be 4x100 - check car"},
-{code:"6R / 6C",years:[2010,2017],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Trendline",f:["185/60 R15",6,15,40]},{name:"1.2 TSI Comfortline",f:["195/55 R15",6,15,40]},{name:"GTI",f:["215/40 R17",7,17,46]}],et:[35,45],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
-{code:"AW",years:[2018,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.0 TSI Trendline",f:["185/65 R15",6,15,40]},{name:"R-Line",f:["215/45 R17",7,17,45]},{name:"GTI",f:["215/40 R18",7.5,18,46]}],et:[35,45],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
+{code:"6R / 6C",years:[2010,2017],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Trendline",f:["185/60 R15",6,15,40]},{name:"1.2 TSI Comfortline",f:["195/55 R15",6,15,40]},{name:"GTI",f:["215/40 R17",7,17,46]}],et:[35,46],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
+{code:"AW",years:[2018,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.0 TSI Trendline",f:["185/65 R15",6,15,40]},{name:"R-Line",f:["215/45 R17",7,17,45]},{name:"GTI",f:["215/40 R18",7.5,18,46]}],et:[35,46],dia:[15,18],w:[6,7.5],notes:"5x100 PCD"},
 ]},
 {model:"Polo Vivo",body:"Hatch",gens:[
 {code:"Mk1 (9N3 based)",years:[2010,2017],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Trendline",f:["185/60 R14",6,14,38]},{name:"1.6 GT",f:["215/45 R16",7,16,35]}],et:[35,45],dia:[14,17],w:[5.5,7],notes:"Some base models are 4x100 - check car"},
-{code:"Mk2 (6R based)",years:[2018,2024],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Trendline",f:["185/60 R15",6,15,40]},{name:"GT",f:["215/45 R16",6.5,16,46]}],et:[35,45],dia:[14,17],w:[5.5,7],notes:"5x100 PCD"},
-{code:"Mk3",years:[2024,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Life",f:["185/60 R15",6,15,40]},{name:"GT",f:["205/45 R17",7,17,46]}],et:[35,45],dia:[15,17],w:[6,7],notes:"5x100 PCD"},
+{code:"Mk2 (6R based)",years:[2018,2024],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 Trendline",f:["185/60 R15",6,15,40]},{name:"GT",f:["215/45 R16",6.5,16,46]}],et:[35,46],dia:[14,17],w:[5.5,7],notes:"5x100 PCD"},
+{code:"Mk3",years:[2024,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Life",f:["185/60 R15",6,15,40]},{name:"GT",f:["205/45 R17",7,17,46]}],et:[35,46],dia:[15,17],w:[6,7],notes:"5x100 PCD"},
 ]},
 {model:"Scirocco",body:"Coupe",gens:[
-{code:"137 (Mk3)",years:[2008,2017],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["225/45 R17",7,17,54]},{name:"GTS",f:["235/40 R18",8,18,41]},{name:"Scirocco R",f:["235/35 R19",8,19,41]}],et:[35,50],dia:[16,19],w:[7,8.5]},
+{code:"137 (Mk3)",years:[2008,2017],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["225/45 R17",7,17,54]},{name:"GTS",f:["235/40 R18",8,18,41]},{name:"Scirocco R",f:["235/35 R19",8,19,41]}],et:[35,54],dia:[16,19],w:[7,8.5]},
 ]},
 {model:"T-Cross",body:"SUV",gens:[
 {code:"C1",years:[2019,2026],pcd:"5x100",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Comfortline",f:["205/60 R16",6,16,40]},{name:"R-Line",f:["215/45 R18",7,18,43]}],et:[35,45],dia:[16,18],w:[6,7.5],notes:"5x100 PCD"},
@@ -1561,7 +1561,7 @@ window.WF_VEHICLES = [
 {code:"A11",years:[2017,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Design",f:["215/60 R16",6.5,16,43]},{name:"R-Line",f:["215/50 R18",7,18,43]},{name:"T-Roc R",f:["235/40 R19",8,19,45]}],et:[35,48],dia:[16,19],w:[6.5,8]},
 ]},
 {model:"Tiguan",body:"SUV",gens:[
-{code:"5N",years:[2007,2016],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["215/65 R16",6.5,16,33]},{name:"Sport & Style",f:["235/55 R17",7,17,43]},{name:"R-Line",f:["235/45 R19",8,19,43]}],et:[35,48],dia:[16,19],w:[6.5,8]},
+{code:"5N",years:[2007,2016],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"1.4 TSI",f:["215/65 R16",6.5,16,33]},{name:"Sport & Style",f:["235/55 R17",7,17,43]},{name:"R-Line",f:["235/45 R19",8,19,43]}],et:[33,48],dia:[16,19],w:[6.5,8]},
 {code:"AD1 (incl. Allspace)",years:[2016,2024],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Comfortline",f:["215/65 R17",7,17,40]},{name:"Highline",f:["235/55 R18",7,18,43]},{name:"R-Line",f:["255/40 R20",8.5,20,38]}],et:[35,48],dia:[17,20],w:[7,8.5]},
 {code:"CT1",years:[2024,2026],pcd:"5x112",cb:57.1,thread:"M14x1.5",fastener:"bolt",oem:[{name:"Life",f:["215/65 R17",7,17,40]},{name:"R-Line",f:["255/40 R20",8.5,20,38]}],et:[35,48],dia:[17,20],w:[7,8.5]},
 ]},
