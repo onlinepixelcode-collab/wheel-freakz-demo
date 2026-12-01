@@ -24,13 +24,16 @@ Brands without a reliable official file are shown as a typographic wordmark chip
 | rotiform.svg | Rotiform | https://www.rotiform.com/static/version1794996674/frontend/WheelProsNew/rotiform/en_US/images/logo/logo.svg (official site header logo) |
 | racechip.png | RaceChip | https://www.racechip.com/skin/frontend/racechip/default/images/logo.png (official site; white artwork, shown on a dark plate) |
 | avant-garde.png | Avant Garde (AG Wheels) | https://www.avantgardewheels.com/wp-content/uploads/2023/10/2023-AG-Logo.png (official site header logo) |
+| goodyear.svg | Goodyear | https://upload.wikimedia.org/wikipedia/en/c/cc/Goodyear_Logo_2025.svg (English Wikipedia infobox file) |
+| h-r.svg | H&R | inline header SVG from https://www.h-r.com/en/ (white artwork, shown on a dark plate; only a sizing class attribute removed) |
+| jom.jpg | JOM | https://www.jom.de/media/logo/Logo_Shop_Mail_1.jpg (official site; badge artwork) |
+| fk.png | FK Automotive | https://www.fk-shop.de/out/fk/img/logo_header.png via the Wayback Machine copy (live site offline, Dec 2026) |
+| giovanna.png | Giovanna | https://giovannawheels.com/wp-content/themes/giovannawheels/assets/img/logo.png (official header logo, white artwork on a dark plate) |
+| 69-wheels.svg | 69 Wheels (SIXNINE Wheels) | https://sixnine-wheels.com/cdn/shop/t/32/assets/sixnine-logo-black.svg (official site) |
+| forged-sa.svg | Forged SA | https://www.forgedsa.co.za/brand/forged-wordmark.svg (official site) |
 
 Wheel Freakz Select uses the store's own logo: `assets/brand/logo-dark-text.png`.
 
-## Wordmark fallback (no reliable official file found)
+## Wordmark fallback
 
-- **Goodyear**: not on Wikimedia Commons; goodyear.com blocks scripted downloads.
-- **H&R**: official site embeds the logo inline only (no file to download).
-- **JOM**: official site only has a JPG with a white background.
-- **FK**, **Giovanna**, **69 Wheels**, **Forged SA**: no official logo file located.
-- Note: `File:Logo_Vossen.svg` on Commons is a different (German) company, so it was not used.
+Every brand now has an official file (added 2026-12-01). The wordmark chip in code stays as a fallback if a file ever fails to load.

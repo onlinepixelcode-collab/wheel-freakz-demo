@@ -231,6 +231,8 @@
     'michelin': { f: 'michelin.svg' }, 'pirelli': { f: 'pirelli.svg' }, 'continental': { f: 'continental.svg' }, 'bridgestone': { f: 'bridgestone.svg' },
     'dunlop': { f: 'dunlop.svg' }, 'hankook': { f: 'hankook.svg' }, 'yokohama': { f: 'yokohama.svg' }, 'bfgoodrich': { f: 'bfgoodrich.svg' },
     'toyo': { f: 'toyo.svg' }, 'falken': { f: 'falken.svg' }, 'kumho': { f: 'kumho.svg' }, 'general': { f: 'general.svg' },
+    'goodyear': { f: 'goodyear.svg' }, '69-wheels': { f: '69-wheels.svg' }, 'forged-sa': { f: 'forged-sa.svg' },
+    'h-r': { f: 'h-r.svg', dark: true }, 'giovanna': { f: 'giovanna.png', dark: true }, 'jom': { f: 'jom.jpg' }, 'fk': { f: 'fk.png' },
   };
   const GROUPS = { wheel: 'Wheel brands', tyre: 'Tyre brands', suspension: 'Suspension & tuning' };
   const groupOf = b => b.type === 'tuning' ? 'suspension' : b.type;
