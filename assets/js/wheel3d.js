@@ -53,7 +53,7 @@ const DEFAULTS = {
   tyreBrand: 'WHEEL FREAKZ', tyreModel: 'SPORT', tyreSize: null,
   pedestal: true, controls: true, zoom: true, autoRotate: 0, spin: 0,
   theme: 'auto', capture: false, view: 'front', exposure: 1.05, maxDPR: 2,
-  faceImage: null, faceTint: null, rimModel: null, brakeModel: null,
+  faceImage: null, faceTint: null, rimModel: null, brakeModel: null, capLogo: null,
 };
 
 /* ---------- Helpers ---------- */
@@ -538,6 +538,21 @@ async function buildWheel(o, base) {
   if (rimModel) {
     barrelG.visible = false;
     const faceG = new THREE.Group(); faceG.add(rimModel);
+    // company logo centre cap: sits on the front of the model's hub
+    if (o.capLogo) {
+      try {
+        rimModel.updateMatrixWorld(true);
+        const capR = flange * 0.13, v = new THREE.Vector3(); let hz = -Infinity;
+        rimModel.traverse(m => { if (!m.isMesh) return; const pos = m.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); if (v.x * v.x + v.y * v.y < capR * capR * 1.6 && v.z > hz) hz = v.z; } });
+        if (!isFinite(hz)) hz = rhw - 1.5;
+        const logoTex = await loadTex(base + o.capLogo); logoTex.anisotropy = 8;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(capR, capR * 1.02, 0.25, 64), new THREE.MeshPhysicalMaterial({ color: 0x0b0b0c, metalness: 0.4, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 }));
+        cap.rotation.x = Math.PI / 2; cap.position.z = hz + 0.1; faceG.add(cap);
+        const logo = new THREE.Mesh(new THREE.CircleGeometry(capR * 0.92, 64), new THREE.MeshPhysicalMaterial({ map: logoTex, transparent: true, alphaTest: 0.05, roughness: 0.3, metalness: 0.1, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
+        logo.position.z = hz + 0.235; faceG.add(logo);
+      } catch (e) { console.warn('cap logo failed', e); }
+    }
     spin.add(reg('face', faceG, 'Wheel', 9));
   }
   const photoTex = !rimModel && o.faceImage ? await loadTex(base + o.faceImage) : null;
@@ -726,7 +741,17 @@ async function buildWheel(o, base) {
       if (spinN && fixN) {
         [spinN, fixN].forEach(n => n.traverse(m => { if (m.isMesh) { m.material.envMapIntensity = 1.2; if (/caliper/i.test(m.material.name)) { m.material.color = new THREE.Color(o.caliper); } } }));
         discG.clear(); discG.add(wrap(spinN));
-        calG.clear(); calG.add(wrap(fixN));
+        calG.clear(); const fw = wrap(fixN); calG.add(fw);
+        if (o.caliperText) {
+          fw.updateMatrixWorld(true);
+          const bx = new THREE.Box3().setFromObject(fixN);   // calG space (calG itself has no transform applied yet besides z)
+          const mm = sc * 0.001, hD = 27 * mm, cc = bx.getCenter(new THREE.Vector3()), ang = Math.atan2(cc.y, cc.x), rmid = Math.hypot(cc.x, cc.y);
+          const dcl = decalTexture(String(o.caliperText).toUpperCase(), '#ffffff');
+          const Ld = Math.min(hD * dcl.aspect, 190 * mm);
+          const decal = new THREE.Mesh(arcPlane(rmid, Ld / dcl.aspect, Ld, ang), new THREE.MeshPhysicalMaterial({
+            map: dcl.tex, transparent: true, depthWrite: false, roughness: 0.3, metalness: 0, clearcoat: 1, polygonOffset: true, polygonOffsetFactor: -4 })); decal.name = 'caliper-decal';
+          decal.position.z = bx.max.z + 0.02; calG.add(decal);
+        }
       }
     } catch (e) { console.warn('brake model failed, keeping the built-in brake', e); }
   }
