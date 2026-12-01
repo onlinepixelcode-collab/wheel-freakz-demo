@@ -11,8 +11,8 @@
   /* ---- Team settings (demo) ---- */
   const SALE = {
     ends: '2027-01-31T17:00:00+02:00', // demo end date; set by the team
-    wheels: [['lm-mesh', 15], ['rally-mesh', 12], ['turbine-20-hyper', 18], ['arrow-ff', 10], ['bronze-10', 20], ['split-y', 10]],
-    tyres: [['michelin-ps4s', 10, '225/40 R18'], ['pirelli-pzero-pz4', 12, '245/35 R19'], ['conti-sc7', 10, '225/40 R18'], ['hankook-s1-evo3', 15, '215/45 R17'], ['yokohama-v107', 12, '225/45 R18'], ['bfg-ko2', 10, '265/65 R17']],
+    wheels: Object.entries(WF.PROMO.wheel),
+    tyres: Object.entries(WF.PROMO.tyre).map(([id, [pct, size]]) => [id, pct, size]),
     packages: 4, // first N packages that carry a demo "was" price
     accessories: [['spacer-hc-15', 15], ['locknuts', 20], ['tpms', 10], ['centre-caps', 20], ['racechip', 10]],
   };

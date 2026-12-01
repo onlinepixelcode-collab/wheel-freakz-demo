@@ -296,7 +296,7 @@
   if (!VT || !root) return;
   const esc = WF.esc, reduce = WF.reduce;
   const tabsEl = document.getElementById('vt-tabs'), photo = document.getElementById('vt-photo'), info = document.getElementById('vt-info');
-  const big = document.getElementById('vt-big'), idx = document.getElementById('vt-idx'), panel = document.getElementById('vt-panel');
+  const cap = document.getElementById('vt-cap'), big = document.getElementById('vt-big'), idx = document.getElementById('vt-idx'), panel = document.getElementById('vt-panel');
   // side-profile line silhouettes (viewBox 0 0 64 30, front of the car on the left)
   const W = (x, r) => `<circle cx="${x}" cy="23" r="${r}"/><circle cx="${x}" cy="23" r="${(r * .45).toFixed(1)}"/>`;
   const A = (x, r) => `M${x - r - 1} 23 A${r + 1} ${r + 1} 0 0 1 ${x + r + 1} 23`;
@@ -313,7 +313,7 @@
   const C = L.map(t => VT.counts(t));
 
   tabsEl.innerHTML = L.map((t, i) => `<button type="button" class="vt-tab" role="tab" id="vt-tab-${t.id}" aria-controls="vt-panel" aria-selected="false" tabindex="-1" data-i="${i}">
-    <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span><span class="vt-n mono" aria-hidden="true">${C[i].wheels ? `${C[i].wheels}<i>wheels</i>` : `${C[i].tyres}<i>tyres</i>`}</span></button>`).join('');
+    <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span></button>`).join('');
   const tabs = [...tabsEl.children];
   // photo stack: src assigned on first need, so only the active (and hovered) photos download
   photo.insertAdjacentHTML('afterbegin', L.map(t => `<img alt="${esc(t.alt)}" data-src="${t.img}" data-srcset="${t.img.replace('.jpg', '-sm.jpg')} 640w, ${t.img} 1280w" sizes="(max-width: 900px) 100vw, 62vw" style="object-position:${t.pos}" decoding="async" draggable="false">`).join(''));
@@ -336,21 +336,22 @@
     panel.setAttribute('aria-labelledby', tabs[i].id);
     load(i); load((i + 1) % N);
     imgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); im.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-    big.textContent = t.short; idx.textContent = `${pad(i + 1)} / ${pad(N)}`;
+    big.textContent = t.short; idx.textContent = `${pad(i + 1)} / ${pad(N)}`; cap.textContent = t.examples;
     if (!first && !reduce) big.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' });
     const prev = info.querySelector('[data-c="w"]') ? [+info.querySelector('[data-c="w"]').textContent, +info.querySelector('[data-c="t"]').textContent] : [0, 0];
     info.innerHTML = `<div class="vt-info-in">
-      <span class="wall vt-kicker">Recommended for <b>${esc(t.label)}</b></span>
+      <span class="wall vt-kicker">Recommended for</span>
+      <h3 class="vt-title">${esc(t.label)}</h3>
       <p class="vt-line">${esc(t.line)}</p>
       <dl class="vt-specs">
-        <div><dt>Typical wheels</dt><dd>${VT.diaText(t)}</dd></div>
-        <div><dt>PCD family</dt><dd class="mono">${esc(VT.pcdText(t))}</dd></div>
+        <div><dt>Typical wheels</dt><dd class="mono">${VT.diaText(t)}</dd></div>
+        <div><dt>Bolt patterns</dt><dd class="mono">${esc(VT.pcdText(t))}</dd></div>
         <div><dt>Tyre type</dt><dd>${esc(t.tyreText)}</dd></div>
         <div><dt>Typical tyre</dt><dd class="mono">${esc(t.size)}</dd></div>
       </dl>
-      <p class="vt-count" aria-live="polite"><span class="vt-pulse" aria-hidden="true"></span><b data-c="w">${prev[0]}</b> wheels <span aria-hidden="true">·</span> <b data-c="t">${prev[1]}</b> tyres match <span class="vt-demo">from our catalogue</span></p>
+      <div class="vt-stats" aria-live="polite"><div><b data-c="w">${prev[0]}</b><span>wheels</span></div><div><b data-c="t">${prev[1]}</b><span>tyres</span></div><p class="vt-demo"><span class="vt-pulse" aria-hidden="true"></span>in our catalogue suit this type</p></div>
       <div class="vt-ctas"><a class="btn btn-primary" href="wheels.html?vt=${t.id}">Shop wheels</a><a class="btn btn-ghost" href="tyres.html?vt=${t.id}">Shop tyres</a></div>
-      <a class="link-arrow vt-exact" href="#finder" data-vt-finder>Or find by your exact car <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="vt-exact" href="#finder" data-vt-finder><span class="vt-exact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M6 17l1.5-5h9L18 17M8.5 12l1-3h5l1 3"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></span><span><b>Want an exact fit?</b><small>Pick your make, model and year</small></span><svg class="vt-exact-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       ${t.note ? `<p class="vt-note">${esc(t.note)}</p>` : ''}
     </div>`;
     tween(info.querySelector('[data-c="w"]'), c.wheels); tween(info.querySelector('[data-c="t"]'), c.tyres);
@@ -369,7 +370,7 @@
     else if (k === 'End') { e.preventDefault(); select(N - 1, true); }
   });
   const mq = matchMedia('(max-width: 900px)');
-  const orient = () => tabsEl.setAttribute('aria-orientation', mq.matches ? 'horizontal' : 'vertical');
+  const orient = () => tabsEl.setAttribute('aria-orientation', 'horizontal');
   orient(); mq.addEventListener ? mq.addEventListener('change', orient) : mq.addListener(orient);
   // swipe the photo on touch to step through types
   let sx = null, sy = 0;

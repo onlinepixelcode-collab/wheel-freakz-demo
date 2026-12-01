@@ -201,7 +201,7 @@
       ['suspension.html', 'spring', 'Suspension', 'Springs, coilovers, shocks'],
       ['brakes.html', 'brake', 'Brakes', 'Big brake kits, pads, discs'],
       ['accessories.html', 'spacer', 'Spacers & Accessories', 'Hub-centric spacers, TPMS, nuts'],
-      ['brands.html', 'tag', 'Brands', 'Rotiform, BBS, Work, Vossen…'],
+      ['brands.html', 'tag', 'Brands we stock', 'Rotiform, BBS, Work, Vossen…'],
       ['deals.html', 'bolt', 'Deals', 'Limited offers & countdowns'],
       ['promotions.html', 'tag', 'Promotions', 'Was/now demo prices on selected items'],
     ],
@@ -783,7 +783,7 @@
     const b = D.business;
     const A = (h, t, extra = '') => `<li><a href="${BASE}${h}"${extra}>${t}</a></li>`;
     const cols = [
-      ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('promotions.html', 'Promotions'), A('brands.html', 'Brands A–Z'), A('accessories.html', 'Accessories')]],
+      ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('promotions.html', 'Promotions'), A('brands.html', 'Brands we stock'), A('accessories.html', 'Accessories')]],
       ['Find &amp; Fit', [A('wheels.html#finder', 'Find my fitment'), A('visualise.html', 'Visualise on my car'), A('build.html', 'Build your set'), A('fitment-guide.html', 'Fitment guide'), A('compare.html', 'Compare'), A('cars.html', 'Shop by car'), `<li><a href="#ai" data-open-ai>Ask Freakz</a></li>`]],
       ['Services', [A('services.html', 'All services'), A('suspension.html', 'Suspension &amp; lowering'), A('brakes.html', 'Brakes'), A('book.html', 'Book a fitment')]],
       ['Company', [A('about.html', 'About us'), A('portfolio.html', 'Portfolio'), A('contact.html', 'Contact'), A('garage.html', 'My Garage')]],
@@ -871,7 +871,7 @@
       </div>
 
       <div class="container container-wide f-bottom">
-        <span class="f-copy">© ${new Date().getFullYear()} Wheel Freakz. All rights reserved.</span>
+        <span class="f-copy">© ${new Date().getFullYear()} Wheel Freakz. All rights reserved.<small class="f-credit">Fitment data cross-checked with the <a href="https://ankusiwheels.com/wheel-fitment-dataset/" target="_blank" rel="noopener">ANKUSI Wheel Fitment Dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</small></span>
         <div class="f-made">Made with <span class="f-heart" aria-label="love">❤️</span> by <a href="https://pixelcode.co.za" target="_blank" rel="noopener">Pixel Code</a></div>
         <div class="f-legal">
           <nav aria-label="Legal"><a href="${BASE}terms.html">Terms</a><a href="${BASE}privacy.html">Privacy</a><a href="${BASE}warranty.html">Warranty</a><a href="${BASE}admin.html">Staff</a></nav>
@@ -995,7 +995,7 @@
       ${group('Factory fitment', [row('Tyres', tyreLine), row('Wheels', wheelLine), row('Setup', st ? 'Staggered' : 'Square')])}
       ${group('Hub &amp; fixings', [row('PCD', car.pcd), row('Centre bore', `${car.cb} mm`), row('Thread', `${car.thread} ${car.fastener}`)])}
       ${group('Upgrade range', [row('Diameter', `${car.dia[0]}–${car.dia[1]}"`), row('Width', `${car.w[0]}–${car.w[1]}J`), row('Offset', `ET${car.et[0]}–${car.et[1]}`)])}
-    </div>${ps.length ? `<div class="ss-plus"><span class="ss-plus-k">Plus sizes${st ? ' (front)' : ''}</span>${ps.map(p => `<span class="ss-chip" title="Overall diameter ${p.diff > 0 ? '+' : ''}${p.diff}% vs factory"><b>${p.step}</b>${p.str}<em>${p.diff > 0 ? '+' : ''}${p.diff}%</em></span>`).join('')}<span class="ss-plus-note">Same rolling diameter as factory</span></div>` : ''}</div>${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
+    </div>${ps.length ? `<div class="ss-plus"><span class="ss-plus-k">Plus sizes${st ? ' (front)' : ''}</span>${ps.map(p => `<span class="ss-chip" title="Overall diameter ${p.diff > 0 ? '+' : ''}${p.diff}% vs factory"><b>${p.step}</b>${p.str}<em>${p.diff > 0 ? '+' : ''}${p.diff}%</em></span>`).join('')}<span class="ss-plus-note">Same rolling diameter as factory</span></div>` : ''}</div>${car.chk ? `<p class="ss-chk">${icon('info', '')}Our sources differ on this car’s PCD or centre bore. Our team will confirm the exact fitment before any wheel is fitted.</p>` : ''}${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
   }
 
   /* ---------- Garage modal ---------- */
@@ -1049,6 +1049,9 @@
   function typeStudio(w) {
     return `<div class="studio studio-type" role="img" aria-label="${esc(w.brand)} ${esc(w.name)} — special order, made to your fitment"><div class="ped" aria-hidden="true"><i></i></div><div class="st-brand">${esc(w.brand)}</div><div class="st-model">${esc(w.name)}</div><div class="st-meta">${esc(w.look)} · ${esc(w.build)} · ${[...new Set(w.sizes.map(s => s.d))].join('/')}"</div></div>`;
   }
+  /* Promotions (demo): one list for the sale page and the promo glow on every wheel/tyre card. The team sets items + %. */
+  const PROMO = { wheel: {'lm-mesh': 15, 'rally-mesh': 12, 'turbine-20-hyper': 18, 'arrow-ff': 10, 'bronze-10': 20, 'split-y': 10}, tyre: {'michelin-ps4s': [10, '225/40 R18'], 'pirelli-pzero-pz4': [12, '245/35 R19'], 'conti-sc7': [10, '225/40 R18'], 'hankook-s1-evo3': [15, '215/45 R17'], 'yokohama-v107': [12, '225/45 R18'], 'bfg-ko2': [10, '265/65 R17']} };
+  const promoRing = '<span class="promo-ring" aria-hidden="true"></span>';
   const FINISH_SW = { red: 'linear-gradient(135deg,#e2343a,#7a0c10)', green: 'linear-gradient(135deg,#c8e04a,#6f8a12)', 'matte-black': '#1d1e21', 'gloss-black': 'linear-gradient(135deg,#3a3c40,#050505 60%)', 'machined-black': 'linear-gradient(135deg,#111 0 48%,#c9ccd1 52%)', gold: 'linear-gradient(135deg,#e9cf86,#a8812f)', 'hyper-silver': 'linear-gradient(135deg,#eef0f3,#9ea4ad)', 'brushed-silver': 'linear-gradient(135deg,#dfe2e6,#a9afb7)', gunmetal: 'linear-gradient(135deg,#6b7078,#2c2f34)', 'satin-bronze': 'linear-gradient(135deg,#b48a55,#6b4a26)', white: '#f4f5f6', chrome: 'linear-gradient(135deg,#fff,#8d939b 55%,#f2f3f5)' };
   function wheelCard(w, opts = {}) {
     const key = 'wheel:' + w.id;
@@ -1059,9 +1062,10 @@
     const fb = fitBadge(w);
     const label = `${w.brand} ${w.name}`;
     const sw = FINISH_SW[w.finish] || 'var(--line-2)';
-    return `<article class="p-card wc" data-id="${w.id}" data-tilt="4">
+    const pp = PROMO.wheel[w.id];
+    return `<article class="p-card wc${pp ? ' is-promo' : ''}" data-id="${w.id}" data-tilt="4">${pp ? promoRing : ''}
       <div class="p-media wc-media">${w.real ? studio(w.render, `${label} in ${w.colour}`, w.img || '') : typeStudio(w)}
-        <div class="p-tags">${w.range === 'order' ? '<span class="badge badge-ink">Special order</span>' : '<span class="badge">In store</span>'}${w.build !== 'Cast' ? `<span class="badge">${esc(w.build)}</span>` : ''}</div>
+        <div class="p-tags">${pp ? `<span class="badge badge-promo">Promo -${pp}%</span>` : ''}${w.range === 'order' ? '<span class="badge badge-ink">Special order</span>' : '<span class="badge">In store</span>'}${w.build !== 'Cast' ? `<span class="badge">${esc(w.build)}</span>` : ''}</div>
         <div class="wc-quick" role="group" aria-label="Quick actions for ${esc(label)}">
           <button class="icon-btn ${compare.has(key) ? 'is-on' : ''}" data-compare='${esc(JSON.stringify({ key, type: 'wheel', id: w.id }))}' aria-label="Compare ${esc(label)}" title="Compare">${icon('compare')}</button>
           <button class="icon-btn ${wish.has(key) ? 'is-on' : ''}" data-wish='${esc(JSON.stringify({ key, type: 'wheel', id: w.id, name: label, price: from * 4, img: w.render }))}' aria-label="Save ${esc(label)} to wishlist" title="Wishlist">${icon('heart')}</button>
@@ -1090,9 +1094,10 @@
     const price = F.tyrePrice(t, size); const stock = F.tyreStock(t, size);
     const key = `tyre:${t.id}:${ps.str}`;
     const bars = ['Mileage', 'Dry', 'Wet', 'Low noise', 'Comfort'].map((k, i) => `<div class="rbar"><span>${k}</span><span class="track"><span class="fill" style="width:${t.r[i] * 10}%"></span></span><span class="val">${t.r[i]}</span></div>`).join('');
-    return `<article class="p-card tc" data-id="${t.id}">
+    const tp = PROMO.tyre[t.id] && PROMO.tyre[t.id][0];
+    return `<article class="p-card tc${tp ? ' is-promo' : ''}" data-id="${t.id}">${tp ? promoRing : ''}
       <div class="p-media">${studio(`assets/img/renders/tyre-${t.id}.png`, `${t.brand} ${t.name} tyre`, 'assets/img/renders/tyre-generic.png', 'is-tyre')}
-        <div class="p-tags"><span class="badge ${stock.k === 'today' ? 'badge-fit' : stock.k === 'low' ? 'badge-warn' : ''}">${stock.t}</span>${t.type === 'run-flat' ? '<span class="badge badge-rft">Run-flat</span>' : t.rft ? '<span class="badge badge-rft">Run-flat available</span>' : ''}${opts.deal ? `<span class="badge badge-red">${esc(opts.deal)}</span>` : ''}</div>
+        <div class="p-tags">${tp ? `<span class="badge badge-promo">Promo -${tp}%</span>` : ''}<span class="badge ${stock.k === 'today' ? 'badge-fit' : stock.k === 'low' ? 'badge-warn' : ''}">${stock.t}</span>${t.type === 'run-flat' ? '<span class="badge badge-rft">Run-flat</span>' : t.rft ? '<span class="badge badge-rft">Run-flat available</span>' : ''}${opts.deal ? `<span class="badge badge-red">${esc(opts.deal)}</span>` : ''}</div>
       </div>
       <div class="p-body">
         <span class="p-brand">${esc(t.brand)}</span>
@@ -1568,7 +1573,7 @@
 
   /* ---------- Public API ---------- */
   const D = window.WF_DATA || {};
-  window.WF = { BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
+  window.WF = { PROMO, BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
 
   function boot() {
     renderHeader(); renderFooter(); trackProgress(); preloader(); pageTransitions(); cursor(); motion(); cookieBanner(); renderCompareTray();

@@ -14,9 +14,9 @@
   const has = (arr, list) => arr.some(p => list.includes(p)) || (arr.includes('custom') && list.some(p => parseInt(p, 10) < 6));
   const T = [
     {
-      id: 'hatch', label: 'Hatchback', short: 'Hatch', examples: 'Polo · Golf · Fiesta · i20 · 1 Series',
+      id: 'hatch', label: 'Hatchback', short: 'Hatch', examples: 'Polo · Golf · Swift · i20 · 1 Series',
       img: 'assets/img/builds/polo-grey.jpg', pos: '50% 62%', alt: 'Grey VW Polo hatchback on black wheels in the Wheel Freakz bay',
-      d: [15, 18], wMax: 8, pcd: ['4x100', '4x108', '5x100', '5x112'],
+      d: [15, 18], wMax: 8, pcd: ['4x100', '4x108', '5x100', '5x112', '5x114.3', '5x120'],
       tyreTypes: ['touring', 'all-season', 'performance'], size: '205/55 R16',
       line: 'Light, low-offset sets that keep the ride sweet on Joburg roads.',
       tyreText: 'Comfort · All-season · Sport',
@@ -24,28 +24,28 @@
     {
       id: 'sedan', label: 'Sedan & coupé', short: 'Sedan', examples: '3 Series · C-Class · A4 · Corolla · Jetta',
       img: 'assets/img/builds/f30-white.jpg', pos: '58% 60%', alt: 'White BMW 3 Series sedan on silver mesh wheels in our bay',
-      d: [17, 20], pcd: ['5x112', '5x120', '5x114.3'],
+      d: [16, 20], pcd: ['5x112', '5x120', '5x114.3'],
       tyreTypes: ['touring', 'performance', 'run-flat'], size: '225/45 R18',
       line: 'Plus-one or plus-two over factory, with run-flat options for BMW.',
       tyreText: 'Comfort · Sport · Run-flat',
     },
     {
-      id: 'suv', label: 'SUV & crossover', short: 'SUV', examples: 'Tiguan · X3 · GLC · Q5 · RAV4 · Fortuner',
+      id: 'suv', label: 'SUV & crossover', short: 'SUV', examples: 'Tiguan · X3 · GLC · Q5 · RAV4 · Haval H6',
       img: 'assets/img/builds/tiguan-white.jpg', pos: '50% 62%', alt: 'White VW Tiguan SUV on silver mesh wheels with a roof box',
-      d: [18, 22], pcd: ['5x108', '5x112', '5x114.3', '5x120', '5x130'],
+      d: [17, 22], pcd: ['5x108', '5x112', '5x114.3', '5x120', '5x130'],
       tyreTypes: ['touring', 'all-season', 'performance'], size: '235/55 R19',
       line: 'Big-diameter wheels rated for the weight, with quiet road tyres.',
       tyreText: 'Comfort · All-season · SUV sport',
     },
     {
-      id: 'bakkie', label: 'Bakkie & 4x4', short: 'Bakkie', examples: 'Hilux · Ranger · Navara · D-Max · Amarok',
+      id: 'bakkie', label: 'Bakkie & 4x4', short: 'Bakkie', examples: 'Hilux · Ranger · Fortuner · Navara · D-Max',
       img: 'assets/img/builds/ute-silver.jpg', pos: '62% 60%', alt: 'Lowered silver Chevrolet Utility bakkie on polished deep-dish wheels',
-      d: [17, 22], pcd: ['6x139.7', '6x114.3'],
+      d: [16, 22], pcd: ['6x139.7', '6x114.3'],
       tyreTypes: ['all-terrain', 'mud-terrain'], size: '265/65 R17',
-      line: 'Six-stud double-cabs: load-rated wheels sourced to your bakkie, A/T and M/T rubber.',
+      line: 'From lowered half-tons like this Utility to six-stud double-cabs: load-rated wheels and A/T or M/T rubber.',
       emptyText: 'Six-stud bakkie wheels (6x139.7 / 6x114.3) aren’t in the online catalogue — we source them to your bakkie’s exact PCD, offset and load rating. Request a quote, or add your bakkie in the finder to check fitment.',
       tyreText: 'All-terrain · Mud-terrain',
-      note: 'Half-ton bakkies (Utility, NP200, Bantam) are 4-stud: use the finder for those.',
+      note: 'Half-ton bakkies (Utility, NP200, Bantam) are 4-stud, and the 2010–2022 Amarok is 5x120: use the finder for those.',
     },
     {
       id: 'performance', label: 'Performance', short: 'Sport', examples: 'M3 / M4 · AMG · RS · GTI / R · Type R',

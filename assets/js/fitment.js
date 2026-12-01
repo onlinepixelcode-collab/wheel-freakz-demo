@@ -57,7 +57,7 @@
       variant: o.name, variantIdx: vi, variants: g.oem.map(x => x.name),
       pcd: g.pcd, cb: g.cb, thread: g.thread, fastener: g.fastener,
       front: side(o.f), rear: side(o.r || o.f), staggered: !!o.r,
-      et: g.et, dia: g.dia, w: g.w, notes: g.notes || '',
+      et: g.et, dia: g.dia, w: g.w, notes: g.notes || '', chk: !!g.chk,
     };
     car.label = `${yr} ${car.make} ${car.model}`;
     car.short = `${car.make} ${car.model}`;
