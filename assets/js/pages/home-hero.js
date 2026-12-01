@@ -16,9 +16,9 @@ function tyreFor(d) {
 
 let stage = null;
 /* size readout works even before / without WebGL */
-const showSize = () => { const d = +sizeIn.value, t = tyreFor(d); sizeOut.textContent = sizeTag.textContent = d + '"'; sizeTyre.textContent = `${t.str} · sidewall ${t.side} mm`; return { d, t }; };
+const showSize = () => { if (!sizeIn) return {}; const d = +sizeIn.value, t = tyreFor(d); sizeOut.textContent = sizeTag.textContent = d + '"'; sizeTyre.textContent = `${t.str} · sidewall ${t.side} mm`; return { d, t }; };
 let st;
-sizeIn.addEventListener('input', () => {
+sizeIn && sizeIn.addEventListener('input', () => {
   const { d, t } = showSize();
   clearTimeout(st);
   st = setTimeout(() => stage && stage.set({ size: d, tyreSize: `${t.str.replace(' R', ' ZR')}  ·  ${d >= 21 ? '103' : '96'}Y  ·  EXTRA LOAD` }), 120);
