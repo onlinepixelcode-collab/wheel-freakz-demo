@@ -209,7 +209,7 @@ async function setMode(m) {
     const box = $('#pdp-3d'); box.classList.add('wheel-stage');
     box.innerHTML = `<div class="poster" style="display:grid;place-items:center">${WF.rimSVG(5, 'wheel-spinner')}</div>`;
     try {
-      const { WheelStage, webglOK } = await import('../wheel3d.js?v=20261209');
+      const { WheelStage, webglOK } = await import('../wheel3d.js?v=20261210');
       if (!webglOK()) throw new Error('no webgl');
       const s = w.sizes[st.size];
       const opts = w.real

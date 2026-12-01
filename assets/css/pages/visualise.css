@@ -111,3 +111,31 @@
 .vz-cap .fit { margin-left: auto; flex: none; font-size: .72rem; font-weight: 800; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; background: rgba(61,220,132,.16); color: #5BE39A; white-space: nowrap; }
 .vz-cap .fit.warn { background: rgba(255,176,32,.16); color: #FFC24D; }
 @media (max-width: 560px) { .vz-cap { left: 8px; right: 8px; bottom: 8px; padding: 7px 10px 7px 7px; gap: 8px; border-radius: 12px; } .vz-cap img { width: 32px; height: 32px; } .vz-cap b { font-size: .84rem; } .vz-cap small { font-size: .7rem; } .vz-cap .fit { font-size: .64rem; padding: 4px 8px; } }
+
+/* mode switch + 3D car stage */
+.vz-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 14px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); max-width: 460px; }
+.vz-modes button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 999px; font-weight: 800; font-size: .92rem; color: var(--text-2); transition: background .2s, color .2s; }
+.vz-modes button svg { width: 18px; height: 18px; flex: none; }
+.vz-modes button small { font-weight: 700; font-size: .72rem; opacity: .7; }
+.vz-modes button[aria-pressed="true"] { background: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(225,6,0,.28); }
+.vz-stage3d { aspect-ratio: 16 / 10; background: radial-gradient(120% 90% at 50% 25%, #2a2d33 0%, #15171b 55%, #0c0d10 100%); }
+:root[data-theme="light"] .vz-stage3d { background: radial-gradient(120% 90% at 50% 25%, #ffffff 0%, #eceef1 55%, #dcdfe4 100%); }
+.vz-3d { position: absolute; inset: 0; }
+.vz-3d canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.vz-3d canvas:active { cursor: grabbing; }
+.vz-3d-load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--text-2); font-weight: 700; pointer-events: none; transition: opacity .4s; }
+.vz-3d-load span { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--red); animation: vzspin 0.9s linear infinite; }
+.vz-3d-load.is-done { opacity: 0; }
+@keyframes vzspin { to { transform: rotate(360deg); } }
+.vz-views { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(11,11,12,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.vz-views button { min-height: 32px; padding: 0 12px; border-radius: 999px; color: #d6d8dc; font-weight: 800; font-size: .78rem; }
+.vz-views button[aria-pressed="true"] { background: #fff; color: #0b0b0c; }
+.vz-paints { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(11,11,12,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.vz-paints button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); }
+.vz-paints button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--red); }
+@media (max-width: 560px) {
+  .vz-modes { max-width: none; } .vz-modes button { font-size: .84rem; min-height: 42px; }
+  .vz-stage3d { aspect-ratio: 4 / 3.4; }
+  .vz-views { top: auto; bottom: 64px; right: 8px; } .vz-views button { padding: 0 9px; font-size: .72rem; min-height: 28px; }
+  .vz-paints { top: 8px; left: 8px; gap: 4px; padding: 4px; } .vz-paints button { width: 20px; height: 20px; }
+}

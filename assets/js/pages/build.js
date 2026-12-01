@@ -1,5 +1,5 @@
 /* Build Your Set — 3D configurator (module) */
-import { WheelStage, FINISHES, CALIPERS, webglOK } from '../wheel3d.js?v=20261209';
+import { WheelStage, FINISHES, CALIPERS, webglOK } from '../wheel3d.js?v=20261210';
 
 const WF = window.WF, F = window.WFFit, D = window.WF_DATA;
 const $ = s => document.querySelector(s);

@@ -21,8 +21,9 @@
 <script>try{var o=JSON.parse(localStorage.getItem('wf_themeOverride')||'null'),h=new Date().getHours(),t=(o&&o.until>Date.now())?o.t:((h>=18||h<6)?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=20261209">
-<link rel="stylesheet" href="assets/css/pages/visualise.css?v=20261209">
+<link rel="stylesheet" href="assets/css/main.css?v=20261210">
+<link rel="stylesheet" href="assets/css/pages/visualise.css?v=20261210">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body class="page-visualise">
 <div id="wf-header"></div>
@@ -59,6 +60,19 @@
       <div class="vz-layout">
         <!-- STAGE -->
         <div class="vz-stage-wrap">
+          <div class="vz-modes" role="group" aria-label="Try-on mode">
+            <button type="button" data-mode="photo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Photo of my car</button>
+            <button type="button" data-mode="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D car <small>BMW M4</small></button>
+          </div>
+          <div class="vz-stage vz-stage3d" id="stage3d" hidden>
+            <div class="vz-3d" id="car3d" aria-label="3D BMW M4 with the selected wheels — drag to spin" role="img"></div>
+            <div class="vz-3d-load" id="load3d"><span></span><b>Loading the 3D car…</b></div>
+            <div class="vz-views" role="group" aria-label="Camera">
+              <button type="button" data-view="three" aria-pressed="true">3/4</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="wheel" aria-pressed="false">Wheel</button><button type="button" data-view="rear" aria-pressed="false">Rear</button>
+            </div>
+            <div class="vz-paints" id="paints" role="group" aria-label="Car colour"></div>
+            <div class="vz-cap" id="vzCap3" hidden aria-live="polite"></div>
+          </div>
           <div class="vz-stage" id="stage">
             <div class="vz-drop" id="drop">
               <div class="vz-drop-inner">
@@ -155,12 +169,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/vehicles.js?v=20261209" defer></script>
-<script src="assets/js/data.js?v=20261209" defer></script>
-<script src="assets/js/fitment.js?v=20261209" defer></script>
-<script src="assets/js/core.js?v=20261209" defer></script>
-<script src="assets/js/ai.js?v=20261209" defer></script>
-<script src="assets/js/pages/tools-fx.js?v=20261209" defer></script>
-<script src="assets/js/pages/visualise.js?v=20261209" defer></script>
+<script src="assets/js/vehicles.js?v=20261210" defer></script>
+<script src="assets/js/data.js?v=20261210" defer></script>
+<script src="assets/js/fitment.js?v=20261210" defer></script>
+<script src="assets/js/core.js?v=20261210" defer></script>
+<script src="assets/js/ai.js?v=20261210" defer></script>
+<script src="assets/js/pages/tools-fx.js?v=20261210" defer></script>
+<script src="assets/js/pages/visualise.js?v=20261210" defer></script>
 </body>
 </html>

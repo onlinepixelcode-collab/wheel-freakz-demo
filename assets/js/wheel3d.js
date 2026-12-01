@@ -1003,3 +1003,8 @@ export function webglOK() {
 }
 
 window.WFWheel3D = { WheelStage, STYLES, FINISHES, CALIPERS, webglOK };
+
+/* Standalone wheel assembly (tyre, rim, disc, caliper) for other scenes, e.g. the 3D car. Units: inches, face toward +z. */
+export async function createWheel(opts = {}, base = (document.querySelector('meta[name="wf-base"]')?.content || '')) {
+  return buildWheel({ ...DEFAULTS, ...opts }, base);
+}
