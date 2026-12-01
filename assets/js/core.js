@@ -999,6 +999,25 @@
     </div>${ps.length ? `<div class="ss-plus"><span class="ss-plus-k">Plus sizes${st ? ' (front)' : ''}</span>${ps.map(p => `<span class="ss-chip" title="Overall diameter ${p.diff > 0 ? '+' : ''}${p.diff}% vs factory"><b>${p.step}</b>${p.str}<em>${p.diff > 0 ? '+' : ''}${p.diff}%</em></span>`).join('')}<span class="ss-plus-note">Same rolling diameter as factory</span></div>` : ''}</div>${car.chk ? `<p class="ss-chk">${icon('info', '')}Our sources differ on this car’s PCD or centre bore. Our team will confirm the exact fitment before any wheel is fitted.</p>` : ''}${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
   }
 
+  /* ---------- Booking schedule: 10 start times a day inside opening hours ----------
+     Last start is one hour before closing; the gap between slots is rounded down to 15 min,
+     e.g. Mon–Fri 09:00–17:00 → 09:00, 09:45 … 15:45 · Sat 09:00–15:00 → 09:00, 09:30 … 13:30. */
+  const SLOTS_PER_DAY = 10;
+  const slotHash = x => { let h = 2166136261; for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return Math.abs(h); };
+  const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function dayHoursOf(date) { const B = (window.WF_DATA || {}).business || {}; const h = (B.hours || []).find(x => x.days.includes(date.getDay())); return h && h.open != null ? h : null; }
+  function daySlots(date) {
+    const h = dayHoursOf(date); if (!h) return [];
+    const ds = isoDay(date), open = h.open * 60, close = h.close * 60, lastStart = close - 60;
+    const step = Math.max(15, Math.floor((lastStart - open) / (SLOTS_PER_DAY - 1) / 15) * 15);
+    const mine = new Set(store.get('bookings', []).filter(b => b.date === ds && b.time && !/cancel/i.test(b.status || '')).map(b => b.time));
+    return Array.from({ length: SLOTS_PER_DAY }, (_, i) => {
+      const m = open + i * step, t = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+      const demo = slotHash(ds + t) % 10 < 3;   // demo workshop load: about 3 in 10 already taken
+      return { i, t, start: m, open, close, taken: demo || mine.has(t), yours: mine.has(t) };
+    });
+  }
+
   /* ---------- Garage modal ---------- */
   function openGarage(cb) {
     const saved = garage.saved();
@@ -1574,7 +1593,7 @@
 
   /* ---------- Public API ---------- */
   const D = window.WF_DATA || {};
-  window.WF = { PROMO, BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
+  window.WF = { PROMO, daySlots, SLOTS_PER_DAY, BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
 
   function boot() {
     renderHeader(); renderFooter(); trackProgress(); preloader(); pageTransitions(); cursor(); motion(); cookieBanner(); renderCompareTray();

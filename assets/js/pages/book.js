@@ -135,7 +135,7 @@
       <div class="label mt-3">Extras</div>
       <div class="bk-extras">${EXTRAS.map(e => `<label class="bk-extra"><input type="checkbox" data-extra="${e.id}" ${S.extras.has(e.id) ? 'checked' : ''}><span><strong>${esc(e.name)}</strong><span>${esc(e.note)} · ${money(e.price)}</span></span></label>`).join('')}</div>`,
     4: () => `
-      <h2 class="bk-step-title">Pick a day & bay</h2>
+      <h2 class="bk-step-title">Pick a day & time</h2>
       <p class="bk-step-sub">Mon–Fri 09:00–17:00 · Sat 09:00–15:00 · Sun closed. Estimated job time: <b style="color:var(--text)">${fmtMins(mins())}</b>.</p>
       <div class="bk-cal-wrap"><div id="bk-cal"></div><div><div class="label mb-2" id="bk-slot-h">${S.date ? 'Start times' : 'Pick a day first'}</div><div class="slots" id="bk-slots"></div><div class="bk-bays" id="bk-bays"></div></div></div>`,
     5: () => `
@@ -209,19 +209,6 @@
   }
 
   /* ---------- calendar & slots ---------- */
-  function slotInfo(dateStr, hh, mm) {
-    const h = hash(dateStr + hh + ':' + mm);
-    const busy = h % 7 === 0 ? 3 : h % 3; // 0..3 bays busy (demo workshop load)
-    let bays = [1, 2, 3].filter(b => (hash(dateStr + hh + mm + b) % 4) !== 0 || busy === 0).slice(0, 3 - busy);
-    // real bookings made on this device (booking page, Ask Freakz) block their bay & time window
-    const t = hh * 60 + mm, need = Math.max(30, mins());
-    WF.store.get('bookings', []).forEach(b => {
-      if (b.date !== dateStr || !b.time || b.status === 'Cancelled') return;
-      const [bh, bm] = b.time.split(':').map(Number), bs = bh * 60 + bm, be = bs + Math.max(30, +b.mins || 60);
-      if (t < be && t + need > bs) bays = b.bay ? bays.filter(x => x !== +b.bay) : bays.slice(0, -1);
-    });
-    return { free: bays.length, bays };
-  }
   function calendar(st, keep) {
     const host = st.querySelector('#bk-cal');
     const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -236,9 +223,10 @@
       const dt = new Date(base.getFullYear(), base.getMonth(), d), ds = iso(dt), hrs = dayHours(dt);
       const past = dt < today, far = dt > limit;
       let freeSlots = 0;
-      if (hrs && !past && !far) { for (let t = hrs.open; t < hrs.close; t += 0.5) { const s = slotInfo(ds, Math.floor(t), t % 1 ? 30 : 0); if (s.free) freeSlots++; } }
+      if (hrs && !past && !far) { const m = Math.max(30, mins()), longJob = m > (hrs.close - hrs.open) * 60, now = new Date(), nowM = iso(now) === ds ? now.getHours() * 60 + now.getMinutes() + 60 : -1;
+        freeSlots = WF.daySlots(dt).filter(x => !x.taken && x.start > nowM && (longJob ? x.start <= x.open + 60 : x.start + m <= x.close)).length; }
       const dis = !hrs || past || far || !freeSlots || (dt.getTime() === today.getTime() && new Date().getHours() >= hrs.close - 1);
-      cells += `<button class="cal-day ${S.date === ds ? 'is-sel' : ''}" data-date="${ds}" ${dis ? 'disabled' : ''} aria-label="${dt.toDateString()}${!hrs ? ', closed' : dis ? ', unavailable' : `, ${freeSlots} slots`}">${d}<small>${!hrs ? 'closed' : dis ? '' : freeSlots + ' free'}</small></button>`;
+      cells += `<button class="cal-day ${S.date === ds ? 'is-sel' : ''}" data-date="${ds}" ${dis ? 'disabled' : ''} aria-label="${dt.toDateString()}${!hrs ? ', closed' : dis ? ', unavailable' : `, ${freeSlots} of ${WF.SLOTS_PER_DAY} slots free`}">${d}<small>${!hrs ? 'closed' : dis ? '' : freeSlots + '/' + WF.SLOTS_PER_DAY}</small></button>`;
     }
     host.innerHTML = `<div class="cal-head"><button class="icon-btn" data-m="-1" ${S.monthOffset <= 0 ? 'disabled' : ''} aria-label="Previous month">${icon('arrowL')}</button><strong>${base.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' })}</strong><button class="icon-btn" data-m="1" ${S.monthOffset >= 1 ? 'disabled' : ''} aria-label="Next month">${icon('arrow')}</button></div>
       <div class="cal-grid">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="cal-dow">${x}</span>`).join('')}${cells}</div>`;
@@ -247,27 +235,23 @@
   }
   function slots(st) {
     const host = st.querySelector('#bk-slots'), bays = st.querySelector('#bk-bays');
-    if (!S.date) { host.innerHTML = `<p class="small">Days show how many start times are still free.</p>`; bays.innerHTML = ''; return; }
-    st.querySelector('#bk-slot-h').textContent = 'Start times · ' + WF.fmtDate(new Date(S.date + 'T00:00'));
+    if (!S.date) { host.innerHTML = `<p class="small">We take ${WF.SLOTS_PER_DAY} bookings a day. Days show how many are still free.</p>`; bays.innerHTML = ''; return; }
     const dt = new Date(S.date + 'T00:00'), hrs = dayHours(dt), m = Math.max(30, mins());
-    const now = new Date(), isToday = iso(now) === S.date;
-    const lastStart = Math.max(hrs.open, hrs.close - m / 60);
-    let html = '';
-    for (let t = hrs.open; t <= lastStart + 0.001; t += 0.5) {
-      const hh = Math.floor(t), mm = t % 1 ? 30 : 0, s = slotInfo(S.date, hh, mm);
-      const past = isToday && (hh + mm / 60) <= now.getHours() + now.getMinutes() / 60 + 1;
-      const label = `${pad(hh)}:${pad(mm)}`;
-      const longJob = m / 60 > hrs.close - hrs.open;
-      html += `<button class="slot ${S.time === label ? 'is-sel' : ''}" data-t="${label}" ${!s.free || past ? 'disabled' : ''} aria-label="${label}${!s.free || past ? ' unavailable' : `, ${s.free} bays free`}">${label}<small>${!s.free || past ? 'full' : longJob ? 'drop-off' : s.free + ' bay' + (s.free > 1 ? 's' : '')}</small></button>`;
-    }
-    host.innerHTML = html;
+    const list = WF.daySlots(dt), now = new Date(), isToday = iso(now) === S.date, nowM = now.getHours() * 60 + now.getMinutes();
+    const longJob = m > (hrs.close - hrs.open) * 60;   // longer than the whole day: drop the car off in the morning
+    const state = x => x.taken ? 'booked' : isToday && x.start <= nowM + 60 ? 'past' : longJob ? (x.start <= x.open + 60 ? 'drop' : 'late') : x.start + m > x.close ? 'late' : 'free';
+    const free = list.filter(x => ['free', 'drop'].includes(state(x))).length;
+    st.querySelector('#bk-slot-h').textContent = `Start times · ${WF.fmtDate(dt)} · ${free} of ${list.length} free`;
+    const sub = { booked: 'Booked', past: 'Passed', late: 'Too late', drop: 'Drop-off', free: 'Free' };
+    host.innerHTML = list.map(x => { const k = state(x), ok = k === 'free' || k === 'drop';
+      return `<button class="slot ${S.time === x.t ? 'is-sel' : ''}" data-t="${x.t}" data-i="${x.i}" ${ok ? '' : 'disabled'} aria-label="${x.t}, ${sub[k]}">${x.t}<small>${sub[k]}</small></button>`; }).join('');
     const drawBays = () => {
-      if (!S.time) { bays.innerHTML = ''; return; }
-      const [hh, mm] = S.time.split(':').map(Number), s = slotInfo(S.date, hh, mm);
-      bays.innerHTML = [1, 2, 3].map(b => `<div class="bk-bay ${s.bays.includes(b) ? 'free' : ''} ${S.bay === b ? 'mine' : ''}">Bay ${b}<br><span class="tiny">${S.bay === b ? 'Yours' : s.bays.includes(b) ? 'Free' : 'Booked'}</span></div>`).join('');
+      if (!S.time) { bays.innerHTML = `<p class="tiny muted mt-2 mb-0">Open ${pad(hrs.open)}:00–${pad(hrs.close)}:00 · ${list.length} slots today${m > 60 ? ` · your job takes about ${fmtMins(m)}, so late slots are closed` : ''}.</p>`; return; }
+      const x = list.find(y => y.t === S.time);
+      bays.innerHTML = `<p class="small mt-2 mb-0">Slot <b>${x ? x.i + 1 : '?'}</b> of ${list.length} · Bay ${S.bay} · about ${fmtMins(m)}</p>`;
     };
     host.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
-      S.time = b.dataset.t; const [hh, mm] = S.time.split(':').map(Number); S.bay = slotInfo(S.date, hh, mm).bays[0] || 1;
+      S.time = b.dataset.t; S.bay = (+b.dataset.i % 3) + 1;
       host.querySelectorAll('.slot').forEach(x => x.classList.toggle('is-sel', x === b)); drawBays(); updateNext(); summary();
     }));
     drawBays();
@@ -302,24 +286,25 @@
     const bk = {
       ref, car: S.car, services: selServices().map(s => s.id), serviceNames: selServices().map(s => s.name), products: S.own ? ['Bringing my own'] : selProducts().map(p => p.name), extras: selExtras().map(e => e.name),
       date: S.date, time: S.time, bay: S.bay, mins: mins(), name: S.name.trim(), phone: S.phone.trim(), email: S.email.trim(), notes: S.notes.trim(), contact: S.contact,
-      deposit: needsDeposit() ? depositAmt() : 0, total: total(), status: 'Confirmed', source: 'book', created: new Date().toISOString(),
+      deposit: needsDeposit() ? depositAmt() : 0, total: total(), status: 'Pending confirmation', source: 'book', created: new Date().toISOString(),
     };
     const all = WF.store.get('bookings', []); all.unshift(bk); WF.store.set('bookings', all);
     WF.store.set('bookingDraft', {});
     const d = new Date(`${S.date}T${S.time}:00`);
     const end = new Date(d.getTime() + Math.max(30, bk.mins) * 60000);
     const summaryTxt = `Booking ${ref}\n${bk.car.label}\n${bk.serviceNames.join(', ')}\n${WF.fmtDate(d)} at ${S.time}, Bay ${S.bay}\nName: ${bk.name}`;
-    const wa = `${B.whatsapp}?text=${encodeURIComponent('Hi Wheel Freakz! Confirming my booking:\n' + summaryTxt)}`;
+    const wa = `${B.whatsapp}?text=${encodeURIComponent('Hi Wheel Freakz! I’ve requested a booking:\n' + summaryTxt)}`;
     const gfmt = x => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wheel Freakz — ' + bk.serviceNames.join(', '))}&dates=${gfmt(d)}/${gfmt(end)}&details=${encodeURIComponent(summaryTxt)}&location=${encodeURIComponent(B.address)}`;
     document.querySelector('.bk-nav').style.display = 'none';
     $('#bk-labels').innerHTML = ''; $('#bk-count').innerHTML = 'Booked <b>✓</b>'; $('#bk-bar').style.width = '100%';
     $('#bk-stage').innerHTML = `<div class="bk-done bk-anim">
       <div class="bk-done-wheel">${WF.rimSVG(5, 'rimw')}<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
-      <h2 class="bk-step-title">You’re booked in</h2>
+      <h2 class="bk-step-title">Booking request received</h2>
       <p class="bk-step-sub mb-0">${WF.fmtDate(d)} at <b style="color:var(--text)">${S.time}</b> · Bay ${S.bay} · ${esc(B.addressShort)}</p>
       <button class="bk-ref" id="bk-ref" title="Copy reference">${icon('tag')} ${ref}</button>
-      <p class="small">We’ll remind you <b>24 hours</b> and <b>2 hours</b> before by ${S.contact === 'whatsapp' ? 'WhatsApp' : 'email'}.</p>
+      <div class="bk-confirm-note">${icon('phone')}<div><b>We’ll contact you to confirm.</b> The Wheel Freakz team will ${S.contact === 'whatsapp' ? 'WhatsApp' : 'email'} or call you on ${esc(S.phone.trim())} to confirm your booking, usually within business hours on the same day. Your slot is held until then.</div></div>
+      <p class="small">Once confirmed, we’ll remind you <b>24 hours</b> and <b>2 hours</b> before.</p>
       <div class="bk-done-actions">
         <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">${icon('whatsapp')} Send to WhatsApp</a>
         <button class="btn btn-dark" id="bk-ics">${icon('calendar')} Add to calendar (.ics)</button>
@@ -327,7 +312,7 @@
         <a class="btn btn-ghost" href="garage.html#bookings">View in My Garage</a>
       </div>
       <div class="bk-email" aria-label="Email confirmation preview">
-        <div class="eh"><img src="assets/brand/logo-light-text.png?v=3" alt="Wheel Freakz"><span>Booking confirmation</span></div>
+        <div class="eh"><img src="assets/brand/logo-light-text.png?v=3" alt="Wheel Freakz"><span>Booking request received</span></div>
         <div class="eb"><h4>See you soon, ${esc(bk.name.split(' ')[0])}</h4>
           <table><tbody>
             <tr><td>Reference</td><td class="mono">${ref}</td></tr>
@@ -347,7 +332,7 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `wheel-freakz-${ref}.ics`; a.click();
     });
     if (!WF.reduce) setTimeout(() => { for (let i = 0; i < 60; i++) { const c = document.createElement('i'); c.className = 'confetti-wf'; c.style.left = Math.random() * 100 + 'vw'; c.style.background = ['#E10600', '#C0C4CA', '#0B0B0C', '#FFFFFF'][i % 4]; c.style.animationDuration = 1.6 + Math.random() * 1.8 + 's'; c.style.animationDelay = Math.random() * 0.4 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 4000); } }, 1500);
-    summary(); WF.toast(`Booking ${ref} confirmed`, { icon: 'calendar' });
+    summary(); WF.toast(`Booking ${ref} received · we’ll contact you to confirm`, { icon: 'calendar' });
     $('.bk-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -355,7 +340,7 @@
   const pv = +q.get('preview');
   if (pv > 1) {
     if (!S.services.size) S.services.add('wheel-fitment');
-    if (pv > 3) { const d = new Date(); do { d.setDate(d.getDate() + 1); } while (!dayHours(d)); S.date = iso(d); if (pv > 4) { S.time = '10:00'; S.bay = 1; } }
+    if (pv > 3) { const d = new Date(); do { d.setDate(d.getDate() + 1); } while (!dayHours(d)); S.date = iso(d); if (pv > 4) { { const f = WF.daySlots(new Date(S.date + 'T00:00')).find(x => !x.taken); S.time = f ? f.t : null; S.bay = f ? (f.i % 3) + 1 : 1; } } }
     if (pv > 5) { S.name = 'Sample Customer'; S.phone = '082 123 4567'; S.email = 'sample@example.com'; }
     S.step = pv;
   }

@@ -539,9 +539,8 @@
     return out;
   }
   function slots(date, mins) {
-    const close = date.getDay() === 6 ? 15 : 17; const out = [];
-    for (let h = 9; h * 60 + mins <= close * 60; h++) for (const m of [0, 30]) { if (h * 60 + m + mins > close * 60) continue; const key = date.toDateString() + h + m; let x = 0; for (const c of key) x = (x * 31 + c.charCodeAt(0)) | 0; if (Math.abs(x) % 4 !== 0) out.push(`${String(h).padStart(2, '0')}:${m ? '30' : '00'}`); }
-    return out;
+    const now = new Date(), today = now.toDateString() === date.toDateString(), nowM = now.getHours() * 60 + now.getMinutes();
+    return W().daySlots(date).filter(x => !x.taken && x.start + mins <= x.close && !(today && x.start <= nowM + 60)).map(x => x.t);
   }
   const localDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const dayLabel = d => d.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -599,14 +598,14 @@
       if (!/confirm|yes|yep|ja|sure|book it/.test(n)) return bot('<p>Tap “Confirm booking” to lock it in, or cancel.</p>');
       const s = D().services.find(x => x.id === f.data.service);
       const ref = 'WF-' + Date.now().toString(36).toUpperCase().slice(-6);
-      const b = { ref, car: state.car || null, services: [s.id], serviceNames: [s.name], date: localDate(new Date(f.data.date)), time: f.data.time, name: f.data.name, phone: f.data.phone, email: f.data.email || '', notes: 'Booked via Ask Freakz', contact: 'whatsapp', total: s.from || 0, deposit: 0, mins: s.mins, status: 'Confirmed', source: 'ai', created: Date.now() };
+      const b = { status: 'Pending confirmation', ref, car: state.car || null, services: [s.id], serviceNames: [s.name], date: localDate(new Date(f.data.date)), time: f.data.time, name: f.data.name, phone: f.data.phone, email: f.data.email || '', notes: 'Booked via Ask Freakz', contact: 'whatsapp', total: s.from || 0, deposit: 0, mins: s.mins, status: 'Confirmed', source: 'ai', created: Date.now() };
       const all = W().store.get('bookings', []); all.push(b); W().store.set('bookings', all);
       state.flow = null; save();
       const d = new Date(b.date + 'T' + b.time + ':00');
       const msg = `Hi Wheel Freakz, booking ${ref}: ${s.name} for ${b.car ? b.car.label : 'my car'} on ${dayLabel(d)} at ${b.time}. Name: ${b.name}, ${b.phone}.`;
-      bot(`<p><span class="badge badge-fit">${ic('check')} Confirmed</span></p><p>You’re booked! Reference <strong class="mono">${ref}</strong>. We’ll remind you 24 hours and 2 hours before.</p>
+      bot(`<p><span class="badge badge-warn">Pending confirmation</span></p><p>Booking request sent. Reference <strong class="mono">${ref}</strong>. <b>Our team will contact you on ${esc(b.phone)} to confirm your booking.</b> Once confirmed, we’ll remind you 24 hours and 2 hours before.</p>
         <div class="ai-actions"><a class="btn btn-primary btn-sm" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${ic('whatsapp')} Send to WhatsApp</a><a class="btn btn-ghost btn-sm" href="${icsLink(b, s, d)}" download="wheel-freakz-${ref}.ics">${ic('calendar')} Add to calendar</a><a class="btn btn-ghost btn-sm" href="${BASE()}garage.html#bookings">My bookings</a></div>`);
-      W().toast(`Booking ${ref} confirmed`, { icon: 'calendar', link: BASE() + 'garage.html#bookings', linkText: 'View' });
+      W().toast(`Booking ${ref} received · we’ll contact you to confirm`, { icon: 'calendar', link: BASE() + 'garage.html#bookings', linkText: 'View' });
       return setChips(['Hours & directions', 'Track my booking ' + ref]);
     }
   }
@@ -622,7 +621,7 @@
     const b = ref ? all.find(x => x.ref.replace('-', '').toUpperCase() === ref.replace('-', '').toUpperCase()) : all[all.length - 1];
     if (!b) return bot(`<p>I can’t find ${ref ? `booking <span class="mono">${esc(ref.toUpperCase())}</span>` : 'a booking'} on this device. Bookings made by phone live with the team — <a class="text-link" href="${esc(waLink('Hi Wheel Freakz, can you check my booking' + (ref ? ' ' + ref : '') + '?'))}" target="_blank" rel="noopener">ask on WhatsApp</a>.</p>`);
     const names = b.serviceNames || (b.services || []).map(id => (D().services.find(s => s.id === id) || {}).name || id);
-    bot(`<p>Booking <strong class="mono">${esc(b.ref)}</strong> — <span class="badge badge-fit">${esc(b.status || 'Confirmed')}</span></p><div class="spec-grid">
+    bot(`<p>Booking <strong class="mono">${esc(b.ref)}</strong> — <span class="badge badge-fit">${esc(b.status || 'Pending confirmation')}</span></p><div class="spec-grid">
       <div class="spec"><div class="k">Service</div><div class="v">${esc(names.join(', '))}</div></div>
       <div class="spec"><div class="k">When</div><div class="v">${esc(b.date)} · ${esc(b.time)}</div></div>
       <div class="spec"><div class="k">Car</div><div class="v">${esc(b.car ? (b.car.label || b.car) : '—')}</div></div>
