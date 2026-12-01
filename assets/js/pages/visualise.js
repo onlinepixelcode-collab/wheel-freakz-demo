@@ -395,7 +395,7 @@
   async function ensure3d() {
     if (car3d) return car3d;
     if (!car3dLoading) car3dLoading = (async () => {
-      const { CarStage } = await import('../car3d.js?v=20261210');
+      const { CarStage } = await import('../car3d.js?v=20261212');
       const dark = document.documentElement.getAttribute('data-theme') !== 'light';
       car3d = await CarStage.create($('#car3d'), { paint: PAINT_SW[0][1], dark });
       $('#load3d').classList.add('is-done');
@@ -429,7 +429,8 @@
     const pool = ok5.length ? ok5 : w.sizes;
     const sz = pool.find(z => z.d === st.size) || pool.reduce((a, b) => Math.abs(b.d - st.size) < Math.abs(a.d - st.size) ? b : a);
     if (sz.d !== st.size) { st.size = sz.d; $('#size').value = sz.d; $('#sizeVal').textContent = sz.d + '"'; updatePrice(); }
-    const { pokeMm } = await car3d.setWheel(w, sz);
+    const odIn = st.car ? F.tyreDiameter(F.parseTyre(st.car.front.tyre)) / 25.4 : undefined;
+    const { pokeMm } = await car3d.setWheel(w, sz, { odIn });
     const cap = $('#vzCap3'), ok = st.car ? F.wheelSizeFit(sz, st.car).ok : false;
     const pos = pokeMm > 2 ? `${pokeMm} mm further out than factory` : pokeMm < -2 ? `${-pokeMm} mm further in than factory` : 'flush with factory';
     cap.hidden = false;

@@ -14,7 +14,8 @@ const HUBS = [
   { key: 'RL', x: 0.8108, z: -1.4426, side: 1 }, { key: 'RR', x: -0.8143, z: -1.4185, side: -1 },
 ];
 const HUB_Y = 0.3536, TYRE_OD_IN = (0.3496 * 2) / IN;          // 27.5" overall diameter on the model
-const OEM = { w: 9.5, et: 20 };                                 // M4 Competition front: 19x9.5J ET20 (reference for poke)
+const OEM = { w: 9.5, et: 20 };
+const M4_OD_IN = 675.1 / 25.4;                                  // factory 275/35 R19 overall diameter                                 // M4 Competition front: 19x9.5J ET20 (reference for poke)
 export const PAINTS = { 'Isle of Man Green': 0x0f3d2e, 'Sao Paulo Yellow': 0xe8b90c, 'Brooklyn Grey': 0x8a8f94, 'Alpine White': 0xeef0f2, 'Black Sapphire': 0x0c0d10, 'Freakz Red': 0xb80500, 'Portimao Blue': 0x1c4fa8 };
 
 export class CarStage {
@@ -116,8 +117,9 @@ export class CarStage {
   /* wheel: { render, ... } site wheel; size: { d, w, et } chosen size; caliper colour optional */
   async setWheel(wheel, size, opts = {}) {
     const my = ++this.token;
-    // low-profile tyre for this rim (thin wall); car settles onto the new overall diameter
-    const sidewall = Math.min(2.6, Math.max(2.0, (TYRE_OD_IN - size.d) / 2 * 0.75));
+    // tyre keeps the M4's factory overall diameter (275/35 R19 ≈ 26.6"), like a real plus/minus-size fitment
+    const target = opts.odIn || M4_OD_IN;
+    const sidewall = Math.max(1.8, (target - size.d) / 2);
     const odIn = size.d + 2 * sidewall; this.settle = (TYRE_OD_IN - odIn) / 2 * IN;
     const asm = await createWheel({ faceImage: wheel.render, size: size.d, width: size.w, sidewall, lugs: 5, caliper: opts.caliper || '#E10600', caliperText: 'FREAKZ', pedestal: false }, this.base);
     if (my !== this.token) return;
