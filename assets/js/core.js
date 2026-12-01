@@ -949,7 +949,7 @@
       <div class="field"><label for="${root.id || 'vp'}-make">Make</label><select class="select" id="${root.id || 'vp'}-make" data-vp="make"><option value="">Select make</option></select></div>
       <div class="field"><label for="${root.id || 'vp'}-model">Model</label><select class="select" id="${root.id || 'vp'}-model" data-vp="model" disabled><option value="">Select model</option></select></div>
       <div class="field"><label for="${root.id || 'vp'}-year">Year</label><select class="select" id="${root.id || 'vp'}-year" data-vp="year" disabled><option value="">Year</option></select></div>
-      <div class="field"><label for="${root.id || 'vp'}-var">Variant</label><select class="select" id="${root.id || 'vp'}-var" data-vp="var" disabled><option value="">Variant</option></select></div>`;
+      <div class="field"><label for="${root.id || 'vp'}-var">Variant / Engine</label><select class="select" id="${root.id || 'vp'}-var" data-vp="var" disabled><option value="">Variant / Engine</option></select></div>`;
     const mk = root.querySelector('[data-vp=make]'), md = root.querySelector('[data-vp=model]'), yr = root.querySelector('[data-vp=year]'), vr = root.querySelector('[data-vp=var]');
     const all = F.makes().slice().sort((a, b) => a.localeCompare(b));
     const pop = POPULAR.filter(p => all.includes(p));
@@ -962,12 +962,12 @@
       const car = F.makeCar(mk.value, md.value, +yr.value, gc, +vi || 0);
       if (car && onCar) onCar(car);
     };
-    mk.addEventListener('change', () => { fill(md, mk.value ? F.models(mk.value).slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [], 'Select model'); fill(yr, [], 'Year'); fill(vr, [], 'Variant'); if (mk.value) md.focus(); });
-    md.addEventListener('change', () => { fill(yr, md.value ? F.years(mk.value, md.value) : [], 'Year'); fill(vr, [], 'Variant'); if (md.value) yr.focus(); });
+    mk.addEventListener('change', () => { fill(md, mk.value ? F.models(mk.value).slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [], 'Select model'); fill(yr, [], 'Year'); fill(vr, [], 'Variant / Engine'); if (mk.value) md.focus(); });
+    md.addEventListener('change', () => { fill(yr, md.value ? F.years(mk.value, md.value) : [], 'Year'); fill(vr, [], 'Variant / Engine'); if (md.value) yr.focus(); });
     yr.addEventListener('change', () => {
       const gens = yr.value ? F.gensFor(mk.value, md.value, +yr.value) : [];
       const opts = []; gens.forEach(g => g.oem.forEach((o, i) => opts.push({ v: `${g.code}|${i}`, t: `${g.code} · ${o.name}` })));
-      fill(vr, opts, 'Variant'); if (opts.length) vr.value = opts[0].v; emitCar();
+      fill(vr, opts, 'Variant / Engine'); if (opts.length) vr.value = opts[0].v; emitCar();
     });
     vr.addEventListener('change', emitCar);
     const init = initial || garage.get();
@@ -976,7 +976,7 @@
       md.value = init.model; md.dispatchEvent(new Event('change'));
       yr.value = String(init.year);
       const gens = F.gensFor(init.make, init.model, init.year); const opts = []; gens.forEach(g => g.oem.forEach((o, i) => opts.push({ v: `${g.code}|${i}`, t: `${g.code} · ${o.name}` })));
-      fill(vr, opts, 'Variant'); vr.value = `${init.gen}|${init.variantIdx || 0}`;
+      fill(vr, opts, 'Variant / Engine'); vr.value = `${init.gen}|${init.variantIdx || 0}`;
     }
     return { make: mk, model: md, year: yr, variant: vr };
   }
