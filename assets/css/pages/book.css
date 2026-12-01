@@ -177,3 +177,24 @@
   .cal-day:disabled small, .cal-day.is-sel small { background: transparent; }
   .cal-day.is-sel small { background: #fff; }
 }
+
+/* fit badge on attached products */
+.bk-fit { display: inline-block; margin-top: 4px; font-size: .78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+.bk-fit.ok { background: rgba(22, 163, 74, .12); color: #15803d; }
+.bk-fit.no { background: var(--red-soft); color: var(--red-ink); }
+:root[data-theme="dark"] .bk-fit.ok { color: #4ade80; }
+/* confirmation page: reference on one line, full-width actions on phones */
+.bk-ref { white-space: nowrap; max-width: 100%; }
+.bk-ref svg { width: 18px; height: 18px; flex: none; }
+.bk-done p { text-wrap: balance; }
+@media (max-width: 560px) {
+  .bk-done-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .bk-done-actions > * { width: 100%; justify-content: center; }
+  .bk-ref { font-size: .95rem; padding: 10px 16px; }
+}
+
+/* "Confirm by" — two equal options, clear selected state */
+.bk-anim .seg[aria-label="Preferred contact"] { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 420px; }
+.bk-anim .seg[aria-label="Preferred contact"] button { min-height: 48px; font-size: .95rem; }
+.bk-anim .seg[aria-label="Preferred contact"] button[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
+.bk-anim .seg[aria-label="Preferred contact"] button[aria-pressed="true"][data-contact="whatsapp"] { background: #128C4A; color: #fff; }

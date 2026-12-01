@@ -185,10 +185,10 @@
       <div class="fc-body"><div><div class="fc-name">${esc(w.name)}</div><div class="fc-meta">${[...new Set(w.sizes.map(s => s.d))].join('" · ')}" · ${esc(w.colour)}</div></div><div class="price">${WF.money(WF.minPrice(w) * 4)}<div class="tiny muted" style="font-family:var(--f-body)">set of 4 · demo pricing</div></div></div>
     </a>`).join('');
 
-  /* ---------- 06 Build wall: two infinite rows of real builds ---------- */
+  /* ---------- 06 Portfolio: two infinite rows of real builds ---------- */
   const builds = D.builds.filter(b => b.sm);
   const half = Math.ceil(builds.length / 2);
-  const bwItem = b => `<li class="bw-item"><a href="build-wall.html#${esc(b.id)}"><img src="${esc(b.sm)}" alt="${esc(b.car)} on ${esc(b.wheel)} wheels at Wheel Freakz" loading="lazy" width="640" height="480" draggable="false"><span class="bw-cap"><strong>${esc(b.car)}</strong><span>${esc(b.wheel)}${b.size ? ' · ' + esc(b.size) : ''}</span></span></a></li>`;
+  const bwItem = b => `<li class="bw-item"><a href="portfolio.html#${esc(b.id)}"><img src="${esc(b.sm)}" alt="${esc(b.car)} on ${esc(b.wheel)} wheels at Wheel Freakz" loading="lazy" width="640" height="480" draggable="false"><span class="bw-cap"><strong>${esc(b.car)}</strong><span>${esc(b.wheel)}${b.size ? ' · ' + esc(b.size) : ''}</span></span></a></li>`;
   $('#bw-row-1').innerHTML = builds.slice(0, half).map(bwItem).join('');
   $('#bw-row-2').innerHTML = builds.slice(half).map(bwItem).join('');
   loopSlider($('#bw-loop-1'), { speed: 34 });

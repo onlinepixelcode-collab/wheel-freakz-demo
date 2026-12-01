@@ -80,7 +80,7 @@
   /* ---------- Wheels: brand catalogue (special order, made to your fitment) ---------- */
   const BS = (d, w, et, p) => ({ d, w, et, pcd: ['custom'], cb: 'custom', p });
   const brandWheels = [
-    { id: 'rotiform-grz', brand: 'Rotiform', name: 'GRZ', look: 'Mesh', style: 'mesh', finish: 'gloss-black', colour: 'Gloss black', build: 'Cast', sizes: [BS(19, 8.5, 45, 9500), BS(20, 9, 35, 10500)], desc: 'Rotiform’s modern mesh. Fitted on a VW stance build with Cobra springs on 20s — see the Build Wall.' },
+    { id: 'rotiform-grz', brand: 'Rotiform', name: 'GRZ', look: 'Mesh', style: 'mesh', finish: 'gloss-black', colour: 'Gloss black', build: 'Cast', sizes: [BS(19, 8.5, 45, 9500), BS(20, 9, 35, 10500)], desc: 'Rotiform’s modern mesh. Fitted on a VW stance build with Cobra springs on 20s — see the Portfolio.' },
     { id: 'rotiform-blq', brand: 'Rotiform', name: 'BLQ', look: 'Mesh', style: 'mesh-lm', finish: 'brushed-silver', colour: 'Silver', build: 'Cast', sizes: [BS(18, 8.5, 45, 8900), BS(19, 8.5, 45, 9800), BS(20, 9, 35, 10800)], desc: 'The block-mesh icon of the stance scene.' },
     { id: 'rotiform-las-r', brand: 'Rotiform', name: 'LAS-R', look: 'Concave', style: 'turbine', finish: 'gloss-black', colour: 'Gloss black', build: 'Cast', sizes: [BS(18, 8.5, 45, 8900), BS(19, 8.5, 45, 9800)], desc: 'Directional aero spokes inspired by vintage race wheels.' },
     { id: 'bbs-lm', brand: 'BBS', name: 'LM', look: 'Mesh', style: 'mesh-lm', finish: 'gold', lip: 'chrome', colour: 'Gold / diamond-cut lip', build: 'Multi-piece', sizes: [BS(18, 8.5, 35, 21500), BS(19, 9, 35, 24500), BS(19, 10, 35, 25500)], desc: 'The two-piece legend. Gold centre, diamond-cut lip.' },

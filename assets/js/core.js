@@ -430,14 +430,14 @@
     const makes = countBy(all, b => b.make || '').filter(([m]) => m).slice(0, 4).map(([m, n]) => `${esc(m)} ${n}`).join(' · ');
     return `<div class="mg2 mg2-builds">
       <div class="mg2-col" data-mi>
-        ${mgHead('The Build Wall')}
+        ${mgHead('Portfolio')}
         <ul class="mg-bigs">
-          ${mgBig('build-wall.html', 'All builds', `${all.length} real cars fitted in our bays`)}
-          ${looks.map(([l, n]) => mgBig(`wheels.html?look=${encodeURIComponent(l)}#results`, `Get the ${esc(l.toLowerCase())} look`, `${n} build${n === 1 ? '' : 's'} on the wall · shop ${esc(l.toLowerCase())} wheels`)).join('')}
+          ${mgBig('portfolio.html', 'All builds', `${all.length} real cars fitted in our bays`)}
+          ${looks.map(([l, n]) => mgBig(`wheels.html?look=${encodeURIComponent(l)}#results`, `Get the ${esc(l.toLowerCase())} look`, `${n} build${n === 1 ? '' : 's'} in our portfolio · shop ${esc(l.toLowerCase())} wheels`)).join('')}
         </ul>
-        ${makes ? `<p class="mg-also">On the wall: ${makes}</p>` : ''}
+        ${makes ? `<p class="mg-also">In our portfolio: ${makes}</p>` : ''}
       </div>
-      <ul class="mg-mosaic">${bs.map((b, i) => `<li data-mi class="${i === 0 ? 'is-lead' : ''}"><a href="${BASE}build-wall.html?b=${b.id}"><img src="${BASE}assets/img/builds/${b.img}${i === 0 ? '' : '-sm'}.jpg" alt="${esc(b.car)} on ${esc(b.wheel)}" loading="lazy" decoding="async"><span><strong>${esc(b.car)}</strong><em>${esc(b.wheel)}${b.size ? ' · ' + esc(b.size) : ''}</em></span></a></li>`).join('')}</ul>
+      <ul class="mg-mosaic">${bs.map((b, i) => `<li data-mi class="${i === 0 ? 'is-lead' : ''}"><a href="${BASE}portfolio.html?b=${b.id}"><img src="${BASE}assets/img/builds/${b.img}${i === 0 ? '' : '-sm'}.jpg" alt="${esc(b.car)} on ${esc(b.wheel)}" loading="lazy" decoding="async"><span><strong>${esc(b.car)}</strong><em>${esc(b.wheel)}${b.size ? ' · ' + esc(b.size) : ''}</em></span></a></li>`).join('')}</ul>
     </div>`;
   }
 
@@ -505,7 +505,7 @@
             </div>
             ${mSec('shop', 'Parts &amp; deals', NAV.shop.length, NAV.shop.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
             ${mSec('tools', 'Tools', NAV.tools.length, NAV.tools.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
-            ${mSec('builds', 'Build Wall', (D.builds || []).length, `<div class="m-shots">${bs.map(x => `<a href="${BASE}build-wall.html?b=${x.id}"><img src="${BASE}assets/img/builds/${x.img}-sm.jpg" alt="" loading="lazy" decoding="async"><span>${esc(x.car)}</span></a>`).join('')}</div>${mRow('build-wall.html', 'grid', 'See all builds', 'Real cars, fitted in our bays')}`)}
+            ${mSec('builds', 'Portfolio', (D.builds || []).length, `<div class="m-shots">${bs.map(x => `<a href="${BASE}portfolio.html?b=${x.id}"><img src="${BASE}assets/img/builds/${x.img}-sm.jpg" alt="" loading="lazy" decoding="async"><span>${esc(x.car)}</span></a>`).join('')}</div>${mRow('portfolio.html', 'grid', 'See all builds', 'Real cars, fitted in our bays')}`)}
             ${mSec('services', 'Services', (D.services || []).length, (D.services || []).map(s => mRow(`services.html#${s.id}`, s.icon, esc(s.name), `${durStr(s.mins)} · ${s.fromLabel ? esc(s.fromLabel) : 'from ' + money(s.from)}`)).join('') + mRow('services.html', 'service', 'All services', 'Step by step, with bay times'))}
             ${mSec('company', 'Company', 0, `<div class="m-links2"><a href="${BASE}about.html">About</a><a href="${BASE}contact.html">Contact & directions</a><a href="${BASE}faq.html">FAQ</a><a href="${BASE}garage.html">My Garage</a><a href="${BASE}quote.html">My quote <span class="m-count dot" data-count="quote"></span></a><a href="${BASE}login.html">Log in</a></div>`)}
             <div class="m-visit" data-mstag><a href="${b.mapsUrl}" target="_blank" rel="noopener">${icon('pin')} ${esc(b.address)}</a><span>${icon('clock')} ${hoursLine()}</span></div>
@@ -555,7 +555,7 @@
     /* brand.html is a Wheels or Tyres page depending on the brand's type */
     const brandType = here === 'brand.html' ? ((D.brands || []).find(x => x.slug === new URLSearchParams(location.search).get('b')) || {}).type : '';
     const TOOL_PAGES = ['visualise.html', 'build.html', 'fitment-guide.html', 'compare.html', 'cars.html', 'car.html', 'quote.html'];
-    const grpCur = id => ({ wheels: ['wheels.html', 'wheel.html'].includes(here) || brandType === 'wheel', tyres: ['tyres.html', 'tyre.html'].includes(here) || brandType === 'tyre', tools: TOOL_PAGES.includes(here), builds: here === 'build-wall.html', services: here === 'services.html' })[id] ? ' is-current' : '';
+    const grpCur = id => ({ wheels: ['wheels.html', 'wheel.html'].includes(here) || brandType === 'wheel', tyres: ['tyres.html', 'tyre.html'].includes(here) || brandType === 'tyre', tools: TOOL_PAGES.includes(here), builds: here === 'portfolio.html', services: here === 'services.html' })[id] ? ' is-current' : '';
     el.outerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header ${el.dataset.solid ? 'is-solid' : ''}" id="site-header">
@@ -565,7 +565,7 @@
           <div class="has-menu${grpCur('wheels')}" data-menu="wheels">${split('wheels', 'Wheels', 'wheels.html')}${panel('wheels', 'Wheels')}</div>
           <div class="has-menu${grpCur('tyres')}" data-menu="tyres">${split('tyres', 'Tyres', 'tyres.html')}${panel('tyres', 'Tyres')}</div>
           <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Tools')}${panel('tools', 'Tools')}</div>
-          <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Build Wall', 'build-wall.html')}${panel('builds', 'Build Wall')}</div>
+          <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Portfolio', 'portfolio.html')}${panel('builds', 'Portfolio')}</div>
           <div class="has-menu${grpCur('services')}" data-menu="services">${split('services', 'Services', 'services.html')}${panel('services', 'Services')}</div>
           <a href="${BASE}about.html" ${isCur('about.html')}>About</a>
           <a href="${BASE}contact.html" ${isCur('contact.html')}>Contact</a>
@@ -786,7 +786,7 @@
       ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('promotions.html', 'Promotions'), A('brands.html', 'Brands A–Z'), A('accessories.html', 'Accessories')]],
       ['Tools', [A('wheels.html#finder', 'Find my fitment'), A('visualise.html', 'Visualise on my car'), A('build.html', 'Build your set'), A('fitment-guide.html', 'Fitment guide'), A('compare.html', 'Compare'), A('cars.html', 'Shop by car'), `<li><a href="#ai" data-open-ai>Ask Freakz</a></li>`]],
       ['Services', [A('services.html', 'All services'), A('suspension.html', 'Suspension &amp; lowering'), A('brakes.html', 'Brakes'), A('book.html', 'Book a fitment')]],
-      ['Company', [A('about.html', 'About us'), A('build-wall.html', 'Build Wall'), A('contact.html', 'Contact'), A('garage.html', 'My Garage')]],
+      ['Company', [A('about.html', 'About us'), A('portfolio.html', 'Portfolio'), A('contact.html', 'Contact'), A('garage.html', 'My Garage')]],
       ['Help', [A('faq.html', 'FAQ'), A('warranty.html', 'Warranty &amp; returns'), A('terms.html', 'Terms'), A('privacy.html', 'Privacy (POPIA)')]],
     ];
     // today in Johannesburg, for the hours table
@@ -1141,7 +1141,7 @@
   /* ---------- Search (desktop overlay + mobile side-menu share one engine) ---------- */
   const PAGES = [
     ['Wheels', 'wheels.html', 'wheel'], ['Tyres', 'tyres.html', 'tyre'], ['Book a fitment', 'book.html', 'calendar'], ['Visualise On My Car', 'visualise.html', 'camera'],
-    ['Build Your Set (3D)', 'build.html', 'wheel'], ['Fitment Guide — PCD, offset, tyre sizes', 'fitment-guide.html', 'ruler'], ['The Build Wall', 'build-wall.html', 'grid'],
+    ['Build Your Set (3D)', 'build.html', 'wheel'], ['Fitment Guide — PCD, offset, tyre sizes', 'fitment-guide.html', 'ruler'], ['Portfolio', 'portfolio.html', 'grid'],
     ['Services', 'services.html', 'service'], ['Suspension — springs & coilovers', 'suspension.html', 'spring'], ['Brakes — big brake kits', 'brakes.html', 'brake'],
     ['Spacers & accessories', 'accessories.html', 'spacer'], ['Wheel & tyre packages', 'packages.html', 'package'], ['Deals', 'deals.html', 'bolt'], ['Promotions — was/now prices', 'promotions.html', 'tag'], ['Brands', 'brands.html', 'tag'],
     ['About — since 2001', 'about.html', 'info'], ['Contact & directions', 'contact.html', 'pin'], ['FAQ', 'faq.html', 'info'], ['My Garage', 'garage.html', 'car'], ['Get a quote', 'quote.html', 'tag'],

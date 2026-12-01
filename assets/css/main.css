@@ -293,7 +293,7 @@ main.no-pad { padding-top: 0; }
 
 /* ---------- Premium wheel card (.wc) — studio-first, quote-only ---------- */
 .p-card .wc-demo { display: block; margin-top: 3px; font-family: var(--f-body); font-weight: 600; font-size: .68rem; letter-spacing: 0; color: var(--text-3); line-height: 1.3; }
-.wc { border-radius: var(--r-xl); content-visibility: auto; contain-intrinsic-size: auto 560px; }
+.wc { border-radius: var(--r-xl); }
 .wc:hover { transform: translateY(-6px); }
 .wc .wc-media { aspect-ratio: 1 / 1; }
 .wc .studio img { width: 75%; bottom: 20.5%; }
@@ -1817,3 +1817,7 @@ html { overflow-x: clip; }
   .finder .sw-actions .rft-seg .rft-lbl { display: none; }
   .finder .sw-actions .rft-seg label span { white-space: nowrap; font-size: .86rem; padding: 0 4px; }
 }
+
+/* segmented controls: icons sized, content centred */
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.seg button svg { width: 18px; height: 18px; flex: none; }

@@ -40,8 +40,18 @@
     if (t) { const size = q.get('size') || (S.car && S.car.front.tyre) || '225/40 R18'; const key = `tyre:${t.id}:${size}`; if (!pool.find(p => p.key === key)) pool.unshift({ key, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${size}`, price: F.tyrePrice(t, size), qty: 4, img: `assets/img/renders/tyre-${t.id}.png`, src: 'Selected' }); S.services.add('tyre-fitment'); }
   }
   pool.forEach(p => { if (p.type === 'wheel' && !p.order) { const w = D.allWheels.find(x => x.id === p.id); if (w && w.range === 'order') p.order = true; } });
+  const fitOf = p => {
+    if (p.type !== 'wheel' || !S.car) return null;
+    const w = D.allWheels.find(x => x.id === p.id); if (!w) return null;
+    const m = String(p.name || '').match(/(\d{2})\s*[×x]\s*(\d+(?:\.\d)?)J\s*ET\s*(-?\d+)/i);
+    const sz = m && w.sizes.find(z => z.d === +m[1] && z.w === +m[2] && z.et === +m[3]);
+    if (sz) { const r = F.wheelSizeFit(sz, S.car); return { ok: r.ok, why: r.ok ? '' : ((r.reasons || []).find(x => !x.ok) || {}).t || 'Not a fit for this car' }; }
+    const r = F.wheelFits(w, S.car); return { ok: r.status === 'fits', why: r.reason || '' };
+  };
+  pool.forEach(p => { p.fit = fitOf(p); });
   S.products = pool.filter(p => p.src === 'Selected').map(p => p.key);
-  if (!S.products.length && pool.length && !S.own) S.products = pool.map(p => p.key);
+  // only pre-select items that fit the booked car (never a wheel that doesn't fit)
+  if (!S.products.length && pool.length && !S.own) S.products = pool.filter(p => !p.fit || p.fit.ok).map(p => p.key);
 
   /* ---------- computations ---------- */
   const selServices = () => D.services.filter(s => S.services.has(s.id));
@@ -119,7 +129,7 @@
     3: () => `
       <h2 class="bk-step-title">Products & extras</h2>
       <p class="bk-step-sub">Attach what you’ve picked on the site, or bring your own.</p>
-      ${pool.length ? pool.map(p => `<label class="bk-prod"><img src="${esc(p.img || 'assets/brand/mark.png')}" alt="" onerror="this.src='assets/brand/mark.png'"><span><strong>${esc(p.name)}</strong><span class="small muted">${esc(p.src)} · ${p.qty > 1 ? p.qty + ' × ' + money(p.price) : money(p.price)}${p.order ? ' · special order' : ''}</span></span><input type="checkbox" data-prod="${esc(p.key)}" ${S.products.includes(p.key) && !S.own ? 'checked' : ''} ${S.own ? 'disabled' : ''} aria-label="Attach ${esc(p.name)}"></label>`).join('')
+      ${pool.length ? pool.map(p => `<label class="bk-prod"><img src="${esc(p.img || 'assets/brand/mark.png')}" alt="" onerror="this.src='assets/brand/mark.png'"><span><strong>${esc(p.name)}</strong><span class="small muted">${esc(p.src)} · ${p.qty > 1 ? p.qty + ' × ' + money(p.price) : money(p.price)}${p.order ? ' · special order' : ''}</span>${p.fit ? (p.fit.ok ? `<span class="bk-fit ok">✓ Fits your ${esc(S.car.short || S.car.model || 'car')}</span>` : `<span class="bk-fit no">✕ Doesn’t fit your ${esc(S.car.short || S.car.model || 'car')}${p.fit.why ? ' — ' + esc(p.fit.why) : ''}</span>`) : ''}</span><input type="checkbox" data-prod="${esc(p.key)}" ${S.products.includes(p.key) && !S.own ? 'checked' : ''} ${S.own ? 'disabled' : ''} aria-label="Attach ${esc(p.name)}"></label>`).join('')
         : `<div class="empty" style="padding:26px"><p class="mb-2" style="color:var(--text)">Nothing in your quote yet.</p><div class="flex flex-wrap" style="justify-content:center"><a class="btn btn-ghost btn-sm" href="wheels.html">Browse wheels</a><a class="btn btn-ghost btn-sm" href="tyres.html">Browse tyres</a></div></div>`}
       <label class="bk-own"><input type="checkbox" id="bk-own" ${S.own ? 'checked' : ''}><span><strong style="color:var(--text)">I’m bringing my own</strong><br><span class="small">We’ll inspect your wheels or tyres for damage and fitment before we fit.</span></span></label>
       <div class="label mt-3">Extras</div>
@@ -151,7 +161,7 @@
         <div class="row"><span class="k">When</span><span class="v">${WF.fmtDate(d)} · ${S.time} · Bay ${S.bay}<br><span class="muted">About ${fmtMins(mins())}</span></span><button data-goto2="4">Edit</button></div>
         <div class="row"><span class="k">You</span><span class="v">${esc(S.name)}<br><span class="muted">${esc(S.phone)} · ${esc(S.email)} · by ${S.contact === 'whatsapp' ? 'WhatsApp' : 'email'}</span></span><button data-goto2="5">Edit</button></div>
       </div>
-      ${needsDeposit() ? `<div class="bk-deposit"><div><strong style="color:var(--text)">Special-order wheels need a 20% deposit</strong><div class="small">About ${money(depositAmt())} (demo pricing). The team confirms it on your written quote and arranges payment with you — nothing is paid on the website.</div></div><label class="switch"><input type="checkbox" id="bk-dep" ${S.deposit ? 'checked' : ''} aria-label="I understand a deposit applies"><span></span></label></div>` : ''}
+      ${needsDeposit() ? `<div class="bk-deposit"><div><strong style="color:var(--text)">Special-order wheels need a 20% deposit</strong><div class="small">About ${money(depositAmt())} (demo pricing). The team confirms it on your written quote and arranges payment with you — nothing is paid on the website.</div></div></div>` : ''}
       <p class="small mt-3 mb-0">By confirming you agree to our <a class="text-link" href="terms.html">terms</a>. We handle your details under our <a class="text-link" href="privacy.html">POPIA privacy notice</a>.</p>`;
     },
   };
@@ -273,7 +283,7 @@
     else if (selProducts().length) rows.push(`<div class="bk-sum-row"><span class="k">Products</span>${selProducts().map(p => `<span class="v">${esc(p.name)}${p.qty > 1 ? ' ×' + p.qty : ''}</span><span class="p">${money(p.price * (p.qty || 1))}</span>`).join('')}</div>`);
     if (selExtras().length) rows.push(`<div class="bk-sum-row"><span class="k">Extras</span>${selExtras().map(e => `<span class="v">${esc(e.name)}</span><span class="p">${money(e.price)}</span>`).join('')}</div>`);
     if (S.date) rows.push(`<div class="bk-sum-row"><span class="k">When</span><span class="v">${WF.fmtDate(new Date(S.date + 'T00:00'))}${S.time ? ' · ' + S.time : ''}${S.bay ? ' · Bay ' + S.bay : ''}</span></div>`);
-    if (S.deposit && needsDeposit()) rows.push(`<div class="bk-sum-row"><span class="k">Deposit</span><span class="v">20% special order · arranged by the team</span><span class="p">${money(depositAmt())}</span></div>`);
+    if (needsDeposit()) rows.push(`<div class="bk-sum-row"><span class="k">Deposit</span><span class="v">20% special order · arranged by the team</span><span class="p">${money(depositAmt())}</span></div>`);
     $('#bk-summary').innerHTML = rows.join('');
     const t = money(total()), mm = fmtMins(mins());
     animateNum($('#bk-total'), total());
@@ -292,7 +302,7 @@
     const bk = {
       ref, car: S.car, services: selServices().map(s => s.id), serviceNames: selServices().map(s => s.name), products: S.own ? ['Bringing my own'] : selProducts().map(p => p.name), extras: selExtras().map(e => e.name),
       date: S.date, time: S.time, bay: S.bay, mins: mins(), name: S.name.trim(), phone: S.phone.trim(), email: S.email.trim(), notes: S.notes.trim(), contact: S.contact,
-      deposit: S.deposit && needsDeposit() ? depositAmt() : 0, total: total(), status: 'Confirmed', source: 'book', created: new Date().toISOString(),
+      deposit: needsDeposit() ? depositAmt() : 0, total: total(), status: 'Confirmed', source: 'book', created: new Date().toISOString(),
     };
     const all = WF.store.get('bookings', []); all.unshift(bk); WF.store.set('bookings', all);
     WF.store.set('bookingDraft', {});

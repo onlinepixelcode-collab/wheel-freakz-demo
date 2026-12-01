@@ -70,7 +70,7 @@
 
   // builds
   if (builds.length && b.type === 'wheel') {
-    $('#bd-builds').innerHTML = builds.map(x => `<a class="ratio r-4x3" href="build-wall.html?b=${x.id}" data-tilt="6" style="display:block"><img src="${x.sm}" alt="${esc(x.car)} fitted at Wheel Freakz" loading="lazy"><span style="position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-family:var(--f-display);text-transform:uppercase;font-size:.95rem">${esc(x.car)}<br><span style="font-family:var(--f-body);text-transform:none;font-size:.8rem;color:#ddd;font-weight:600">${esc(x.wheel)}</span></span></a>`).join('');
+    $('#bd-builds').innerHTML = builds.map(x => `<a class="ratio r-4x3" href="portfolio.html?b=${x.id}" data-tilt="6" style="display:block"><img src="${x.sm}" alt="${esc(x.car)} fitted at Wheel Freakz" loading="lazy"><span style="position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-family:var(--f-display);text-transform:uppercase;font-size:.95rem">${esc(x.car)}<br><span style="font-family:var(--f-body);text-transform:none;font-size:.8rem;color:#ddd;font-weight:600">${esc(x.wheel)}</span></span></a>`).join('');
   } else $('#bd-builds-sec').remove();
 
   const same = x => x.type === b.type || (['suspension', 'tuning'].includes(x.type) && ['suspension', 'tuning'].includes(b.type));
