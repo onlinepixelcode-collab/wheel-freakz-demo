@@ -985,20 +985,17 @@
   function carSpecHTML(car, { plus = true } = {}) {
     if (!car) return '';
     const F = window.WFFit;
-    const tyreLine = car.staggered ? `F ${car.front.tyre}<br>R ${car.rear.tyre}` : car.front.tyre;
-    const wheelLine = car.staggered ? `F ${car.front.w}J×${car.front.d} ET${car.front.et}<br>R ${car.rear.w}J×${car.rear.d} ET${car.rear.et}` : `${car.front.w}J×${car.front.d} ET${car.front.et}`;
+    const st = car.staggered;
+    const tyreLine = st ? `<span class="ss-fr"><i>F</i>${car.front.tyre}</span><span class="ss-fr"><i>R</i>${car.rear.tyre}</span>` : car.front.tyre;
+    const wheelLine = st ? `<span class="ss-fr"><i>F</i>${car.front.w}J × ${car.front.d}" ET${car.front.et}</span><span class="ss-fr"><i>R</i>${car.rear.w}J × ${car.rear.d}" ET${car.rear.et}</span>` : `${car.front.w}J × ${car.front.d}" ET${car.front.et}`;
     const ps = plus && F ? F.plusSizes(car.front.tyre) : [];
-    return `<div class="spec-grid">
-      <div class="spec"><div class="k">OEM tyres</div><div class="v">${tyreLine}</div></div>
-      <div class="spec"><div class="k">OEM wheels</div><div class="v">${wheelLine}</div></div>
-      <div class="spec"><div class="k">PCD</div><div class="v">${car.pcd}</div></div>
-      <div class="spec"><div class="k">Centre bore</div><div class="v">${car.cb} mm</div></div>
-      <div class="spec"><div class="k">Offset range</div><div class="v">ET${car.et[0]}–${car.et[1]}</div></div>
-      <div class="spec"><div class="k">Thread</div><div class="v">${car.thread} ${car.fastener}</div></div>
-      <div class="spec"><div class="k">Setup</div><div class="v">${car.staggered ? 'Staggered' : 'Square'}</div></div>
-      <div class="spec"><div class="k">Wheel sizes</div><div class="v">${car.dia[0]}–${car.dia[1]}" · ${car.w[0]}–${car.w[1]}J</div></div>
-      ${ps.map(p => `<div class="spec"><div class="k">Plus ${p.step}</div><div class="v">${p.str}<br><span class="muted">${p.diff > 0 ? '+' : ''}${p.diff}% diameter</span></div></div>`).join('')}
-    </div>${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
+    const row = (k, v) => `<div class="ss-row"><dt>${k}</dt><dd>${v}</dd></div>`;
+    const group = (t, rows) => `<div class="ss-group"><div class="ss-title">${t}</div><dl>${rows.join('')}</dl></div>`;
+    return `<div class="spec-sheet"><div class="ss-groups">
+      ${group('Factory fitment', [row('Tyres', tyreLine), row('Wheels', wheelLine), row('Setup', st ? 'Staggered' : 'Square')])}
+      ${group('Hub &amp; fixings', [row('PCD', car.pcd), row('Centre bore', `${car.cb} mm`), row('Thread', `${car.thread} ${car.fastener}`)])}
+      ${group('Upgrade range', [row('Diameter', `${car.dia[0]}–${car.dia[1]}"`), row('Width', `${car.w[0]}–${car.w[1]}J`), row('Offset', `ET${car.et[0]}–${car.et[1]}`)])}
+    </div>${ps.length ? `<div class="ss-plus"><span class="ss-plus-k">Plus sizes${st ? ' (front)' : ''}</span>${ps.map(p => `<span class="ss-chip" title="Overall diameter ${p.diff > 0 ? '+' : ''}${p.diff}% vs factory"><b>${p.step}</b>${p.str}<em>${p.diff > 0 ? '+' : ''}${p.diff}%</em></span>`).join('')}<span class="ss-plus-note">Same rolling diameter as factory</span></div>` : ''}</div>${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
   }
 
   /* ---------- Garage modal ---------- */

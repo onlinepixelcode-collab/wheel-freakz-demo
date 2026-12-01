@@ -115,10 +115,10 @@
       const tyreBtn = !readable
         ? `<a class="btn btn-dark" href="${BASE()}quote.html">Quote ${esc(sizeTxt)} tyres</a>`
         : `<a class="btn btn-dark" href="${BASE()}tyres.html?size=${encodeURIComponent(tsz[0].str)}${tsz[1] ? '&rear=' + encodeURIComponent(tsz[1].str) : ''}${rf ? '&rft=1' : ''}">${nt ? `${plural(nt, rf ? 'run-flat tyre' : 'tyre', rf ? 'run-flat tyres' : 'tyres')} in ${esc(sizeTxt)}` : `Tyres in ${esc(sizeTxt)} (to order)`}</a>`;
-      res.innerHTML = `<div class="flex between flex-wrap mb-2"><div><div class="wall" style="color:var(--red-ink)">Your car</div><div class="h4">${esc(car.label)} <span class="muted" style="font-weight:600">· ${esc(car.gen)} · ${esc(car.variant)}</span></div></div><span class="badge">${W().icon('check')} Saved to Garage</span></div>
+      res.innerHTML = `<div class="fit-head"><div><div class="wall" style="color:var(--red-ink)">Your car</div><div class="h4">${esc(car.label)} <span class="muted" style="font-weight:600">· ${esc(car.gen)} · ${esc(car.variant)}</span></div></div><span class="badge">${W().icon('check')} Saved to Garage</span></div>
         ${W().carSpecHTML(car)}
-        <p class="f-sum f-sum--left">Showing only parts that fit: <b>${esc(car.pcd)}</b> · bore <b>${esc(car.cb)} mm</b> · <b>${esc(car.thread)}</b> · ${car.dia[0]}–${car.dia[1]}" · ET${car.et[0]}–${car.et[1]}${car.staggered ? ' · staggered front/rear' : ''}${/run-?flat/i.test(car.notes || '') ? ' · <b>factory run-flats</b> (no spare wheel)' : ''}.</p>
-        <div class="flex flex-wrap mt-2">
+        <div class="fit-line"><span class="fit-k">${W().icon('check')} Filtered to fit</span><span class="fit-tag">${esc(car.pcd)}</span><span class="fit-tag">Bore ${esc(car.cb)} mm</span><span class="fit-tag">${esc(car.thread)}</span><span class="fit-tag">${car.dia[0]}–${car.dia[1]}"</span><span class="fit-tag">ET${car.et[0]}–${car.et[1]}</span>${car.staggered ? '<span class="fit-tag">Staggered F/R</span>' : ''}${/run-?flat/i.test(car.notes || '') ? '<span class="fit-tag fit-tag--warn">Factory run-flats · no spare</span>' : ''}</div>
+        <div class="fit-acts">
           <a class="btn btn-primary" href="${BASE()}wheels.html">${n ? `${plural(n, 'wheel', 'wheels')} that fit` : 'Wheels for this car (to order)'}</a>
           ${tyreBtn}
           <a class="btn btn-ghost" href="${carLink(car)}">Full fitment page</a>
