@@ -1,3 +1,5 @@
+/* the homepage always opens at the top on the banner (browsers otherwise restore the old scroll position) */
+if (!location.hash) { const top = () => { try { history.scrollRestoration = 'manual'; window.ScrollTrigger && ScrollTrigger.clearScrollMemory('manual'); } catch (e) {} window.scrollTo(0, 0); window.WF && WF.lenis && WF.lenis.scrollTo(0, { immediate: true, force: true }); }; top(); addEventListener('load', () => { top(); setTimeout(top, 60); setTimeout(top, 400); }); addEventListener('pageshow', e => { if (e.persisted) top(); }); }
 /* HOME — page interactions (classic script, runs before core boot) */
 (function () {
   const D = window.WF_DATA, WF = window.WF, $ = s => document.querySelector(s), esc = WF.esc;
