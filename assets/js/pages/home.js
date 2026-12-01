@@ -318,7 +318,7 @@ if (!location.hash) { const top = () => { try { history.scrollRestoration = 'man
   const C = L.map(t => VT.counts(t));
 
   tabsEl.innerHTML = L.map((t, i) => `<button type="button" class="vt-tab" role="tab" id="vt-tab-${t.id}" aria-controls="vt-panel" aria-selected="false" tabindex="-1" data-i="${i}">
-    <span class="vt-ico" aria-hidden="true" style="${((u) => `-webkit-mask-image:url(${u});mask-image:url(${u})`)(`assets/img/vt/${t.id === 'commercial' ? 'van' : t.id}.svg`)}"></span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span></button>`).join('');
+    <span class="vt-ico" aria-hidden="true" style="${((u) => `-webkit-mask-image:url(${u});mask-image:url(${u})`)(`assets/img/vt/${t.id === 'commercial' ? 'van' : t.id}.svg?v=2`)}"></span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span></button>`).join('');
   const tabs = [...tabsEl.children];
   const art = document.createElement('div'); art.className = 'vt-art'; photo.prepend(art);
   const load = () => {};
