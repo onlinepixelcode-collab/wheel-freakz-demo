@@ -1933,3 +1933,5 @@ html { overflow-x: clip; }
 .main-nav > a.nav-hot:hover span { animation: none; background: none; -webkit-text-fill-color: #fff; }
 .main-nav > a, .main-nav .nav-top, .main-nav .nav-chev { transition: background-color .2s var(--ease), color .2s var(--ease); }
 @media (min-width: 1181px) { .site-header .main-nav > a, .site-header .main-nav .nav-top, .site-header .main-nav .nav-chev { height: 38px; } }
+/* two-row header always has a solid glass background so the menu row never overlaps page content */
+@media (min-width: 1181px) { .site-header { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom-color: var(--glass-line); } }

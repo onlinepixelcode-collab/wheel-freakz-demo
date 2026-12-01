@@ -976,8 +976,8 @@
       const car = F.makeCar(mk.value, md.value, +yr.value, gc, +vi || 0);
       if (car && onCar) onCar(car);
     };
-    mk.addEventListener('change', () => { fill(md, mk.value ? F.models(mk.value).slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [], 'Select model'); fill(yr, [], 'Year'); fill(vr, [], 'Variant / Engine'); if (mk.value) md.focus(); });
-    md.addEventListener('change', () => { fill(yr, md.value ? F.years(mk.value, md.value) : [], 'Year'); fill(vr, [], 'Variant / Engine'); if (md.value) yr.focus(); });
+    mk.addEventListener('change', e => { fill(md, mk.value ? F.models(mk.value).slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [], 'Select model'); fill(yr, [], 'Year'); fill(vr, [], 'Variant / Engine'); if (mk.value && e.isTrusted) md.focus({ preventScroll: true }); });
+    md.addEventListener('change', e => { fill(yr, md.value ? F.years(mk.value, md.value) : [], 'Year'); fill(vr, [], 'Variant / Engine'); if (md.value && e.isTrusted) yr.focus({ preventScroll: true }); });
     yr.addEventListener('change', () => {
       const gens = yr.value ? F.gensFor(mk.value, md.value, +yr.value) : [];
       const opts = []; gens.forEach(g => g.oem.forEach((o, i) => opts.push({ v: `${g.code}|${i}`, t: `${g.code} · ${o.name}` })));
