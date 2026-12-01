@@ -208,6 +208,7 @@
     tools: [
       ['wheels.html#finder', 'fitment', 'Find My Fitment', 'Search by vehicle, size, specs or brand'],
       ['visualise.html', 'camera', 'Visualise On My Car', 'Try rims on a photo of your own car'],
+      ['brands.html', 'tag', 'Brands We Stock', 'Wheel, tyre & suspension brands with logos'],
       ['build.html', 'wheel', 'Build Your Set', '3D configurator: spin, colour, size'],
       ['fitment-guide.html', 'ruler', 'Fitment Guide', 'PCD, offset and tyre sizes decoded'],
       ['compare.html', 'compare', 'Compare', 'Up to 4 wheels or tyres side by side'],

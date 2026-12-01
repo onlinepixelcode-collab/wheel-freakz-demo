@@ -465,3 +465,11 @@
   .vt-info-in > *, .vt-info-in > .vt-specs, .vt-info-in > .vt-exact, .vt-info-in > .vt-note { grid-column: 1; grid-row: auto; }
   .vt-info-in > .vt-exact { margin-top: 14px; }
 }
+
+/* ---- body-type icons: solid premium silhouettes (one colour, follows text colour) ---- */
+.vt-ico { width: 112px; height: 48px; background: currentColor; color: var(--text); -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transition: color .3s, transform .4s var(--ease); }
+.vt-ico svg { display: none; }
+.vt-tab:hover .vt-ico { color: var(--text); transform: translateX(2px); }
+.vt-tab.is-on .vt-ico { color: #fff; }
+[data-theme="dark"] .vt-tab.is-on .vt-ico { color: var(--ink); }
+@media (max-width: 900px) { .vt-ico { width: 64px; height: 30px; } }
