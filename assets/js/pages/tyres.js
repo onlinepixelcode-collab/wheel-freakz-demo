@@ -195,7 +195,7 @@
   const vtBox = document.createElement('div'); vtBox.className = 'active-filters'; document.querySelector('#results .res-head').after(vtBox);
   function renderVt() {
     vtBox.hidden = !vt;
-    vtBox.innerHTML = vt ? `<button class="chip" data-vt-off aria-label="Remove vehicle type ${esc(vt.label)}">Vehicle type: ${esc(vt.label)} ${icon('x')}</button><span class="small muted" style="align-self:center">${esc(vt.tyreText)} · typical size ${esc(vt.size)}</span>` : '';
+    vtBox.innerHTML = vt ? `<button class="chip" data-vt-off aria-label="Remove vehicle body ${esc(vt.label)}">Vehicle body: ${esc(vt.label)} ${icon('x')}</button><span class="small muted" style="align-self:center">${esc(vt.tyreText)} · typical size ${esc(vt.size)}</span>` : '';
   }
   vtBox.addEventListener('click', e => { if (!e.target.closest('[data-vt-off]')) return; vt = null; S.type.clear(); pushUrl(); update(); });
   function update() { renderFilters(); renderGrid(); renderVt(); }

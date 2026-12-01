@@ -98,7 +98,7 @@
       <div class="f-sheet-head"><span class="h4">Filters</span><button class="icon-btn" data-close-filters aria-label="Close filters">${icon('x')}</button></div>
       <div class="f-group">${car ? `<label class="toggle"><span>Fits my ${esc(car.short)} only</span><input type="checkbox" id="fits" ${S.fits ? 'checked' : ''}></label><p class="tiny muted mt-1 mb-0">${esc(car.pcd)} · CB ${car.cb} · ET${car.et[0]}–${car.et[1]} · ${car.dia[0]}–${car.dia[1]}"</p>` : `<button class="toggle" style="width:100%" data-open-garage><span>Add your car to filter by fit</span>${icon('car')}</button>`}</div>
       <div class="f-group"><div class="label"><span>Set price (max)</span><output id="price-out">${S.price ? WF.money(S.price) : 'Any'}</output></div><input class="range" type="range" id="price" min="6000" max="${Math.ceil(maxSet / 1000) * 1000}" step="500" value="${S.price || Math.ceil(maxSet / 1000) * 1000}" aria-label="Maximum set price"></div>
-      ${VT ? `<div class="f-group"><div class="label"><span>By vehicle type</span>${S.vt ? '<button class="text-link tiny" data-vt="">Clear</button>' : ''}</div><div class="f-chips">${VT.list.map(t => { const n = ALL.filter(w => pass(w, 'vt') && VT.wheelOK(t, w)).length, on = S.vt === t.id; return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-vt="${t.id}" ${!n && !on ? 'disabled style="opacity:.4"' : ''}>${esc(t.label)} <span class="count">${n}</span></button>`; }).join('')}</div></div>` : ''}
+      ${VT ? `<div class="f-group"><div class="label"><span>By vehicle body</span>${S.vt ? '<button class="text-link tiny" data-vt="">Clear</button>' : ''}</div><div class="f-chips">${VT.list.map(t => { const n = ALL.filter(w => pass(w, 'vt') && VT.wheelOK(t, w)).length, on = S.vt === t.id; return `<button class="chip ${on ? 'is-active' : ''}" aria-pressed="${on}" data-vt="${t.id}" ${!n && !on ? 'disabled style="opacity:.4"' : ''}>${esc(t.label)} <span class="count">${n}</span></button>`; }).join('')}</div></div>` : ''}
       ${GROUPS.map(chipGroup).join('')}
       <div class="f-group"><div class="label"><span>Bolt pattern (PCD)</span></div><select class="select" id="f-pcd"><option value="">Any PCD</option>${['4x100', '4x108', '4x114.3', '5x100', '5x112', '5x114.3', '5x120', '5x130', '6x139.7'].map(p => `<option ${S.pcd === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
       <div class="f-group"><div class="label"><span>Offset (ET)</span></div><select class="select" id="f-et"><option value="">Any offset</option>${['15–25', '26–35', '36–45', '46–55'].map(p => `<option ${S.et === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
@@ -174,7 +174,7 @@
   }
   function renderActive() {
     const chips = [];
-    if (S.vt) chips.push(['vt', S.vt, 'Vehicle type: ' + VT.byId(S.vt).label]);
+    if (S.vt) chips.push(['vt', S.vt, 'Vehicle body: ' + VT.byId(S.vt).label]);
     ['brand', 'look', 'colour', 'build'].forEach(k => S[k].forEach(v => chips.push([k, v, v])));
     S.d.forEach(v => chips.push(['d', v, v + '"'])); S.w.forEach(v => chips.push(['w', v, v + 'J']));
     if (S.pcd) chips.push(['pcd', S.pcd, S.pcd]); if (S.et) chips.push(['et', S.et, 'ET ' + S.et]); if (S.cb) chips.push(['cb', S.cb, 'CB ' + S.cb]);
