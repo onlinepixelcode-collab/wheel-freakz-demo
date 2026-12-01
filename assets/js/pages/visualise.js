@@ -444,6 +444,7 @@
   try { const p = sessionStorage.getItem('wf_vis_photo'); if (p) { sessionStorage.removeItem('wf_vis_photo'); loadFromURL(p); } } catch (e) { }
   if (navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then(ok => { if (ok) $('#xrNote').hidden = false; }).catch(() => { });
   const q = new URLSearchParams(location.search);
+  if (q.get('mode') === '3d') setMode('3d');
   if (q.get('sample')) { const s = SAMPLES.find(x => x.id === q.get('sample')); if (s) useSample(s); }
   if (q.get('wheel')) { const w = D.wheels.find(x => x.id === q.get('wheel') && x.real); if (w) { const wait = setInterval(() => { if (st.photo && st.car) { clearInterval(wait); if (st.list.find(x => x.w.id === w.id)) pickWheel(w); } }, 300); setTimeout(() => clearInterval(wait), 20000); } }
 })();
