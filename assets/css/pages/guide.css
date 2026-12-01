@@ -152,7 +152,7 @@
 .wd .wd-mark { font-weight: 700; fill: var(--wd-mark); stroke: none; letter-spacing: 0; }
 .wd .wd-mark-sep { fill: #7d828b; }
 .wd .wd-mark-sm { font-size: 17px; }
-.wd .wd-mark-hot { fill: #FF1F1A; }
+.wd .wd-mark-hot { fill: var(--red); }
 .wd .wd-dot { font-size: 10.5px; fill: #b8bcc3; stroke: none; }
 .wd .wd-badge { fill: var(--red); }
 .wd .wd-badge-off { fill: var(--wd-mut); }

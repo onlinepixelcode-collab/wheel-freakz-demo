@@ -126,7 +126,7 @@
   const wheelBrands = ['Rotiform', 'BBS', 'Work Wheels', 'Vossen', '69 Wheels', 'Forged SA', 'Avant Garde', 'Giovanna'];
   const other = ['H&R', 'KW Suspension', 'JOM', 'FK', 'RaceChip', 'Michelin', 'Pirelli', 'Continental', 'BFGoodrich', 'Toyo'];
   const slug = n => D.brands.find(b => b.name === n)?.slug;
-  const row = (arr, alt) => { const h = arr.map(n => `<a class="brand-word ${alt ? 'alt' : ''}" href="brand.html?b=${slug(n) || ''}">${esc(n)}</a><span class="brand-word" aria-hidden="true" style="color:var(--red)">✦</span>`).join(''); return h + h; };
+  const row = (arr, alt) => { const h = arr.map(n => `<a class="brand-word ${alt ? 'alt' : ''}" href="brand.html?b=${slug(n) || ''}">${esc(n)}</a><span class="brand-word brand-star" aria-hidden="true">✦</span>`).join(''); return h + h; };
   $('#mq1').innerHTML = row(wheelBrands); $('#mq2').innerHTML = row(other, true);
 
   /* ---------- 02 Categories slider ---------- */

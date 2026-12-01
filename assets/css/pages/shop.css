@@ -112,7 +112,7 @@
 :root[data-theme="light"] .pdp-price .price { color: var(--text); }
 .pdp-fit { border-radius: var(--r); padding: 14px 16px; margin-bottom: 18px; font-size: .95rem; }
 .pdp-fit.ok { background: rgba(61,220,132,.12); color: #3DDC84; }
-.pdp-fit.no { background: rgba(225,6,0,.14); color: #FF1F1A; }
+.pdp-fit.no { background: rgba(225,6,0,.14); color: var(--red-ink); }
 .pdp-fit.none { background: rgba(255,255,255,.06); color: #C9CCD1; }
 :root[data-theme="light"] .pdp-fit.ok { background: var(--ok-soft); color: var(--ok); }
 :root[data-theme="light"] .pdp-fit.no { background: var(--red-soft); color: var(--red-ink); }

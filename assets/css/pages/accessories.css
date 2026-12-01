@@ -33,7 +33,7 @@
 .ac-hc-list li { display: flex; gap: 10px; align-items: flex-start; color: #E5E7EA; font-weight: 600; }
 .ac-hc-list li svg { width: 20px; flex: none; margin-top: 3px; }
 .ac-hc-list li.good svg { color: #3DDC84; }
-.ac-hc-list li.bad svg { color: #FF1F1A; }
+.ac-hc-list li.bad svg { color: var(--red-ink); }
 .ac-hc-viz { background: #141518; border: 1px solid #2a2d33; border-radius: var(--r-xl); padding: 14px; }
 .ac-hc-viz svg { width: 100%; height: auto; }
 .ac-wob { transform-origin: 300px 210px; }

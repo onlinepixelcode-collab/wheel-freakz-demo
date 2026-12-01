@@ -327,7 +327,7 @@
         <a class="btn btn-ghost" href="garage.html#bookings">View in My Garage</a>
       </div>
       <div class="bk-email" aria-label="Email confirmation preview">
-        <div class="eh"><img src="assets/brand/logo-light-text.png" alt="Wheel Freakz"><span>Booking confirmation</span></div>
+        <div class="eh"><img src="assets/brand/logo-light-text.png?v=3" alt="Wheel Freakz"><span>Booking confirmation</span></div>
         <div class="eb"><h4>See you soon, ${esc(bk.name.split(' ')[0])}</h4>
           <table><tbody>
             <tr><td>Reference</td><td class="mono">${ref}</td></tr>

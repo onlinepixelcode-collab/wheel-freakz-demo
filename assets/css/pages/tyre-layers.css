@@ -49,7 +49,7 @@
 /* readout under the drawing */
 .tl-readout { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin-top: 10px; padding-top: 14px; border-top: 1px solid #23262b; min-height: 6.4em; }
 .tl-ro-n { font-family: var(--f-mono); font-weight: 700; font-size: 1.5rem; line-height: 1; color: #fff; min-width: 2ch; }
-.tl-readout.is-on .tl-ro-n { color: #FF1F1A; }
+.tl-readout.is-on .tl-ro-n { color: var(--red-ink); }
 .tl-ro-t { display: block; font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; font-size: 1rem; color: #fff; }
 .tl-ro-d { margin: 6px 0 0; color: #C9CCD1; font-size: .95rem; line-height: 1.55; max-width: 60ch; }
 

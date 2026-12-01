@@ -17,7 +17,7 @@
   --text-3: #6B6F76;        /* muted (AA on white) */
   --red: #E10600;
   --red-h: #FF1F1A;
-  --red-ink: #B80500;       /* red for small text on white (AA) */
+  --red-ink: #E10600;       /* one brand red everywhere (4.98:1 on white, passes AA) */
   --red-soft: rgba(225, 6, 0, .08);
   --silver: #C0C4CA;
   --metal: linear-gradient(135deg, #F4F5F7 0%, #E9EBEE 22%, #C9CDD3 48%, #F1F2F4 62%, #A9AEB5 100%);
@@ -1111,7 +1111,7 @@ html.wf-lock, html.wf-lock body { overflow: hidden; }
 .page-wipe { position: fixed; inset: 0; z-index: 2900; pointer-events: none; visibility: hidden; contain: strict; }
 .page-wipe.is-on, html.vt-page .page-wipe { visibility: visible; }
 .pw-panel { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 50%, #17181b 0%, #0B0B0C 55%, #050506 100%); transform: translateX(-101%); will-change: transform; }
-.pw-panel::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: #FF1F1A; box-shadow: 0 0 18px 4px rgba(255, 42, 36, .65), 0 0 70px 18px rgba(225, 6, 0, .35); }
+.pw-panel::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: var(--red); box-shadow: 0 0 18px 4px rgba(255, 42, 36, .65), 0 0 70px 18px rgba(225, 6, 0, .35); }
 .pw-panel::after { content: ""; position: absolute; top: 0; bottom: 0; right: 2px; width: 160px; background: linear-gradient(90deg, transparent, rgba(225, 6, 0, .14)); }
 .pw-edge { position: absolute; top: 0; bottom: 0; right: 100%; width: 26px; overflow: hidden; color: #0B0B0C; opacity: .92; }
 .pw-edge svg { display: block; width: 26px; height: auto; }
@@ -1878,3 +1878,4 @@ html { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .promo-ring { animation: none; background: none; } .p-card.is-promo { border-color: var(--red); } }
 .f-addcar { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; min-height: 52px; padding: 10px 18px; }
 .badge-new { background: var(--ink); color: #fff; border-color: transparent; } [data-theme="dark"] .badge-new { background: #fff; color: var(--ink); }
+.brand-star { color: var(--red); opacity: 1; }

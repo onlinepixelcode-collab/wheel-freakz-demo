@@ -250,7 +250,7 @@
   setInterval(() => { const s = openStatus(); $$('[data-open-status]').forEach(el => { el.classList.toggle('is-open', s.open); el.querySelector('span').textContent = s.text; }); }, 60000);
 
   function logoHTML(cls = '') {
-    return `<a class="brand-logo ${cls}" href="${BASE}index.html" aria-label="Wheel Freakz — home"><img class="logo-on-light" src="${BASE}assets/brand/logo-dark-text.png" alt="Wheel Freakz" width="1000" height="56"><img class="logo-on-dark" src="${BASE}assets/brand/logo-light-text.png" alt="Wheel Freakz" width="1000" height="56"></a>`;
+    return `<a class="brand-logo ${cls}" href="${BASE}index.html" aria-label="Wheel Freakz — home"><img class="logo-on-light" src="${BASE}assets/brand/logo-dark-text.png?v=3" alt="Wheel Freakz" width="1000" height="56"><img class="logo-on-dark" src="${BASE}assets/brand/logo-light-text.png?v=3" alt="Wheel Freakz" width="1000" height="56"></a>`;
   }
 
   /* ----- Mega menu content (v2: big category column(s) + feature area, aligned to the header container) ----- */
@@ -1330,13 +1330,13 @@
           <path class="pl-star-bg" d="${star}"/><path class="pl-star" d="${star}" pathLength="1"/><circle class="pl-cap-bg" cx="100" cy="100" r="23"/>
           ${lugs}
         </svg>
-        <div class="pl-cap"><img src="${BASE}assets/brand/logo-light-text.png" alt=""></div>
+        <div class="pl-cap"><img src="${BASE}assets/brand/logo-light-text.png?v=3" alt=""></div>
       </div>
       <div class="pl-read">
         <div class="pl-col"><span class="pl-k">Torque</span><span class="pl-nm"><b>000</b><i>Nm</i></span></div>
         <div class="pl-col pl-r"><span class="pl-k">Star sequence</span><span class="pl-lugct">Lug <b>0</b>/5</span></div>
       </div>
-      <img class="pl-word" src="${BASE}assets/brand/logo-light-text.png" alt="" width="1000" height="56">
+      <img class="pl-word" src="${BASE}assets/brand/logo-light-text.png?v=3" alt="" width="1000" height="56">
       <p class="pl-tag">Only the best Dynamic Wheel Solutions</p>
     </div>`;
     document.body.appendChild(p);

@@ -226,7 +226,7 @@
   // dark: true = logo is white artwork, shown on an ink plate. No entry = wordmark chip (no official file found).
   const LOGOS = {
     'rotiform': { f: 'rotiform.svg' }, 'bbs': { f: 'bbs.svg' }, 'work-wheels': { f: 'work-wheels.svg' }, 'vossen': { f: 'vossen.svg' },
-    'avant-garde': { f: 'avant-garde.png' }, 'wheel-freakz-select': { src: 'assets/brand/logo-dark-text.png' },
+    'avant-garde': { f: 'avant-garde.png' }, 'wheel-freakz-select': { src: 'assets/brand/logo-dark-text.png?v=3' },
     'kw': { f: 'kw.svg' }, 'racechip': { f: 'racechip.png', dark: true },
     'michelin': { f: 'michelin.svg' }, 'pirelli': { f: 'pirelli.svg' }, 'continental': { f: 'continental.svg' }, 'bridgestone': { f: 'bridgestone.svg' },
     'dunlop': { f: 'dunlop.svg' }, 'hankook': { f: 'hankook.svg' }, 'yokohama': { f: 'yokohama.svg' }, 'bfgoodrich': { f: 'bfgoodrich.svg' },
