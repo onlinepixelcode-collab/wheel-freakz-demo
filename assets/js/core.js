@@ -1052,7 +1052,7 @@
   function typeStudio(w) {
     return `<div class="studio studio-type" role="img" aria-label="${esc(w.brand)} ${esc(w.name)} — special order, made to your fitment"><div class="ped" aria-hidden="true"><i></i></div><div class="st-brand">${esc(w.brand)}</div><div class="st-model">${esc(w.name)}</div><div class="st-meta">${esc(w.look)} · ${esc(w.build)} · ${[...new Set(w.sizes.map(s => s.d))].join('/')}"</div></div>`;
   }
-  const FINISH_SW = { 'matte-black': '#1d1e21', 'gloss-black': 'linear-gradient(135deg,#3a3c40,#050505 60%)', 'machined-black': 'linear-gradient(135deg,#111 0 48%,#c9ccd1 52%)', gold: 'linear-gradient(135deg,#e9cf86,#a8812f)', 'hyper-silver': 'linear-gradient(135deg,#eef0f3,#9ea4ad)', 'brushed-silver': 'linear-gradient(135deg,#dfe2e6,#a9afb7)', gunmetal: 'linear-gradient(135deg,#6b7078,#2c2f34)', 'satin-bronze': 'linear-gradient(135deg,#b48a55,#6b4a26)', white: '#f4f5f6', chrome: 'linear-gradient(135deg,#fff,#8d939b 55%,#f2f3f5)' };
+  const FINISH_SW = { red: 'linear-gradient(135deg,#e2343a,#7a0c10)', green: 'linear-gradient(135deg,#c8e04a,#6f8a12)', 'matte-black': '#1d1e21', 'gloss-black': 'linear-gradient(135deg,#3a3c40,#050505 60%)', 'machined-black': 'linear-gradient(135deg,#111 0 48%,#c9ccd1 52%)', gold: 'linear-gradient(135deg,#e9cf86,#a8812f)', 'hyper-silver': 'linear-gradient(135deg,#eef0f3,#9ea4ad)', 'brushed-silver': 'linear-gradient(135deg,#dfe2e6,#a9afb7)', gunmetal: 'linear-gradient(135deg,#6b7078,#2c2f34)', 'satin-bronze': 'linear-gradient(135deg,#b48a55,#6b4a26)', white: '#f4f5f6', chrome: 'linear-gradient(135deg,#fff,#8d939b 55%,#f2f3f5)' };
   function wheelCard(w, opts = {}) {
     const key = 'wheel:' + w.id;
     const dias = [...new Set(w.sizes.map(s => s.d))].sort((a, b) => a - b);

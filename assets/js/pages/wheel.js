@@ -213,7 +213,7 @@ async function setMode(m) {
       if (!webglOK()) throw new Error('no webgl');
       const s = w.sizes[st.size];
       const opts = w.real
-        ? { faceImage: `assets/img/wheels/face/${w.n}.png`, size: s.d, width: s.w }
+        ? { faceImage: w.render, size: s.d, width: s.w }
         : { style: w.style, finish: w.finish, lip: w.lip || null, rivets: !!w.rivets, size: s.d, width: s.w };
       const c = car();
       stage3d = await WheelStage.create(box, { ...opts, pedestal: true, controls: true, view: 'three-quarter', autoRotate: 0, spin: 0, lugs: c ? c.lugs : 5 });
