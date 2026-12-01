@@ -65,9 +65,16 @@
 /* ---------- CONTACT ---------- */
 .page-contact .ct-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: min(calc(100svh - var(--header-h)), 1000px); }
 .page-contact .ct-left { padding: clamp(40px, 6vw, 90px) var(--gutter) clamp(40px, 6vw, 90px) max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); display: flex; flex-direction: column; gap: 34px; }
-.page-contact .ct-right { position: relative; background: var(--bg-2); min-height: 520px; }
-.page-contact .ct-right iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.page-contact .ct-map-card { position: absolute; left: 20px; bottom: 20px; right: 20px; max-width: 420px; padding: 20px; border-radius: 22px; }
+.page-contact .ct-right { position: relative; background: var(--bg-2); min-height: 520px; display: flex; flex-direction: column; }
+.page-contact .ct-right iframe { position: relative; flex: 1 1 auto; width: 100%; min-height: 380px; border: 0; display: block; }
+.page-contact .ct-map-card { position: static; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 20px; padding: 16px 22px; border-radius: 0; background: var(--card); border-top: 1px solid var(--line); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.page-contact .ct-map-card .label { margin: 0; white-space: nowrap; }
+.page-contact .ct-map-card .small { display: none; }
+.page-contact .ct-map-card .seg { margin: 0; justify-self: start; }
+.page-contact .ct-map-card .seg button { min-height: 34px; padding: 0 12px; font-size: .82rem; }
+.page-contact .ct-map-card #ct-eta { margin: 0; white-space: nowrap; font-size: 1.05rem; }
+@media (max-width: 1200px) { .page-contact .ct-map-card { grid-template-columns: 1fr auto; } .page-contact .ct-map-card .seg { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 560px) { .page-contact .ct-right iframe { min-height: 320px; } .page-contact .ct-map-card { padding: 14px var(--gutter); } .page-contact .ct-map-card .seg { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; } .page-contact .ct-map-card .seg button { flex: none; } }
 .page-contact .ct-h1 { font-size: clamp(2.6rem, 7vw, 6.4rem); }
 .page-contact .ct-lines { display: grid; gap: 4px; }
 .page-contact .ct-line { display: grid; grid-template-columns: 140px 1fr auto; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
