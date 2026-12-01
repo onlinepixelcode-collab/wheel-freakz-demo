@@ -448,3 +448,20 @@
 }
 @media (prefers-reduced-motion: reduce) { .vt-art svg * { animation: none; } .vt-art { transform: none; } }
 .vt-stats[hidden] { display: none; }
+
+/* ---- What do you drive? v4: no illustration — selector + one wide detail panel ---- */
+.vt-photo { display: none; }
+.vt-stage { grid-template-columns: minmax(0, 1fr); }
+.vt-info { border-left: 0; }
+.vt-info-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; padding: clamp(26px, 3vw, 44px); }
+.vt-info-in > * { grid-column: 1; }
+.vt-info-in > .vt-specs, .vt-info-in > .vt-exact, .vt-info-in > .vt-note { grid-column: 2; }
+.vt-info-in > .vt-specs { grid-row: 1 / span 4; margin: 0 0 16px; }
+.vt-info-in > .vt-exact { grid-row: 5; margin-top: 0; }
+.vt-info-in > .vt-note { grid-row: 6; }
+.vt-ctas { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .vt-info-in { grid-template-columns: minmax(0, 1fr); }
+  .vt-info-in > *, .vt-info-in > .vt-specs, .vt-info-in > .vt-exact, .vt-info-in > .vt-note { grid-column: 1; grid-row: auto; }
+  .vt-info-in > .vt-exact { margin-top: 14px; }
+}
