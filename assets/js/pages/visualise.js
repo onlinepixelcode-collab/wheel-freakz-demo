@@ -4,13 +4,14 @@
   const $ = s => document.querySelector(s);
   const esc = WF.esc;
 
-  // Real side-profile photos from the Wheel Freakz bays; wheel centres/radii hand-measured (% of width / height)
+  // Real side-profile photos from the Wheel Freakz bays. Tyres hand-measured on a zoomed grid:
+  // x, rx = % of photo width; y, ry = % of photo height (outer tyre edge); kf = wheel-face width/height (camera angle)
   const SAMPLES = [
-    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', w: [{ x: 19.5, y: 64, r: 7 }, { x: 83, y: 63.5, r: 7 }] },
-    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', w: [{ x: 27, y: 62, r: 6.5 }, { x: 79.5, y: 62.3, r: 6.5 }] },
-    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series F20', label: 'BMW 1 Series', w: [{ x: 27, y: 61, r: 6.25 }, { x: 80.5, y: 60.8, r: 6.5 }] },
-    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', w: [{ x: 24.5, y: 57.7, r: 6.3 }, { x: 81.5, y: 56.8, r: 6.5 }] },
-    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', w: [{ x: 24.5, y: 60.7, r: 5.75 }, { x: 74.5, y: 60.5, r: 5.5 }] },
+    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', w: [{ x: 19.55, y: 64.5, rx: 8.1, ry: 9.9, kf: 1 }, { x: 84.15, y: 64.4, rx: 6.75, ry: 8.8, kf: 0.84 }] },
+    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', w: [{ x: 26.5, y: 62.45, rx: 6.0, ry: 8.15, kf: 0.97 }, { x: 80.25, y: 62.4, rx: 5.65, ry: 7.9, kf: 0.92 }] },
+    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', w: [{ x: 26.95, y: 60.8, rx: 5.6, ry: 8.0, kf: 0.95 }, { x: 80.2, y: 60.9, rx: 5.4, ry: 7.3, kf: 0.97 }] },
+    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', w: [{ x: 24.65, y: 57.9, rx: 5.95, ry: 8.8, kf: 0.98 }, { x: 81.65, y: 57.7, rx: 6.7, ry: 8.8, kf: 1 }] },
+    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', w: [{ x: 24.85, y: 60.75, rx: 6.05, ry: 7.45, kf: 1.08 }, { x: 74.7, y: 60.85, rx: 5.7, ry: 6.85, kf: 1.15 }] },
   ];
   const RIDE = [{ mm: 0, t: 'Stock' }, { mm: 35, t: 'Springs −35 mm' }, { mm: 60, t: 'Coilovers −60 mm' }];
 
@@ -35,7 +36,8 @@
     st.sample = s;
     const img = await loadImg(s.img);
     setPhoto(img);
-    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.r / 100 * st.W }));
+    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.rx / 100 * st.W, ry: p.ry / 100 * st.H, kf: p.kf }));
+    measureScene();
     const car = F.parse(s.car);
     setCar(car && !car.partial ? car : WF.garage.get(), true);
     afterPositions();
@@ -54,7 +56,8 @@
     setPhoto(img);
     $('#scan').hidden = false;
     await new Promise(r => setTimeout(r, 900));
-    st.pos = detect(img);
+    st.pos = detect(img).map(p => ({ ...p, ry: p.r, kf: 1 }));
+    measureScene();
     $('#scan').hidden = true;
     setCar(st.car || WF.garage.get(), false);
     afterPositions();
@@ -108,7 +111,7 @@
     st.car = car || null;
     const line = $('#carLine');
     if (!car) { line.innerHTML = `<span class="muted">No car picked yet.</span>`; $('#pickCar').textContent = 'Pick my car'; buildList(); return; }
-    line.innerHTML = `${esc(car.label)}<small>${esc(car.gen)} · ${esc(car.pcd)} · CB ${car.cb} · ${esc(car.front.tyre)}${fromSample ? ' · sample photo' : ''}</small>`;
+    line.innerHTML = `${esc(car.label)}${car.variant ? ` <span class="muted">${esc(car.variant)}</span>` : ""}<small>${esc(car.gen)} · ${esc(car.pcd)} · CB ${car.cb} · ${esc(car.front.tyre)}${fromSample ? ' · sample photo' : ''}</small>`;
     $('#pickCar').textContent = 'Change car';
     const b = $('#carBadge'); b.hidden = false; b.innerHTML = `<i></i>${esc(car.short)}`;
     const dmin = Math.max(15, Math.min(car.dia[0], 23)), dmax = Math.max(dmin, Math.min(car.dia[1], 23));
@@ -163,7 +166,17 @@
   function spinIn() { if (WF.reduce) return; const t0 = performance.now(); const go = t => { st.spin = Math.max(0, 1 - (t - t0) / 700); render(); if (st.spin > 0) requestAnimationFrame(go); }; requestAnimationFrame(go); }
 
   function offered(w, d) { return w.sizes.find(s => s.d === d); }
+  function updateCap() {
+    const cap = $('#vzCap'); if (!cap) return;
+    if (!st.wheel || !st.photo) { cap.hidden = true; return; }
+    const s = offered(st.wheel, st.size);
+    const ok = st.car && s ? F.wheelSizeFit(s, st.car).ok : null;
+    cap.hidden = false;
+    cap.innerHTML = `<img src="${st.wheel.render}" alt=""><div><b>${esc(st.wheel.name)} · ${st.size}"</b><small>${esc(st.wheel.colour)}${s ? ` · ${s.w}J ET${s.et}` : ''} · ${esc(RIDE[st.ride].t)}</small></div>` +
+      (st.car ? `<span class="fit ${ok ? '' : 'warn'}">${ok ? '✓ Fits your ' + esc(st.car.short) : s ? 'Check with our team' : 'Not offered in ' + st.size + '"'}</span>` : '');
+  }
   function updatePrice() {
+    updateCap();
     if (!st.wheel) { $('#priceVal').textContent = '—'; return; }
     const s = offered(st.wheel, st.size) || st.wheel.sizes[0];
     $('#priceVal').textContent = WF.money(s.p * 4);
@@ -177,39 +190,86 @@
   function afterPositions() { renderHandles(); render(); step(st.car ? 3 : 2); if (st.car) step(3); }
 
   /* ---------- render ---------- */
+  // scene tone: brightness + colour of the photo around each wheel, used to light the new wheel like the photo
+  function measureScene() {
+    if (!st.photo || !st.pos.length) return;
+    const w = 200, h = Math.round(st.H / st.W * w), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(st.photo, 0, 0, w, h);
+    const k = w / st.W;
+    st.tone = st.pos.map(p => {
+      const bx = Math.max(0, Math.round((p.x - p.r * 1.8) * k)), by = Math.max(0, Math.round((p.y - p.ry * 1.8) * k));
+      const bw = Math.min(w - bx, Math.round(p.r * 3.6 * k)), bh = Math.min(h - by, Math.round(p.ry * 3.6 * k));
+      const d = x.getImageData(bx, by, Math.max(1, bw), Math.max(1, bh)).data; let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+      r /= n; g /= n; b /= n; const L = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+      return { r, g, b, L };
+    });
+  }
+  const wheelLayer = document.createElement('canvas'), wl = wheelLayer.getContext('2d');
+  function litWheel(wimg, size, tone, ang) {
+    // the cut-out lit to match the photo: exposure, colour cast, top light, bottom shade, lip occlusion
+    const S = Math.max(64, Math.min(900, Math.round(size)));
+    wheelLayer.width = wheelLayer.height = S;
+    wl.clearRect(0, 0, S, S);
+    wl.save(); wl.translate(S / 2, S / 2); wl.rotate(ang); wl.drawImage(wimg, -S / 2, -S / 2, S, S); wl.restore();
+    wl.globalCompositeOperation = 'source-atop';
+    const L = tone ? tone.L : 0.5, ex = Math.max(-0.22, Math.min(0.12, (L - 0.5) * 0.55));
+    wl.fillStyle = ex < 0 ? `rgba(0,0,0,${-ex})` : `rgba(255,255,255,${ex})`; wl.fillRect(0, 0, S, S);
+    if (tone) { wl.fillStyle = `rgba(${tone.r | 0},${tone.g | 0},${tone.b | 0},.10)`; wl.fillRect(0, 0, S, S); }
+    const g = wl.createLinearGradient(0, 0, 0, S);
+    g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(0.45, 'rgba(255,255,255,0)'); g.addColorStop(0.7, 'rgba(0,0,0,.06)'); g.addColorStop(1, 'rgba(0,0,0,.34)');
+    wl.fillStyle = g; wl.fillRect(0, 0, S, S);
+    const o = wl.createRadialGradient(S / 2, S / 2, S * 0.4, S / 2, S / 2, S / 2);
+    o.addColorStop(0, 'rgba(0,0,0,0)'); o.addColorStop(0.93, 'rgba(0,0,0,0)'); o.addColorStop(1, 'rgba(0,0,0,.22)');
+    wl.fillStyle = o; wl.fillRect(0, 0, S, S);
+    wl.globalCompositeOperation = 'source-over';
+    return wheelLayer;
+  }
+  function drawTyre(c, p, R, RY) {
+    // new low-profile tyre over the original: dark rubber, sidewall sheen up top, darker toward the ground
+    c.save(); c.translate(p.x, p.y); c.scale(R / RY, 1);
+    const g = c.createRadialGradient(0, -RY * 0.12, RY * 0.5, 0, 0, RY);
+    g.addColorStop(0, '#1a1b1e'); g.addColorStop(0.82, '#161719'); g.addColorStop(0.95, '#0f1012'); g.addColorStop(1, '#0a0a0b');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, RY, 0, Math.PI * 2); c.fill();
+    const sh = c.createLinearGradient(0, -RY, 0, RY);
+    sh.addColorStop(0, 'rgba(255,255,255,.07)'); sh.addColorStop(0.35, 'rgba(255,255,255,.02)'); sh.addColorStop(0.7, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)');
+    c.fillStyle = sh; c.beginPath(); c.arc(0, 0, RY, 0, Math.PI * 2); c.fill();
+    c.lineWidth = Math.max(1, RY * 0.012); c.strokeStyle = 'rgba(255,255,255,.06)';
+    c.beginPath(); c.arc(0, 0, RY * 0.965, Math.PI * 1.08, Math.PI * 1.92); c.stroke();
+    c.restore();
+  }
   function drawScene(c, wheel, wimg, opts = {}) {
     const W = st.W, H = st.H; c.clearRect(0, 0, W, H);
     c.drawImage(st.photo, 0, 0, W, H);
     if (!st.pos.length) return;
     const mm = RIDE[st.ride].mm;
-    const r0 = st.pos.reduce((a, p) => a + p.r, 0) / st.pos.length;
     const ODmm = st.car ? F.tyreDiameter(F.parseTyre(st.car.front.tyre)) : 640;
-    const dropPx = mm * (r0 * 2) / ODmm;
+    const ry0 = st.pos.reduce((a, p) => a + (p.ry || p.r), 0) / st.pos.length;
+    const dropPx = mm * (ry0 * 2) / ODmm;
     if (dropPx > 0) {
-      const sill = Math.min(H, Math.max(...st.pos.map(p => p.y)) + r0 * 0.05);
+      const sill = Math.min(H, Math.max(...st.pos.map(p => p.y)) + ry0 * 0.05);
       c.drawImage(st.photo, 0, 0, st.photo.naturalWidth, st.photo.naturalHeight * sill / H, 0, dropPx, W, sill);
     }
+    if (!wheel || !wimg) return;
     st.pos.forEach((p, i) => {
-      // new tyre (keeps overall diameter), covers the original wheel
-      const R = p.r * 1.01;
-      const g = c.createRadialGradient(p.x, p.y, R * 0.55, p.x, p.y, R);
-      g.addColorStop(0, '#0d0d0f'); g.addColorStop(0.85, '#18181b'); g.addColorStop(1, '#09090a');
-      c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, R, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = Math.max(1, R * 0.02); c.beginPath(); c.arc(p.x, p.y, R * 0.9, 0, Math.PI * 2); c.stroke();
-      if (!wheel || !wimg) return;
-      /* visible wheel face = rim diameter + ~1.1" of lip/flange; cut-outs carry ~3% transparent padding.
-         Keep the sidewall in a realistic low-profile band (wheel face 80–90% of the tyre). */
-      const face = Math.max(0.8, Math.min(0.9, ((st.size + 1.1) * 25.4) / ODmm));
-      const rimR = (R * face) / 0.97;
-      c.save(); c.translate(p.x, p.y); c.scale(0.97, 1);
-      c.rotate((i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5);
-      c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = R * 0.08;
-      c.drawImage(wimg, -rimR, -rimR, rimR * 2, rimR * 2);
-      c.restore();
-      // subtle arch shadow on top of the tyre
-      const sg = c.createLinearGradient(p.x, p.y - R, p.x, p.y - R * 0.5);
-      sg.addColorStop(0, 'rgba(0,0,0,.35)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = sg; c.beginPath(); c.arc(p.x, p.y, R, Math.PI, 0); c.fill();
+      const RY = (p.ry || p.r) * 1.025, R = p.r * 1.025;
+      // ground contact shadow
+      const cs = c.createRadialGradient(p.x, p.y + RY * 0.98, 0, p.x, p.y + RY * 0.98, R * 1.05);
+      cs.addColorStop(0, 'rgba(0,0,0,.55)'); cs.addColorStop(1, 'rgba(0,0,0,0)');
+      c.save(); c.translate(0, p.y + RY * 0.98); c.scale(1, 0.12); c.translate(0, -(p.y + RY * 0.98)); c.fillStyle = cs; c.fillRect(p.x - R * 1.1, p.y + RY * 0.98 - R * 1.1, R * 2.2, R * 2.2); c.restore();
+      drawTyre(c, p, R, RY);
+      // wheel face: rim + lip at true scale for this tyre (same overall diameter), drawn in the photo's perspective
+      const face = Math.min(0.92, ((st.size + 2) * 25.4) / ODmm);
+      const fy = (p.ry || p.r) * face / 0.97, fx = fy * (p.kf || 1);
+      const ang = (i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5;
+      const layer = litWheel(wimg, fy * 2, st.tone && st.tone[i], ang);
+      c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = fy * 0.06; c.shadowOffsetY = fy * 0.02;
+      c.drawImage(layer, p.x - fx, p.y - fy, fx * 2, fy * 2); c.restore();
+      // wheel-arch shadow across the top of tyre and wheel
+      c.save(); c.beginPath(); c.ellipse(p.x, p.y, R, RY, 0, 0, Math.PI * 2); c.clip();
+      const sg = c.createLinearGradient(p.x, p.y - RY, p.x, p.y - RY * 0.35);
+      sg.addColorStop(0, 'rgba(0,0,0,.42)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sg; c.fillRect(p.x - R, p.y - RY, R * 2, RY * 0.7); c.restore();
     });
   }
   function render() {
@@ -225,14 +285,14 @@
   /* ---------- handles (fine-tune circles) ---------- */
   function renderHandles() {
     const hv = $('#handles');
-    hv.innerHTML = st.pos.map((p, i) => `<div class="vz-handle" data-i="${i}" data-label="${i ? 'Front' : 'Rear'}" role="slider" aria-label="${i ? 'Front' : 'Rear'} wheel position" tabindex="0"><span class="rs" data-rs="${i}" aria-hidden="true"></span></div>`).join('');
+    hv.innerHTML = st.pos.map((p, i) => `<div class="vz-handle" data-i="${i}" data-label="${i ? 'Right wheel' : 'Left wheel'}" role="slider" aria-label="${i ? 'Right' : 'Left'} wheel position" tabindex="0"><span class="rs" data-rs="${i}" aria-hidden="true"></span></div>`).join('');
     placeHandles();
   }
   function placeHandles() {
     document.querySelectorAll('.vz-handle').forEach(h => {
       const p = st.pos[+h.dataset.i];
       h.style.left = (p.x / st.W * 100) + '%'; h.style.top = (p.y / st.H * 100) + '%';
-      h.style.width = h.style.height = (p.r * 2.07 / st.W * 100) + '%';
+      h.style.width = (p.r * 2.07 / st.W * 100) + '%'; h.style.height = ((p.ry || p.r) * 2.07 / st.H * 100) + '%';
       h.style.display = st.edit ? '' : 'none';
     });
   }
@@ -248,17 +308,17 @@
     });
     hv.addEventListener('pointermove', e => {
       if (!drag) return; const p = st.pos[drag.i];
-      if (drag.rs) p.r = Math.max(st.W * 0.03, drag.p.r + (e.clientX - drag.sx) * drag.k);
+      if (drag.rs) { const nr = Math.max(st.W * 0.03, drag.p.r + (e.clientX - drag.sx) * drag.k); p.ry = (drag.p.ry || drag.p.r) * nr / drag.p.r; p.r = nr; }
       else { p.x = drag.p.x + (e.clientX - drag.sx) * drag.k; p.y = drag.p.y + (e.clientY - drag.sy) * drag.k; }
       placeHandles(); render();
     });
-    hv.addEventListener('pointerup', () => { drag = null; });
+    hv.addEventListener('pointerup', () => { if (drag) measureScene(); drag = null; });
     hv.addEventListener('keydown', e => {
       const h = e.target.closest('.vz-handle'); if (!h) return; const p = st.pos[+h.dataset.i]; const s = e.shiftKey ? 10 : 2;
       const m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
       if (m) { e.preventDefault(); p.x += m[0]; p.y += m[1]; placeHandles(); render(); }
-      if (e.key === '+' || e.key === '=') { p.r += s; placeHandles(); render(); }
-      if (e.key === '-') { p.r = Math.max(10, p.r - s); placeHandles(); render(); }
+      if (e.key === '+' || e.key === '=') { const k = (p.r + s) / p.r; p.r *= k; p.ry = (p.ry || p.r) * k; placeHandles(); render(); }
+      if (e.key === '-') { const k = Math.max(10, p.r - s) / p.r; p.r *= k; p.ry = (p.ry || p.r) * k; placeHandles(); render(); }
     });
   })();
 
@@ -268,7 +328,7 @@
     if (st.wheel && !offered(st.wheel, st.size)) WF.toast(`${esc(st.wheel.name)} isn’t offered in ${st.size}" — preview only`, { icon: 'info', ms: 2200 });
     updatePrice(); render();
   });
-  $('#ride').addEventListener('input', e => { st.ride = +e.target.value; $('#rideVal').textContent = RIDE[st.ride].t; WFX.pop($('#rideVal')); render(); });
+  $('#ride').addEventListener('input', e => { st.ride = +e.target.value; $('#rideVal').textContent = RIDE[st.ride].t; WFX.pop($('#rideVal')); updateCap(); render(); });
   $('#baBtn').addEventListener('click', () => {
     if (!st.wheel) { WF.toast('Pick a wheel first', { icon: 'info' }); return; }
     st.ba = !st.ba; $('#baBtn').setAttribute('aria-pressed', st.ba); $('#ba').hidden = !st.ba; if (st.ba) setEdit(false); render();

@@ -143,7 +143,7 @@ window.WF_VEHICLES = [
 {model:"1 Series",body:"Hatch",gens:[
 {code:"E87",years:[2004,2011],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,44]},{name:"120i M Sport",f:["225/45 R17",7.5,17,47],r:["245/40 R17",8.5,17,50]}],et:[35,47],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
 {code:"E82 / E88 Coupe",years:[2007,2013],pcd:"5x120",cb:72.6,thread:"M12x1.5",fastener:"bolt",oem:[{name:"125i",f:["205/50 R17",7,17,47],r:["225/45 R17",8,17,52]},{name:"135i",f:["215/40 R18",7.5,18,49],r:["245/35 R18",8.5,18,52]}],et:[35,47],dia:[17,19],w:[7,8.5],notes:"Run-flat tyres standard"},
-{code:"F20",years:[2011,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,40]},{name:"M Sport",f:["225/45 R17",7.5,17,45],r:["245/40 R17",8,17,52]},{name:"M140i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,45],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
+{code:"F20",years:[2011,2019],pcd:"5x120",cb:72.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["205/55 R16",7,16,40]},{name:"M Sport",f:["225/45 R17",7.5,17,45],r:["245/40 R17",8,17,52]},{name:"M135i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]},{name:"M140i",f:["225/40 R18",7.5,18,45],r:["245/35 R18",8,18,52]}],et:[30,45],dia:[16,19],w:[7,8.5],notes:"Run-flat tyres standard"},
 {code:"F40",years:[2019,2026],pcd:"5x112",cb:66.6,thread:"M14x1.25",fastener:"bolt",oem:[{name:"118i",f:["225/45 R17",7.5,17,54]},{name:"M Sport",f:["225/40 R18",8,18,57]},{name:"M135i",f:["235/35 R19",8,19,57]}],et:[40,54],dia:[17,19],w:[7,8.5],notes:"5x112 PCD from F40 onwards"},
 ]},
 {model:"1M Coupe",body:"Coupe",gens:[

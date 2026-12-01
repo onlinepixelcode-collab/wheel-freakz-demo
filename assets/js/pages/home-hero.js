@@ -1,6 +1,6 @@
 /* HOME HERO — real-photo 3D wheel, scroll explode, drag to spin.
    UI state of the dock (finish names, poster swap) lives in home.js; this module drives the 3D stage. */
-import { WheelStage, webglOK } from '../wheel3d.js?v=20261208';
+import { WheelStage, webglOK } from '../wheel3d.js?v=20261209';
 
 const el = document.getElementById('hero-stage');
 const labelsEl = document.getElementById('hero-labels');
