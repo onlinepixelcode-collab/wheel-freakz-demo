@@ -51,14 +51,14 @@
   if (wheels.length) {
     const sizes = [...new Set(wheels.flatMap(w => w.sizes.map(s => s.d)))].sort((a, c) => a - c);
     head.innerHTML = `<div><span class="eyebrow"><span class="num">02</span> ${wheels.length} styles</span><h2 class="h2">${esc(b.name)} wheels.</h2></div><div class="flex flex-wrap" id="bd-size" role="group" aria-label="Filter by diameter"><button class="chip is-active" data-d="" aria-pressed="true">All sizes</button>${sizes.map(d => `<button class="chip" data-d="${d}" aria-pressed="false">${d}"</button>`).join('')}</div>`;
-    const draw = d => { prod.innerHTML = `<div class="grid g-auto" data-stagger>${wheels.filter(w => !d || w.sizes.some(s => s.d == d)).map(w => W.wheelCard(w)).join('')}</div>`; W.reveal(prod); };
+    const draw = d => { const list = W.carOnly(wheels).filter(w => !d || w.sizes.some(s => s.d == d)); prod.innerHTML = list.length ? `<div class="grid g-auto" data-stagger>${list.map(w => W.wheelCard(w)).join('')}</div>` : W.noFitHTML('wheel'); W.reveal(prod); };
     draw('');
     head.querySelector('#bd-size').addEventListener('click', e => { const c = e.target.closest('[data-d]'); if (!c) return; [...c.parentElement.children].forEach(x => { x.classList.toggle('is-active', x === c); x.setAttribute('aria-pressed', x === c); }); draw(c.dataset.d); });
     document.addEventListener('wf:car', () => draw(head.querySelector('#bd-size .is-active').dataset.d));
   } else if (tyres.length) {
     const car = W.garage.get();
     head.innerHTML = `<div><span class="eyebrow"><span class="num">02</span> ${tyres.length} tyres</span><h2 class="h2">${esc(b.name)} tyres.</h2></div><p class="small mb-0" style="max-width:40ch">${car ? `Shown in your ${esc(car.short)}’s size, ${esc(car.front.tyre)}.` : 'Add your car in the Garage chip to see your exact size.'}</p>`;
-    prod.innerHTML = `<div class="grid g-auto" data-stagger>${tyres.map(t => W.tyreCard(t, car && window.WFFit.tyreAvail(t, car.front.tyre) ? car.front.tyre : null, { car })).join('')}</div>`;
+    const tl = W.carOnly(tyres, 'tyre'); prod.innerHTML = !tl.length ? W.noFitHTML('tyre') : `<div class="grid g-auto" data-stagger>${tl.map(t => W.tyreCard(t, car && window.WFFit.tyreAvail(t, car.front.tyre) ? car.front.tyre : null, { car })).join('')}</div>`;
   } else if (susp.length || acc.length) {
     const items = susp.length ? susp : acc;
     head.innerHTML = `<div><span class="eyebrow"><span class="num">02</span> ${items.length} products</span><h2 class="h2">${esc(b.name)} range.</h2></div><span class="demo-note">Demo pricing — confirm with the team</span>`;

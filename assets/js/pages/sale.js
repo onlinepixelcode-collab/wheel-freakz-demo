@@ -22,16 +22,16 @@
   const items = [];
 
   SALE.wheels.forEach(([id, pct]) => {
-    const w = D.allWheels.find(x => x.id === id); if (!w) return;
+    const w = D.allWheels.find(x => x.id === id); if (!w || !WF.wheelFitsCar(w)) return;
     const s = w.sizes.reduce((a, b) => (b.p < a.p ? b : a));
     items.push({ kind: 'wheel', key: 'sale:wheel:' + w.id, brand: w.brand, name: w.name, spec: `Set of 4 · ${s.d}x${s.w}" ET${s.et} · ${w.colour}`, link: `wheel.html?id=${w.id}`, media: WF.studio(w.render, `${w.brand} ${w.name} wheel`, w.img || ''), img: w.render, ...deal(s.p * 4, pct), meta: `${s.d}" set of 4` });
   });
   SALE.tyres.forEach(([id, pct, want]) => {
-    const t = D.tyres.find(x => x.id === id); if (!t) return;
+    const t = D.tyres.find(x => x.id === id); if (!t || !WF.tyreFitsCar(t)) return;
     const size = [want, '225/40 R18', '225/45 R17', '265/65 R17'].find(z => F.tyreAvail(t, z)); if (!size) return;
     items.push({ kind: 'tyre', key: `sale:tyre:${t.id}:${size}`, brand: t.brand, name: t.name, spec: `Set of 4 · ${size} · fitted & balanced`, link: `tyre.html?id=${t.id}&size=${encodeURIComponent(size)}`, media: WF.studio(`assets/img/renders/tyre-${t.id}.png`, `${t.brand} ${t.name} tyre`, 'assets/img/renders/tyre-generic.png', 'is-tyre'), img: `assets/img/renders/tyre-${t.id}.png`, ...deal(F.tyrePrice(t, size) * 4, pct), meta: `${size} × 4` });
   });
-  D.packages.filter(p => p.was > p.price).slice(0, SALE.packages).forEach(p => {
+  D.packages.filter(p => p.was > p.price && (!p.wheel || WF.wheelFitsCar(D.allWheels.find(x => x.id === p.wheel) || { sizes: [] }))).slice(0, SALE.packages).forEach(p => {
     const w = p.wheel && D.allWheels.find(x => x.id === p.wheel); const t = D.tyres.find(x => x.id === p.tyre);
     const d = { was: p.was, now: p.price, pct: Math.round((1 - p.price / p.was) * 100), save: p.was - p.price };
     items.push({ kind: 'package', key: 'sale:pkg:' + p.id, brand: p.car, name: p.title, spec: `${w ? w.brand + ' ' + w.name : p.wheelNote || 'Your wheels'} + ${t ? t.brand + ' ' + t.name : 'tyres'} · ${p.tyreSize}`, link: `packages.html#${p.id}`, media: w ? WF.studio(w.render, `${p.title} package`, w.img || '') : WF.studio(`assets/img/renders/tyre-${p.tyre}.png`, `${p.title} package`, 'assets/img/renders/tyre-generic.png', 'is-tyre'), img: w ? w.render : `assets/img/renders/tyre-${p.tyre}.png`, ...d, meta: 'Wheel & tyre package, fitted' });
@@ -43,7 +43,7 @@
 
   const KINDS = [['all', 'Everything'], ['wheel', 'Wheels'], ['tyre', 'Tyres'], ['package', 'Packages'], ['accessory', 'Accessories']];
   const LABEL = { wheel: 'Wheels', tyre: 'Tyres', package: 'Package', accessory: 'Accessory' };
-  const maxPct = Math.max(...items.map(i => i.pct));
+  const maxPct = items.length ? Math.max(...items.map(i => i.pct)) : 0;
 
   /* ---- hero ---- */
   $('#sl-max').textContent = maxPct + '%';

@@ -180,6 +180,7 @@
 
   /* Featured wheels */
   const feat = ['arrow-ff', 'lm-mesh', 'six-bronze', 'rally-mesh', 'bronze-10', 'vortex', 'honeycomb-classic', 'split-y'].map(id => D.wheels.find(w => w.id === id)).filter(Boolean);
+  if (WF.garage.get()) { const ok = WF.carOnly(feat); feat.length = 0; feat.push(...(ok.length ? ok : []), ...WF.carOnly(D.wheels).filter(w => !ok.includes(w)).slice(0, Math.max(0, 8 - ok.length))); }
   $('#feat-track').innerHTML = feat.map((w, i) => `<a class="feat-card" href="wheel.html?id=${w.id}">
       <div class="studio-lg">${WF.studio(webp(w.render), `${w.name} — ${w.colour}`)}<span class="fc-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></div>
       <div class="fc-body"><div><div class="fc-name">${esc(w.name)}</div><div class="fc-meta">${[...new Set(w.sizes.map(s => s.d))].join('" · ')}" · ${esc(w.colour)}</div></div><div class="price">${WF.money(WF.minPrice(w) * 4)}<div class="tiny muted" style="font-family:var(--f-body)">set of 4 · demo pricing</div></div></div>

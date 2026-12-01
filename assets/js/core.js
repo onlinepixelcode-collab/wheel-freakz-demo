@@ -562,6 +562,7 @@
     <header class="site-header ${el.dataset.solid ? 'is-solid' : ''}" id="site-header">
       <div class="container container-wide bar">
         <div class="hdr-l">${logoHTML()}</div>
+        <button type="button" class="hdr-search" data-open-search aria-label="Search wheels, tyres, brands or your car (press /)">${icon('search')}<span>Search wheels, tyres, brands or your car…</span><kbd>/</kbd></button>
         <nav class="main-nav" aria-label="Main">
           <div class="has-menu${grpCur('wheels')}" data-menu="wheels">${split('wheels', 'Wheels', 'wheels.html')}${panel('wheels', 'Wheels')}</div>
           <div class="has-menu${grpCur('tyres')}" data-menu="tyres">${split('tyres', 'Tyres', 'tyres.html')}${panel('tyres', 'Tyres')}</div>
@@ -753,6 +754,12 @@
     renderGarageChip(); updateCounts();
   }
 
+  // saving or switching the car re-draws the page so every list shows only that car's parts
+  document.addEventListener('wf:car', () => {
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    if (/^(book|visualise|garage|quote|admin|login)\.html$/.test(page)) return;
+    clearTimeout(window.__wfCarReload); window.__wfCarReload = setTimeout(() => location.reload(), 700);
+  });
   function renderGarageChip() {
     const car = garage.get();
     $$('.garage-chip').forEach(c => {
@@ -999,6 +1006,18 @@
     </div>${ps.length ? `<div class="ss-plus"><span class="ss-plus-k">Plus sizes${st ? ' (front)' : ''}</span>${ps.map(p => `<span class="ss-chip" title="Overall diameter ${p.diff > 0 ? '+' : ''}${p.diff}% vs factory"><b>${p.step}</b>${p.str}<em>${p.diff > 0 ? '+' : ''}${p.diff}%</em></span>`).join('')}<span class="ss-plus-note">Same rolling diameter as factory</span></div>` : ''}</div>${car.chk ? `<p class="ss-chk">${icon('info', '')}Our sources differ on this car’s PCD or centre bore. Our team will confirm the exact fitment before any wheel is fitted.</p>` : ''}${car.notes ? `<p class="small mt-2" style="color:var(--text)">${icon('info', '')}${esc(car.notes)}</p>` : ''}`;
   }
 
+  /* ---------- My Garage: once a car is saved, the site only shows parts that fit it ---------- */
+  function wheelFitsCar(w) { const c = garage.get(); return !c || fitInfo(w).status === 'fits'; }
+  function tyreFitsCar(t) {
+    const c = garage.get(), F = window.WFFit; if (!c || !F) return true;
+    const sz = F.carTyreSizes(c); return sz.length > 0 && sz.every(s => F.parseTyre(s.str) && F.tyreAvail(t, s.str));
+  }
+  const carOnly = (list, kind) => (list || []).filter(kind === 'tyre' ? tyreFitsCar : wheelFitsCar);
+  function noFitHTML(kind) {
+    const c = garage.get(); if (!c) return '';
+    return `<div class="empty nofit"><h3 class="h4">Nothing here fits your ${esc(c.short)}</h3><p class="small">We only show ${kind === 'tyre' ? 'tyres in your car’s size' : 'wheels that fit your car'}. We can source the right ${kind === 'tyre' ? 'tyres' : 'wheels'} for your ${esc(c.short)} to order.</p><div class="flex flex-wrap" style="justify-content:center"><a class="btn btn-primary" href="${BASE}quote.html">Get a quote</a><button class="btn btn-ghost" data-open-garage>Change car</button></div></div>`;
+  }
+
   /* ---------- Booking schedule: 10 start times a day inside opening hours ----------
      Last start is one hour before closing; the gap between slots is rounded down to 15 min,
      e.g. Mon–Fri 09:00–17:00 → 09:00, 09:45 … 15:45 · Sat 09:00–15:00 → 09:00, 09:30 … 13:30. */
@@ -1196,10 +1215,10 @@
     if (pcd) fit.push(item(`Wheels in ${pcd[1]}x${pcd[2]}`, `${BASE}wheels.html?pcd=${pcd[1]}x${pcd[2]}#results`, 'fitment', 'Filtered by bolt pattern (PCD)'));
     if (ts) fit.push(item(`Decode ${ts.str}`, `${BASE}fitment-guide.html?size=${encodeURIComponent(ts.str)}#decoder`, 'ruler', 'What every number means'));
     if (fit.length) groups.push(['Cars & fitment', fit]);
-    const ws = (D.allWheels || []).filter(w => hit(`${w.brand} ${w.name} ${w.look} ${w.colour} ${w.build} ${(w.tags || []).join(' ')} ${w.sizes.map(s => s.d + '"').join(' ')}`)).slice(0, 6);
+    const ws = (D.allWheels || []).filter(wheelFitsCar).filter(w => hit(`${w.brand} ${w.name} ${w.look} ${w.colour} ${w.build} ${(w.tags || []).join(' ')} ${w.sizes.map(s => s.d + '"').join(' ')}`)).slice(0, 6);
     if (ws.length && !ts) groups.push(['Wheels', ws.map(wheelItem)]);
     if (ts && F) ty.push(item(`Tyres in ${ts.str}`, `${BASE}tyres.html?size=${encodeURIComponent(ts.str)}`, 'tyre', `${F.tyresForSize(ts.str).length} options · ${Math.round(F.tyreDiameter(ts))} mm tall`));
-    (D.tyres || []).filter(t => hit(`${t.brand} ${t.name} ${t.type}`)).slice(0, 5).forEach(t => ty.push(tyreItem(t)));
+    (D.tyres || []).filter(tyreFitsCar).filter(t => hit(`${t.brand} ${t.name} ${t.type}`)).slice(0, 5).forEach(t => ty.push(tyreItem(t)));
     if (ty.length) groups.push(['Tyres', ty]);
     const bs = (D.brands || []).filter(b => hit(b.name)).slice(0, 4);
     if (bs.length) groups.push(['Brands', bs.map(b => item(b.name, `${BASE}brand.html?b=${b.slug}`, 'tag', b.type))]);
@@ -1593,7 +1612,7 @@
 
   /* ---------- Public API ---------- */
   const D = window.WF_DATA || {};
-  window.WF = { PROMO, daySlots, SLOTS_PER_DAY, BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
+  window.WF = { PROMO, wheelFitsCar, tyreFitsCar, carOnly, noFitHTML, daySlots, SLOTS_PER_DAY, BASE, store, on, emit, icon, rimSVG, treadSVG, money, fmtDate, esc, garage, cart, quote, wish, compare, modal, openLayer, closeLayer, closeAll, toast, vehiclePicker, carSpecHTML, openGarage, fitInfo, fitBadge, wheelCard, tyreCard, studio, typeStudio, minPrice, openSearch, setTheme, toggleTheme, lenis: null, reduce, $, $$, reveal: r => bindMotion(r || document) };
 
   function boot() {
     renderHeader(); renderFooter(); trackProgress(); preloader(); pageTransitions(); cursor(); motion(); cookieBanner(); renderCompareTray();

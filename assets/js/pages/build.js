@@ -107,7 +107,7 @@ function renderStep() {
 
 function stepDesign() {
   const c = car();
-  const list = (st.range === 'instore' ? D.wheels : D.brandWheels);
+  const list = WF.carOnly(st.range === 'instore' ? D.wheels : D.brandWheels);
   const tile = w => {
     const f = c ? F.wheelFits(w, c) : null;
     const dot = f ? (f.status === 'fits' ? '<i class="ok" title="Fits your car"></i>' : '<i class="nf" title="Doesn’t fit your car"></i>') : '';

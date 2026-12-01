@@ -12,7 +12,8 @@
     const page = d.kind === 'suspension' ? 'suspension.html' : d.kind === 'brakes' ? 'brakes.html' : 'accessories.html';
     return p && { name: `${p.brand ? p.brand + ' ' : ''}${p.name}`, sub: `${money(p.price)} · ${p.desc}`, link: page, media: `<div class="ico">${icon(KIND[d.kind][1])}</div>` };
   }
-  const deals = D.deals.map(d => ({ ...d, p: resolve(d) })).filter(d => d.p).sort((a, b) => a.ends - b.ends);
+  const fitsDeal = d => d.kind === 'wheel' ? WF.wheelFitsCar(D.allWheels.find(x => x.id === d.ref) || { sizes: [] }) : d.kind === 'tyre' ? WF.tyreFitsCar(D.tyres.find(x => x.id === d.ref) || {}) : true;
+  const deals = D.deals.filter(fitsDeal).map(d => ({ ...d, p: resolve(d) })).filter(d => d.p).sort((a, b) => a.ends - b.ends);
   const parts = ms => { ms = Math.max(0, ms); return { d: Math.floor(ms / 864e5), h: Math.floor(ms / H) % 24, m: Math.floor(ms / 6e4) % 60, s: Math.floor(ms / 1e3) % 60 }; };
   const pad = n => String(n).padStart(2, '0');
   const reminders = new Set(WF.store.get('dealReminders', []));

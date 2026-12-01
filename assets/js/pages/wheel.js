@@ -389,7 +389,7 @@ $('#pkg-tyres').addEventListener('click', e => {
 /* ---------- Related ---------- */
 function renderRelated() {
   const score = x => (x.look === w.look ? 3 : 0) + (x.tags?.some(t => w.tags?.includes(t)) ? 2 : 0) + (x.range === w.range ? 1 : 0) + (x.style === w.style ? 1 : 0);
-  const rel = D.allWheels.filter(x => x.id !== w.id).map(x => [x, score(x)]).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
+  const rel = WF.carOnly(D.allWheels).filter(x => x.id !== w.id).map(x => [x, score(x)]).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([x]) => x);
   $('#related').innerHTML = rel.map(x => WF.wheelCard(x)).join('');
 }
 function renderRecent() {

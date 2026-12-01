@@ -207,8 +207,8 @@
   radar(); score();
 
   /* ---------- similar + recently viewed rails ---------- */
-  const sim = D.tyres.filter(x => x.id !== t.id && F.tyreAvail(x, size)).sort((a, b) => (b.type === t.type) - (a.type === t.type) || (b.tier === t.tier) - (a.tier === t.tier)).slice(0, 8);
-  $('#similar').innerHTML = (sim.length ? sim.map(x => WF.tyreCard(x, size)) : D.tyres.filter(x => x.id !== t.id).slice(0, 8).map(x => WF.tyreCard(x))).join('');
+  const sim = WF.carOnly(D.tyres, 'tyre').filter(x => x.id !== t.id && F.tyreAvail(x, size)).sort((a, b) => (b.type === t.type) - (a.type === t.type) || (b.tier === t.tier) - (a.tier === t.tier)).slice(0, 8);
+  $('#similar').innerHTML = (sim.length ? sim.map(x => WF.tyreCard(x, size)) : WF.carOnly(D.tyres, 'tyre').filter(x => x.id !== t.id).slice(0, 8).map(x => WF.tyreCard(x))).join('');
   const recent = prevRecent.map(r => {
     if (r.type === 'wheel') { const x = D.allWheels.find(y => y.id === r.id); return x ? WF.wheelCard(x) : ''; }
     if (r.type === 'tyre') { const x = D.tyres.find(y => y.id === r.id); return x ? WF.tyreCard(x, r.size) : ''; }

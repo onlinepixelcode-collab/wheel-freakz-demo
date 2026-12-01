@@ -1879,3 +1879,37 @@ html { overflow-x: clip; }
 .f-addcar { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; min-height: 52px; padding: 10px 18px; }
 .badge-new { background: var(--ink); color: #fff; border-color: transparent; } [data-theme="dark"] .badge-new { background: #fff; color: var(--ink); }
 .brand-star { color: var(--red); opacity: 1; }
+
+/* ---------- Bigger header logo (all widths) ---------- */
+.site-header .brand-logo { width: clamp(300px, 22vw, 400px); }
+.site-header.is-scrolled .brand-logo { width: clamp(270px, 19vw, 340px); }
+@media (max-width: 1599px) and (min-width: 1440px) { .site-header .brand-logo { width: 272px; } .site-header.is-scrolled .brand-logo { width: 256px; } .main-nav > a, .main-nav .nav-top { padding: 0 9px; } }
+@media (max-width: 1439px) and (min-width: 1280px) { .site-header .brand-logo { width: 252px; } .site-header.is-scrolled .brand-logo { width: 236px; } .main-nav > a, .main-nav .nav-top { padding: 0 8px; } }
+@media (max-width: 1279px) and (min-width: 1181px) { .site-header .brand-logo { width: 214px; } .site-header.is-scrolled .brand-logo { width: 204px; } }
+@media (max-width: 1180px) { .site-header .brand-logo, .site-header.is-scrolled .brand-logo { width: 290px; } }
+@media (max-width: 520px) { .site-header .brand-logo, .site-header.is-scrolled .brand-logo { width: min(250px, calc(100vw - 166px)); } }
+
+/* ---------- Large screens: two-row header ----------
+   Row 1: logo · search bar · icons + Book   Row 2: the page menu */
+.hdr-search { display: none; }
+@media (min-width: 1181px) {
+  :root { --bar-h: 76px; --bar-h-s: 62px; --nav-h: 50px; --header-h: calc(var(--bar-h) + var(--nav-h)); }
+  .site-header .bar { height: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo search actions" "nav nav nav"; column-gap: clamp(20px, 3vw, 48px); row-gap: 0; align-items: center; }
+  .site-header .hdr-l { grid-area: logo; height: var(--bar-h); display: flex; align-items: center; transition: height .4s var(--ease); }
+  .site-header.is-scrolled .hdr-l { height: var(--bar-h-s); }
+  .site-header .brand-logo, .site-header.is-scrolled .brand-logo { width: clamp(300px, 24vw, 400px); }
+  .site-header.is-scrolled .brand-logo { width: clamp(270px, 20vw, 340px); }
+  .hdr-search { grid-area: search; justify-self: center; display: flex; align-items: center; gap: 12px; width: 100%; max-width: 640px; height: 48px; padding: 0 10px 0 18px; border-radius: var(--pill); border: 1.5px solid var(--line-2); background: var(--card); color: var(--text-3); font: inherit; font-size: .95rem; text-align: left; cursor: text; transition: border-color .2s, box-shadow .2s; }
+  .hdr-search:hover { border-color: var(--text-3); }
+  .hdr-search:focus-visible { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+  .hdr-search svg { width: 20px; height: 20px; color: var(--red); flex: none; }
+  .hdr-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-search kbd { flex: none; display: grid; place-items: center; min-width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2); font-family: var(--f-mono); font-size: .8rem; color: var(--text-2); }
+  .site-header .hdr-actions { grid-area: actions; }
+  .site-header .hdr-actions [data-open-search], .site-header .hdr-div { display: none; }
+  .site-header .hdr-actions .hdr-wish { display: inline-grid; }
+  .site-header .main-nav { grid-area: nav; justify-self: stretch; justify-content: center; gap: 6px; height: var(--nav-h); border-top: 1px solid var(--line); }
+  .site-header .main-nav > a, .site-header .main-nav .nav-top { padding: 0 14px; font-size: .98rem; }
+  .site-header .book-cta .bk-x { display: inline; }
+}
+.empty.nofit { text-align: center; padding: clamp(28px, 4vw, 48px) 20px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); background: var(--card); grid-column: 1 / -1; } .empty.nofit .h4 { margin: 0 0 6px; } .empty.nofit .small { max-width: 52ch; margin: 0 auto 16px; }

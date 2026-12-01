@@ -27,7 +27,8 @@
     $('#pk-car').textContent = car ? `Checking: ${car.label}` : 'Add your car';
     $('#pk-title').textContent = car ? `Packages vs your ${car.short}` : 'Pick your car';
     let list = PK.filter(p => make === 'All' || p.make === make);
-    if (car) list = list.slice().sort((a, b) => ((fit(b) || {}).ok ? 1 : 0) - ((fit(a) || {}).ok ? 1 : 0));
+    if (car) list = list.filter(p => (fit(p) || {}).ok);
+    if (car && !list.length) { $('#pk-list').innerHTML = `<div class="empty nofit"><h3 class="h4">No ready-made package for your ${esc(car.short)} yet</h3><p class="small">We build wheel and tyre packages to order for your exact fitment.</p><div class="flex flex-wrap" style="justify-content:center"><a class="btn btn-primary" href="quote.html">Get a package quote</a><button class="btn btn-ghost" data-open-garage>Change car</button></div></div>`; return; }
     $('#pk-list').innerHTML = list.map((p, i) => {
       const w = p.wheel && D.allWheels.find(x => x.id === p.wheel);
       const t = D.tyres.find(x => x.id === p.tyre);
