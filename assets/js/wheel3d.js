@@ -53,7 +53,7 @@ const DEFAULTS = {
   tyreBrand: 'WHEEL FREAKZ', tyreModel: 'SPORT', tyreSize: null,
   pedestal: true, controls: true, zoom: true, autoRotate: 0, spin: 0,
   theme: 'auto', capture: false, view: 'front', exposure: 1.05, maxDPR: 2,
-  faceImage: null, faceTint: null, rimModel: null,
+  faceImage: null, faceTint: null, rimModel: null, brakeModel: null,
 };
 
 /* ---------- Helpers ---------- */
@@ -709,6 +709,27 @@ async function buildWheel(o, base) {
     [[padGeo, padMat, hT + 0.005], [plGeo, plateMat, hT + 0.305], [padGeo, padMat, -hT - 0.305], [plGeo, plateMat, -hT - 0.465]].forEach(([g, m, z]) => { const mesh = new THREE.Mesh(g, m); mesh.position.z = z; calG.add(mesh); }); }
   calG.position.z = discZ;
   root.add(reg('caliper', calG, 'Caliper', -24));
+
+  /* Real brake model (GLB from the client's CAD): disc + bell spin with the wheel, caliper stays put.
+     CAD axis = Z (mm, exported as metres, Y-up), disc mid-plane at z = 0.170 m, bell on the -Z side, caliper on -Y. */
+  if (o.brakeModel) {
+    try {
+      const draco = new DRACOLoader(); draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+      const gl = await new GLTFLoader().setDRACOLoader(draco).loadAsync(base + o.brakeModel);
+      const sc = (discR * 0.98) / 0.1732;   // CAD disc radius 173.2 mm
+      const wrap = node => {
+        const inner = new THREE.Group(); node.position.y -= 0.170; inner.add(node); inner.rotation.x = Math.PI / 2;
+        const outer = new THREE.Group(); outer.add(inner); outer.rotation.y = Math.PI; outer.rotation.z = -Math.PI / 2; outer.scale.setScalar(sc);
+        return outer;
+      };
+      const spinN = gl.scene.getObjectByName('brake_spin'), fixN = gl.scene.getObjectByName('brake_fixed');
+      if (spinN && fixN) {
+        [spinN, fixN].forEach(n => n.traverse(m => { if (m.isMesh) { m.material.envMapIntensity = 1.2; if (/caliper/i.test(m.material.name)) { m.material.color = new THREE.Color(o.caliper); } } }));
+        discG.clear(); discG.add(wrap(spinN));
+        calG.clear(); calG.add(wrap(fixN));
+      }
+    } catch (e) { console.warn('brake model failed, keeping the built-in brake', e); }
+  }
 
   root.userData = { R, Rr, W, OD, parts, faceZ, discZ };
   return root;

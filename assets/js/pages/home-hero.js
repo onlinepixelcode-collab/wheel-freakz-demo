@@ -1,6 +1,6 @@
 /* HOME HERO — real-photo 3D wheel, scroll explode, drag to spin.
    UI state of the dock (finish names, poster swap) lives in home.js; this module drives the 3D stage. */
-import { WheelStage, webglOK } from '../wheel3d.js?v=20261239';
+import { WheelStage, webglOK } from '../wheel3d.js?v=20261241';
 
 const el = document.getElementById('hero-stage');
 const labelsEl = document.getElementById('hero-labels');
@@ -27,7 +27,7 @@ sizeIn.addEventListener('input', () => {
 async function init() {
   if (!webglOK()) return;   // poster image stays
   stage = await WheelStage.create(el, {
-    rimModel: 'assets/models/hero-rim.glb', faceImage: 'assets/img/wheels/face/wf-forged.png', size: 20, width: 10, pedestal: true,
+    rimModel: 'assets/models/hero-rim.glb', brakeModel: 'assets/models/hero-brake.glb', faceImage: 'assets/img/wheels/face/wf-forged.png', size: 20, width: 10, pedestal: true,
     controls: true, zoom: false, spin: reduce ? 0 : 0.35, view: 'hero', maxDPR: 1.75,
     tyreSize: '265/30 ZR20  ·  94Y  ·  EXTRA LOAD',
   });

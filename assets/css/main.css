@@ -1914,3 +1914,12 @@ html { overflow-x: clip; }
 }
 .empty.nofit { text-align: center; padding: clamp(28px, 4vw, 48px) 20px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); background: var(--card); grid-column: 1 / -1; } .empty.nofit .h4 { margin: 0 0 6px; } .empty.nofit .small { max-width: 52ch; margin: 0 auto 16px; }
 .m-quick .m-quick-wide { grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 0; padding-top: 14px; padding-bottom: 14px; } .m-quick .m-quick-wide strong { margin: 0; }
+
+/* ---------- Promotions & Deals in the menu: red with a moving shimmer ---------- */
+.main-nav > a.nav-hot { color: var(--red); font-weight: 800; }
+.main-nav > a.nav-hot span { background: linear-gradient(100deg, var(--red) 0%, var(--red) 36%, #ff6a5e 46%, #ffb0a8 50%, #ff6a5e 54%, var(--red) 64%, var(--red) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: navShimmer 2.8s linear infinite; }
+.main-nav > a.nav-hot:nth-of-type(2) span { animation-delay: -1.4s; }
+@keyframes navShimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@media (prefers-reduced-motion: reduce) { .main-nav > a.nav-hot span { animation: none; -webkit-text-fill-color: var(--red); } }
+.m-quick a[href$="promotions.html"], .m-quick a[href$="deals.html"] { border-color: rgba(225, 6, 0, .35); background: linear-gradient(110deg, var(--red-soft) 30%, rgba(255, 255, 255, .65) 50%, var(--red-soft) 70%); background-size: 250% 100%; animation: navShimmer 3s linear infinite; }
+.m-quick a[href$="promotions.html"] strong, .m-quick a[href$="deals.html"] strong, .m-quick a[href$="promotions.html"] svg, .m-quick a[href$="deals.html"] svg { color: var(--red); }

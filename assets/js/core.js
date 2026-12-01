@@ -572,8 +572,8 @@
           <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Find &amp; Fit')}${panel('tools', 'Find &amp; Fit')}</div>
           <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Portfolio', 'portfolio.html')}${panel('builds', 'Portfolio')}</div>
           <div class="has-menu${grpCur('services')}" data-menu="services">${split('services', 'Services', 'services.html')}${panel('services', 'Services')}</div>
-          <a href="${BASE}promotions.html" ${isCur('promotions.html')}>Promotions</a>
-          <a href="${BASE}deals.html" ${isCur('deals.html')}>Deals</a>
+          <a class="nav-hot" href="${BASE}promotions.html" ${isCur('promotions.html')}><span>Promotions</span></a>
+          <a class="nav-hot" href="${BASE}deals.html" ${isCur('deals.html')}><span>Deals</span></a>
           <a href="${BASE}brands.html" ${isCur('brands.html')}>Brands</a>
           <a href="${BASE}about.html" ${isCur('about.html')}>About</a>
           <a href="${BASE}contact.html" ${isCur('contact.html')}>Contact</a>
