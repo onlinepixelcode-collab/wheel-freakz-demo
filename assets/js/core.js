@@ -1065,7 +1065,7 @@
     const pp = PROMO.wheel[w.id];
     return `<article class="p-card wc${pp ? ' is-promo' : ''}" data-id="${w.id}" data-tilt="4">${pp ? promoRing : ''}
       <div class="p-media wc-media">${w.real ? studio(w.render, `${label} in ${w.colour}`, w.img || '') : typeStudio(w)}
-        <div class="p-tags">${pp ? `<span class="badge badge-promo">Promo -${pp}%</span>` : ''}${w.range === 'order' ? '<span class="badge badge-ink">Special order</span>' : '<span class="badge">In store</span>'}${w.build !== 'Cast' ? `<span class="badge">${esc(w.build)}</span>` : ''}</div>
+        <div class="p-tags">${w.isNew ? '<span class="badge badge-new">New in</span>' : ''}${pp ? `<span class="badge badge-promo">Promo -${pp}%</span>` : ''}${w.range === 'order' ? '<span class="badge badge-ink">Special order</span>' : '<span class="badge">In store</span>'}${w.build !== 'Cast' ? `<span class="badge">${esc(w.build)}</span>` : ''}</div>
         <div class="wc-quick" role="group" aria-label="Quick actions for ${esc(label)}">
           <button class="icon-btn ${compare.has(key) ? 'is-on' : ''}" data-compare='${esc(JSON.stringify({ key, type: 'wheel', id: w.id }))}' aria-label="Compare ${esc(label)}" title="Compare">${icon('compare')}</button>
           <button class="icon-btn ${wish.has(key) ? 'is-on' : ''}" data-wish='${esc(JSON.stringify({ key, type: 'wheel', id: w.id, name: label, price: from * 4, img: w.render }))}' aria-label="Save ${esc(label)} to wishlist" title="Wishlist">${icon('heart')}</button>

@@ -1877,3 +1877,4 @@ html { overflow-x: clip; }
 .badge-promo { background: var(--red); color: #fff; border-color: transparent; box-shadow: 0 6px 16px -6px rgba(225, 6, 0, .7); }
 @media (prefers-reduced-motion: reduce) { .promo-ring { animation: none; background: none; } .p-card.is-promo { border-color: var(--red); } }
 .f-addcar { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; min-height: 52px; padding: 10px 18px; }
+.badge-new { background: var(--ink); color: #fff; border-color: transparent; } [data-theme="dark"] .badge-new { background: #fff; color: var(--ink); }
