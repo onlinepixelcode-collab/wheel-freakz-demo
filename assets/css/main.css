@@ -1685,3 +1685,135 @@ html { overflow-x: clip; }
 .sw-btn--light:hover { background: var(--bg-2); border-color: var(--text-3); }
 .field select.sw-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .field { position: relative; }
+
+/* =========================================================
+   Nav v3 — Wheels and Tyres as their own top-level menus (desktop) + matching mobile sections
+   ========================================================= */
+/* keep the bar on one line at 1181–1279: a slightly narrower logo buys room for the two split items */
+@media (max-width: 1279px) and (min-width: 1181px) {
+  .site-header .bar { gap: 12px; }
+  .site-header .brand-logo { width: 196px; }
+  .site-header.is-scrolled .brand-logo { width: 186px; }
+  .main-nav > a, .main-nav .nav-top { padding: 0 7px; }
+  .main-nav .nav-split { padding-right: 1px; }
+  .main-nav .nav-chev { width: 20px; padding-right: 3px; }
+}
+@media (max-width: 1439px) and (min-width: 1280px) {
+  .book-cta .bk-x { display: none; }
+  .site-header .brand-logo { width: 220px; }
+  .site-header.is-scrolled .brand-logo { width: 206px; }
+}
+@media (max-width: 1599px) and (min-width: 1440px) {
+  .site-header .brand-logo { width: 232px; }
+  .site-header.is-scrolled .brand-logo { width: 220px; }
+  .main-nav > a, .main-nav .nav-top { padding: 0 10px; }
+}
+/* Wheels panel: logo grid ends in an "All brands" tile */
+.mg-logos .mg-logo-all { display: flex; background: transparent; align-items: center; justify-content: center; gap: 4px; padding: 0 6px; white-space: nowrap; height: 52px; border-radius: 12px; border: 1.5px dashed var(--line-2); font-weight: 800; font-size: .8rem; color: var(--text); transition: border-color .2s, color .2s; }
+.mg-logos .mg-logo-all svg { width: 15px; height: 15px; color: var(--red); transition: transform .25s var(--ease); }
+.mg-logos .mg-logo-all:hover { border-color: var(--text); color: var(--red-ink); }
+.mg-logos .mg-logo-all:hover svg { transform: translateX(3px); }
+.mg-list .mg-li-go { width: 15px; height: 15px; color: var(--text-3); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--ease); }
+.mg-list a:hover .mg-li-go, .mg-list a:focus-visible .mg-li-go { opacity: 1; transform: none; color: var(--red); }
+/* Tyres panel */
+.mg-list-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+.mg-types { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mg-types a { display: grid; gap: 2px; padding: 8px 10px; margin: 0 -10px; border-radius: 12px; transition: background .2s, padding .3s var(--ease); }
+.mg-types strong { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 800; font-size: .95rem; color: var(--text); }
+.mg-types strong em { font: 600 .74rem var(--f-mono); color: var(--text-3); }
+.mg-types span { font-size: .8rem; line-height: 1.35; color: var(--text-3); }
+.mg-types a:hover, .mg-types a:focus-visible { background: var(--bg-2); padding-left: 14px; }
+.mg2 .mg-feat-tyre .studio.is-tyre img { width: 50%; bottom: 18%; }
+.mg-size-in { flex: 0 1 220px; font-family: var(--f-mono); }
+.mg-pop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; font-size: .8rem; color: var(--text-3); }
+.mg-pop > span { margin-right: 2px; }
+.mg-pop a { padding: 6px 10px; border-radius: var(--pill); background: var(--card); border: 1px solid var(--line); font: 700 .78rem var(--f-mono); color: var(--text); transition: border-color .2s, background .2s, color .2s; }
+.mg-pop a:hover, .mg-pop a:focus-visible { border-color: var(--text); background: var(--text); color: var(--bg); }
+@media (max-width: 1439px) { .mg-pop a:nth-child(n+6) { display: none; } }
+@media (max-width: 1279px) { .mg-list-2 { column-gap: 14px; } .mg-pop { display: none; } }
+/* mobile: big Wheels / Tyres sections at the top of the menu */
+.m-sec-x .m-sec-btn { min-height: 76px; gap: 14px; }
+.m-sec-x .m-sec-btn .mi { width: 48px; height: 48px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: grid; place-items: center; flex: none; }
+.m-sec-x .m-sec-btn .mi svg { margin: 0; width: 26px; height: 26px; transform: none !important; }
+.m-sec-x .m-sec-t { display: grid; gap: 3px; min-width: 0; }
+.m-sec-x .m-sec-t > span { font-size: 1.35rem; line-height: 1; }
+.m-sec-x .m-sec-t small { font: 600 .76rem var(--f-mono); text-transform: none; color: var(--text-3); }
+.m-sec-x.open .m-sec-btn .mi, .m-sec-x.open .m-sec-btn .mi svg { background: var(--red); color: #fff; }
+.m-sec-x .m-sec-btn > svg:last-child { margin-left: auto; }
+.m-sizes-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-sizes-3 a { font-size: .8rem; }
+.m-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.m-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: var(--pill); border: 1.5px solid var(--line); font-weight: 750; font-size: .9rem; color: var(--text); }
+.m-chips a em { font: 600 .72rem var(--f-mono); font-style: normal; color: var(--text-3); }
+.m-chips a:active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Product cards: no quick "Add to quote" — the whole card opens the product page, where the size is chosen */
+.p-card .p-view { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 38px; padding: 0 14px; border-radius: var(--pill); border: 1.5px solid var(--line-2); font-weight: 800; font-size: .84rem; color: var(--text); white-space: nowrap; pointer-events: none; transition: background .2s, color .2s, border-color .2s; }
+.p-card .p-view svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+.p-card:hover .p-view, .p-card:focus-within .p-view { background: var(--text); border-color: var(--text); color: var(--bg); }
+.p-card:hover .p-view svg, .p-card:focus-within .p-view svg { transform: translateX(3px); }
+.p-card .p-actions { align-items: center; }
+
+/* ---------- Finder v3: 4 tabs, theme-aware sidewall panels + size picker, live summaries ----------
+   Light surface in light mode, dark in dark mode (tokens switch with :root[data-theme]). */
+.finder .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.f-help, .sw-help { margin: 0 0 12px; font-size: .92rem; font-weight: 600; color: var(--text-2); text-align: center; }
+.f-help { text-align: left; }
+.sw-help { position: relative; margin-bottom: 14px; }
+.sw-help b { color: var(--text); font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.sidewall { background: var(--bg-2); color: var(--text); border: 1px solid var(--line); }
+.sidewall .sw-arc { border-color: var(--line); box-shadow: inset 0 0 0 1px var(--line-2), 0 0 0 1px var(--line-2); opacity: .55; }
+.sidewall .sw-sep { color: var(--text-3); }
+.sidewall .sw-cap { color: var(--text); }
+.sidewall .sw-cap em { color: var(--text-3); }
+.sidewall .sw-field:focus-within .sw-cap { color: var(--red-ink); }
+.sidewall .sw-tip { color: var(--text-2); }
+.sidewall select { background-color: var(--card); color: var(--text); border-color: var(--line-2); }
+.sw-btn { background: var(--card); color: var(--text); border-color: var(--line-2); }
+.sw-btn:hover { background: var(--card); border-color: var(--text-3); }
+.sw-btn svg { color: var(--red); }
+.sw-btn[aria-expanded="true"] { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+.sw-pop { background: var(--card); color: var(--text); border-color: var(--line); box-shadow: var(--shadow-lg); -webkit-backdrop-filter: none; backdrop-filter: none; scrollbar-color: var(--line-2) transparent; }
+.sw-pop-head { border-bottom-color: var(--line); }
+.sw-pop-hint, .sw-pop-l { color: var(--text-3); }
+.sw-pop-x { background: var(--bg-2); color: var(--text); }
+.sw-opt { background: var(--bg-2); border-color: var(--line); color: var(--text); }
+.sw-opt.is-pop { background: var(--card); border-color: var(--line-2); }
+.sw-opt:hover { background: var(--card); border-color: var(--text-3); }
+.sw-opt:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+.sw-opt[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 8px 18px -10px rgba(225, 6, 0, .7); }
+.sw-pop-grid--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sw-pop-grid--wide .sw-opt { font-size: 1rem; letter-spacing: .02em; }
+.sw-pop.is-sheet { box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .35); }
+/* wheel specs: three equal boxes, no separators */
+.sidewall--wheel .sw-row { gap: 12px; }
+.sidewall--wheel .sw-btn { min-width: 132px; }
+/* live summary under each panel */
+.f-sum { margin: 12px 0 0; text-align: center; font-size: .95rem; color: var(--text-2); line-height: 1.6; }
+.f-sum b { color: var(--text); }
+.f-sum .chip { min-height: 34px; padding: 4px 12px; margin: 2px; vertical-align: middle; }
+.f-sum--left { text-align: left; margin: 12px 0 0; }
+.f-warn { color: var(--red-ink); font-weight: 700; }
+.sw-actions--one { display: flex; justify-content: center; margin-top: 12px; }
+.sw-actions--one .btn { min-height: 52px; padding-inline: 36px; }
+.sw-actions--one .btn[disabled] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .finder .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; -webkit-mask: none; mask: none; }
+  .finder .tab { padding: 10px 6px; font-size: .84rem; }
+}
+@media (max-width: 560px) {
+  .finder .tab .n { display: none; }
+  .finder .tab { white-space: normal; line-height: 1.15; min-height: 44px; }
+  .sidewall--wheel .sw-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sidewall--wheel .sw-btn { min-width: 0; width: 100%; }
+  .sidewall--wheel .sw-cap { font-size: .66rem; }
+  .sw-actions--one .btn { width: 100%; }
+  .f-help { text-align: center; }
+}
+.p-card .p-view-ico { width: 42px; height: 42px; padding: 0; justify-content: center; }
+.p-card .p-view-ico svg { width: 18px; height: 18px; }
+@media (max-width: 420px) {
+  .finder .sw-actions .rft-seg { flex-wrap: nowrap; }
+  .finder .sw-actions .rft-seg .rft-lbl { display: none; }
+  .finder .sw-actions .rft-seg label span { white-space: nowrap; font-size: .86rem; padding: 0 4px; }
+}

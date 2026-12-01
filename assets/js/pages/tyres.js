@@ -6,13 +6,16 @@
   const car = () => WF.garage.get();
   const WID = [155, 165, 175, 185, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335];
   const PRO = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85];
-  const RIM = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+  const RIM = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
   const TYPES = [['performance', 'Performance', 'gauge', 'Grip and steering feel'], ['touring', 'Comfort', 'shield', 'Quiet, long-lasting'], ['all-season', 'All-season', 'sun', 'Grip in heat and rain'], ['all-terrain', 'All-terrain', 'tyre', 'Gravel & highway'], ['mud-terrain', 'Mud-terrain', 'tyre', 'Serious off-road'], ['track', 'Track', 'bolt', 'Track days'], ['run-flat', 'Run-flat', 'shield', 'Drive on after a puncture']];
 
   /* ---------- state ---------- */
   const c0 = car();
   const VT = window.WF_VT; let vt = VT ? VT.byId(q.get('vt')) : null;   // ?vt= preset from Shop by vehicle type
-  let front = F.parseTyre(q.get('size') || (vt && vt.size) || (c0 && c0.front.tyre) || '225/40 R18');
+  // a size we can't read (e.g. a non-metric "7.50 R16") never crashes the page: fall back and say so
+  const asked = q.get('size') || (vt && vt.size) || (c0 && c0.front.tyre) || '225/40 R18';
+  let unread = F.parseTyre(asked) ? '' : asked;
+  let front = F.parseTyre(asked) || F.parseTyre('225/40 R18');
   let rear = q.get('rear') ? F.parseTyre(q.get('rear')) : (!q.get('size') && !vt && c0 && c0.staggered ? F.parseTyre(c0.rear.tyre) : null);
   const S = { brand: new Set(q.get('brand') ? [q.get('brand')] : []), type: new Set(q.get('type') ? [q.get('type')] : vt ? vt.tyreTypes : []), price: null, min: [0, 0, 0, 0, 0], rft: q.get('rft') === '1' ? '1' : q.get('rft') === 'std' ? 'std' : '', today: false, sort: 'rec' };
 
@@ -31,7 +34,7 @@
   $('#s-stag').addEventListener('change', e => { $('#rear-pick').hidden = !e.target.checked; rear = e.target.checked ? readSize('#r') : null; });
   $('#s-go').addEventListener('click', () => { front = readSize('#s'); rear = $('#s-stag').checked ? readSize('#r') : null; pushUrl(); update(); scrollRes(); });
   function scrollRes() { document.getElementById('results').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
-  function pushUrl() { const u = new URLSearchParams(); if (vt) u.set('vt', vt.id); u.set('size', front.str); if (rear) u.set('rear', rear.str); history.replaceState(null, '', '?' + u); }
+  function pushUrl() { unread = ''; const u = new URLSearchParams(); if (vt) u.set('vt', vt.id); u.set('size', front.str); if (rear) u.set('rear', rear.str); if (S.type.size === 1 && !vt) u.set('type', [...S.type][0]); if (S.rft) u.set('rft', S.rft); history.replaceState(null, '', '?' + u); }
 
   /* ---------- vehicle tab ---------- */
   function renderCarPanel() {
@@ -79,7 +82,7 @@
 
   /* ---------- filtering ---------- */
   const typeOK = t => !S.type.size || S.type.has(t.type) || (S.type.has('run-flat') && t.rft);
-  function avail(t) { return F.tyreAvail(t, front) && (!rear || F.tyreAvail(t, rear)); }
+  function avail(t) { return !unread && F.tyreAvail(t, front) && (!rear || F.tyreAvail(t, rear)); }
   function pass(t, skip) {
     if (!avail(t)) return false;
     if (skip !== 'brand' && S.brand.size && !S.brand.has(t.brand)) return false;
@@ -136,11 +139,12 @@
     const list = sorted(D.tyres.filter(t => pass(t)));
     const c = car();
     const forCar = c && c.front.tyre.replace(/\s+/g, '') === front.str.replace(/\s+/g, '');
-    $('#res-title').innerHTML = `We found <span class="n" data-nt>${list.length}</span> tyres · <span class="mono" style="letter-spacing:0">${esc(front.str)}${rear ? ' + ' + esc(rear.str) : ''}</span>${forCar ? ` for your ${esc(c.short)}` : ''} — <button id="edit-size">Edit</button>`;
+    $('#res-title').innerHTML = `We found <span class="n" data-nt>${list.length}</span> tyres · <span class="mono" style="letter-spacing:0">${esc(unread || front.str)}${rear && !unread ? ' + ' + esc(rear.str) : ''}</span>${forCar ? ` for your ${esc(c.short)}` : ''} — <button id="edit-size">Edit</button>`;
     FX.tween($('[data-nt]'), list.length);
     $('#edit-size').onclick = () => { document.querySelector('.ty-hero').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('#s-w').focus(), 500); };
     document.querySelectorAll('[data-res-n]').forEach(n => n.textContent = list.length);
     $('#empty').hidden = list.length > 0;
+    renderEmpty(list.length);
     if (rear) {
       grid.className = 'pair-grid';
       grid.innerHTML = list.map(t => {
@@ -163,6 +167,30 @@
     WF.quote.add({ key: `tyre:${t.id}:${p.r}`, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${p.r} (rear)`, price: p.pr, qty: 2, img: `assets/img/renders/tyre-${t.id}.png`, meta: 'Rear axle · fitted & balanced' });
     WF.toast('Staggered set of 4 added to your quote', { icon: 'quote', link: 'quote.html', linkText: 'View quote' });
   });
+  /* ---------- empty state: exact answers only, never a "near enough" tyre ---------- */
+  const emptyEl = $('#empty'), emptyH = emptyEl.querySelector('h3'), emptyP = emptyEl.querySelector('p');
+  function renderEmpty(n) {
+    if (n) return;
+    const sizes = [front].concat(rear ? [rear] : []);
+    const fake = sizes.find(s => !F.sizeKnown(s));
+    const none = sizes.find(s => !D.tyres.some(t => F.tyreAvail(t, s)));
+    const chips = s => F.closestSizes(s, 4).map(x => `<button class="chip" data-near="${esc(x)}"><b class="mono">${esc(x)}</b> <span class="count">${F.tyresForSize(x).length}</span></button>`).join('');
+    if (unread) {
+      emptyH.textContent = `We can’t search “${unread}” online`;
+      emptyP.innerHTML = `That size isn’t in the standard width/profile/rim format, so we won’t guess. <a class="text-link" href="quote.html">Ask us for ${esc(unread)} tyres</a> and we’ll quote the exact size.`;
+    } else if (fake) {
+      emptyH.textContent = `No exact match for ${fake.str}`;
+      emptyP.innerHTML = `${esc(fake.str)} isn’t a tyre size that’s made, so we won’t show “close enough” tyres. Double-check the three numbers on your sidewall. Closest real sizes (a different size — check with us before fitting):<span class="f-chips mt-2" style="justify-content:center">${chips(fake)}</span>`;
+    } else if (none) {
+      emptyH.textContent = `No tyres listed in ${none.str} yet`;
+      emptyP.innerHTML = `${esc(none.str)} is a real size, it’s just not in our online catalogue. We source it to order — <a class="text-link" href="quote.html">request a quote</a> or <a class="text-link" href="${esc(D.business.whatsapp)}" target="_blank" rel="noopener">WhatsApp us</a> and we’ll confirm price and stock.`;
+    } else {
+      emptyH.textContent = 'Nothing in that combo.';
+      emptyP.textContent = 'Loosen the rating sliders, brand or type filters — or ask us to source it.';
+    }
+  }
+  emptyEl.addEventListener('click', e => { const b = e.target.closest('[data-near]'); if (!b) return; front = F.parseTyre(b.dataset.near); rear = null; syncPickers(); drawDiagram(); pushUrl(); update(); scrollRes(); });
+
   /* ---------- vehicle-type chip (removable) ---------- */
   const vtBox = document.createElement('div'); vtBox.className = 'active-filters'; document.querySelector('#results .res-head').after(vtBox);
   function renderVt() {

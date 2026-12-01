@@ -3,13 +3,15 @@
    One source of truth for the home selector, wheels.html?vt= and tyres.html?vt=.
    Every type is an honest filter over the real catalogue in data.js:
    - wheels: a wheel matches when at least one of its sizes sits in the diameter range AND is drilled
-     for one of the PCDs (brand-catalogue wheels are drilled to order, so `custom` matches any PCD),
+     for one of the PCDs (brand-catalogue wheels are drilled to order: `custom` matches 4/5-stud PCDs only),
      plus an optional style test for performance / classic builds.
    - tyres: the tyre types we recommend, checked against a typical factory size for that kind of car
      (the size is pre-filled on tyres.html and can be changed there).
    ========================================================= */
 (function () {
-  const has = (arr, list) => arr.includes('custom') || arr.some(p => list.includes(p));
+  // brand-catalogue wheels are drilled to order for 4- and 5-stud hubs only (same rule as WFFit.wheelSizeFit),
+  // so they never count as a 6-stud bakkie wheel
+  const has = (arr, list) => arr.some(p => list.includes(p)) || (arr.includes('custom') && list.some(p => parseInt(p, 10) < 6));
   const T = [
     {
       id: 'hatch', label: 'Hatchback', short: 'Hatch', examples: 'Polo · Golf · Fiesta · i20 · 1 Series',
@@ -40,7 +42,8 @@
       img: 'assets/img/builds/ute-silver.jpg', pos: '62% 60%', alt: 'Lowered silver Chevrolet Utility bakkie on polished deep-dish wheels',
       d: [17, 22], pcd: ['6x139.7', '6x114.3'],
       tyreTypes: ['all-terrain', 'mud-terrain'], size: '265/65 R17',
-      line: 'Six-stud double-cabs: wheels drilled to order, A/T and M/T rubber.',
+      line: 'Six-stud double-cabs: load-rated wheels sourced to your bakkie, A/T and M/T rubber.',
+      emptyText: 'Six-stud bakkie wheels (6x139.7 / 6x114.3) aren’t in the online catalogue — we source them to your bakkie’s exact PCD, offset and load rating. Request a quote, or add your bakkie in the finder to check fitment.',
       tyreText: 'All-terrain · Mud-terrain',
       note: 'Half-ton bakkies (Utility, NP200, Bantam) are 4-stud: use the finder for those.',
     },

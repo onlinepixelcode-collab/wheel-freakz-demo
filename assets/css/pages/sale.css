@@ -96,3 +96,13 @@
 @media (max-width: 860px) { .page-sale .sl-cta-in { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .page-sale .sl-cta-btns .btn { flex: 1 1 100%; } }
 @media (max-width: 520px) { .page-sale .sl-media { aspect-ratio: 16 / 11; } .page-sale .sl-ico svg { width: 56px; height: 56px; } }
+
+/* whole card opens the product page (no quick add-to-quote on promotions) */
+.page-sale .sl-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.page-sale .sl-link:focus-visible { outline: none; }
+.page-sale .sl-card:has(.sl-link:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
+.page-sale .sl-actions { margin-top: auto; padding-top: 10px; }
+.page-sale .sl-view { flex: 1; justify-content: center; pointer-events: none; }
+.page-sale .sl-view svg { transition: transform .3s var(--ease); }
+.page-sale .sl-card:hover .sl-view { background: var(--text); border-color: var(--text); color: var(--bg); }
+.page-sale .sl-card:hover .sl-view svg { transform: translateX(3px); }

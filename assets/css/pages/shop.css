@@ -273,7 +273,7 @@
 .sw-tile.is-spot .studio img, .sw-tile:hover .studio img { transform: translateX(-50%) rotate(-24deg) scale(1.05); }
 .sw-tile.is-spot .studio .ped i, .sw-tile:hover .studio .ped i { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px color-mix(in srgb, var(--red) 50%, transparent), 0 0 34px 10px color-mix(in srgb, var(--red) 34%, transparent); }
 :root[data-theme="dark"] .sw-tile.is-spot .studio .ped i, :root[data-theme="dark"] .sw-tile:hover .studio .ped i { box-shadow: inset 0 0 0 2px #fff, 0 0 40px 12px rgba(255,255,255,.38), 0 0 60px 16px color-mix(in srgb, var(--red) 28%, transparent); }
-.sw-cap { position: absolute; left: 10px; bottom: 9px; z-index: 2; font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; color: var(--text); background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 3px 9px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
+.sw-tile .sw-cap { position: absolute; left: 10px; bottom: 9px; z-index: 2; font-family: var(--f-wall); font-style: italic; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; color: var(--text); background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 3px 9px; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); white-space: nowrap; max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
 .sw-tile.is-spot .sw-cap, .sw-tile:hover .sw-cap, .sw-tile a:focus-visible .sw-cap { opacity: 1; transform: none; }
 .sw-spot { margin: clamp(26px, 3.6vw, 48px) 0 0; font-size: .9rem; color: var(--text-2); min-height: 1.5em; }
 .sw-spot .wall { color: var(--red-ink); margin-right: 6px; }
@@ -287,7 +287,7 @@
   .sw-tile:nth-child(n+5) { display: none; }
   .sw-tile:nth-child(3n+2) { transform: none; }
   .sw-tile { border-radius: 14px; }
-  .sw-cap, .sw-spot { display: none; }
+  .sw-tile .sw-cap, .sw-spot { display: none; }
   .sw-title { font-size: clamp(2.5rem, 11vw, 4.6rem); margin: 10px 0 12px; }
   .sw-stats { margin: 16px 0; }
 }

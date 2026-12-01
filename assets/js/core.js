@@ -195,9 +195,8 @@
 
   /* ---------- Header ---------- */
   const NAV = {
+    /* parts & extras that used to live in the "Showroom" menu; now linked from the Wheels / Tyres panels and the mobile "Parts & deals" section */
     shop: [
-      ['wheels.html', 'wheel', 'Wheels', '300+ styles, fitment-checked'],
-      ['tyres.html', 'tyre', 'Tyres', 'By vehicle, size or brand'],
       ['packages.html', 'package', 'Wheel & Tyre Packages', 'Pre-matched, fitted & balanced'],
       ['suspension.html', 'spring', 'Suspension', 'Springs, coilovers, shocks'],
       ['brakes.html', 'brake', 'Brakes', 'Big brake kits, pads, discs'],
@@ -258,7 +257,6 @@
   const mgRow = (h, i, t, s, cls = '') => `<li><a class="mg-row ${cls}" ${navAttrs(h)}><span class="mi">${icon(i)}</span><span><strong>${t}</strong><span>${s}</span></span></a></li>`;
   const mgBig = (h, t, s, extra = '', cls = '') => `<li><a class="mg-big ${cls}" ${navAttrs(h)}><strong>${t}${extra}</strong><span>${s}</span>${icon('arrow', 'mg-go')}</a></li>`;
   const mgHead = t => `<p class="mg-label">${t}</p>`;
-  const BRAND_LOGOS = [['rotiform', 'Rotiform', 'svg'], ['bbs', 'BBS', 'svg'], ['vossen', 'Vossen', 'svg'], ['work-wheels', 'Work Wheels', 'svg'], ['michelin', 'Michelin', 'svg'], ['pirelli', 'Pirelli', 'svg']];
   let featPick = null;
   function featuredWheel() {
     const real = (D.wheels || []).filter(w => w.real);
@@ -275,24 +273,26 @@
       : f.status === 'unknown' ? `<button type="button" class="mg-fit" data-open-garage>${icon('garage')} Add your car to check fit</button>`
         : `<a class="mg-fit" href="${BASE}wheels.html#results">${icon('info')} Not for your ${esc(f.car.short || f.car.label)} · see what fits</a>`;
   }
-  function vehicleBarHTML() {
+  function vehicleBarHTML(id = 'mg-veh') {
     const car = garage.get();
     return `<form class="mg-bar" data-mi data-veh-form role="search" aria-label="Find wheels and tyres for your car">
-      <label class="mg-bar-k" for="mg-veh">${icon('fitment')} Find by vehicle</label>
-      <input class="mg-bar-in" id="mg-veh" name="car" type="text" placeholder="Type your car, e.g. 2018 Golf 7 GTI" autocomplete="off" enterkeyhint="go">
+      <label class="mg-bar-k" for="${id}">${icon('fitment')} Find by vehicle</label>
+      <input class="mg-bar-in" id="${id}" name="car" type="text" placeholder="Type your car, e.g. 2018 Golf 7 GTI" autocomplete="off" enterkeyhint="go">
       <button class="btn btn-primary btn-sm" type="submit">Find fitment ${icon('arrow')}</button>
       ${car ? `<span class="mg-bar-car">Your car: <button type="button" class="text-link" data-open-garage>${esc(car.label)}</button></span>` : ''}
     </form>`;
   }
 
-  function megaShop() {
-    const all = D.allWheels || [], tyres = D.tyres || [], pk = D.packages || [];
+  const WHEEL_LOGOS = [['rotiform', 'Rotiform', 'svg'], ['bbs', 'BBS', 'svg'], ['vossen', 'Vossen', 'svg'], ['work-wheels', 'Work Wheels', 'svg'], ['avant-garde', 'Avant Garde', 'png']];
+  /* Wheels panel: shop links · size & look · wheel brands + "complete the set" · featured wheel · vehicle bar */
+  function megaWheels() {
+    const all = D.allWheels || [], pk = D.packages || [];
     const dias = uniq(all.flatMap(w => w.sizes.map(s => s.d))).filter(d => d >= 15 && d <= 22).sort((a, b) => a - b);
-    const looks = countBy(all, w => w.look).slice(0, 5).map(x => x[0]);
-    const tb = countBy(tyres, t => t.brand).slice(0, 6);
+    const looks = countBy(all, w => w.look).slice(0, 6);
     const live = (D.deals || []).filter(d => !d.ends || d.ends > Date.now()).length;
     const pkFrom = pk.length ? Math.min(...pk.map(p => p.price)) : 0;
-    const na = (D.newArrivals || []).slice(0, 3);
+    const naAll = D.newArrivals || [], na = naAll.slice(0, 3);
+    const wb = (D.brands || []).filter(b => b.type === 'wheel');
     const fw = featuredWheel();
     const feat = fw ? (() => {
       const w = fw.w, sizes = uniq(w.sizes.map(s => s.d)).sort((a, b) => a - b).join('/') + '"';
@@ -308,33 +308,88 @@
     return `<div class="mg2">
       <div class="mg2-main">
         <div class="mg2-col" data-mi>
-          ${mgHead('The showroom')}
+          ${mgHead('Shop wheels')}
           <ul class="mg-bigs">
-            ${mgBig('wheels.html', 'Wheels', `${all.length} styles, fitment-checked`)}
-            ${mgBig('tyres.html', 'Tyres', `${tyres.length} ranges, fitted &amp; balanced`)}
-            ${mgBig('packages.html', 'Wheel &amp; tyre packages', pk.length ? `${pk.length} packages from ${money(pkFrom)}` : 'Pre-matched, fitted &amp; balanced')}
-            ${mgBig('promotions.html', 'Promotions', 'Was/now demo prices on selected items', '', 'is-promo')}
+            ${mgBig('wheels.html', 'All wheels', `${all.length} styles, fitment-checked`)}
+            ${mgBig('index.html#new-in', 'New arrivals', naAll.length ? `${naAll.length} sets just landed in Randburg` : 'Just landed in the Randburg showroom')}
+            ${mgBig('promotions.html?type=wheel', 'Wheel promotions', 'Was/now demo prices on selected sets', '', 'is-promo')}
             ${mgBig('deals.html', 'Deals', live ? `${live} live offers with countdowns` : 'Limited offers &amp; countdowns', live ? `<em class="mg-pill">${live}</em>` : '')}
-            ${mgBig('index.html#new-in', 'New arrivals', 'Just landed in the Randburg showroom')}
+            ${mgBig('packages.html', 'Wheel &amp; tyre packages', pk.length ? `${pk.length} packages from ${money(pkFrom)}` : 'Pre-matched, fitted &amp; balanced')}
           </ul>
-          <p class="mg-also">Also: <a href="${BASE}suspension.html">Suspension</a><a href="${BASE}brakes.html">Brakes</a><a href="${BASE}accessories.html">Spacers &amp; accessories</a></p>
         </div>
         <div class="mg2-col" data-mi>
           ${mgHead('Wheels by size')}
           <div class="mg-sizes">${dias.map(d => `<a href="${BASE}wheels.html?d=${d}#results" aria-label="${d} inch wheels">${d}"</a>`).join('')}</div>
           ${mgHead('Wheels by look')}
-          <ul class="mg-list">${looks.map(l => `<li><a href="${BASE}wheels.html?look=${encodeURIComponent(l)}#results">${esc(l)}</a></li>`).join('')}</ul>
+          <ul class="mg-list">${looks.map(([l, n]) => `<li><a href="${BASE}wheels.html?look=${encodeURIComponent(l)}#results">${esc(l)} <em>${n}</em></a></li>`).join('')}</ul>
         </div>
         <div class="mg2-col" data-mi>
-          ${mgHead('Tyres by brand')}
-          <ul class="mg-list">${tb.map(([b, n]) => `<li><a href="${BASE}tyres.html?brand=${encodeURIComponent(b)}#results">${esc(b)} <em>${n}</em></a></li>`).join('')}</ul>
-          ${mgHead('Brands we fit')}
-          <div class="mg-logos">${BRAND_LOGOS.map(([s, n, ext]) => `<a href="${BASE}brand.html?b=${s}" aria-label="${n}"><img src="${BASE}assets/img/brands/${s}.${ext}" alt="${n}" loading="lazy" decoding="async"></a>`).join('')}</div>
-          <a class="mg-more" href="${BASE}brands.html">All ${(D.brands || []).length} brands ${icon('arrow')}</a>
+          ${mgHead('Wheel brands')}
+          <div class="mg-logos">${WHEEL_LOGOS.filter(x => wb.some(b => b.slug === x[0])).map(([s, n, ext]) => `<a href="${BASE}brand.html?b=${s}" aria-label="${n}"><img src="${BASE}assets/img/brands/${s}.${ext}" alt="${n}" loading="lazy" decoding="async"></a>`).join('')}<a class="mg-logo-all" href="${BASE}brands.html" aria-label="All ${wb.length} wheel brands">All brands ${icon('arrow')}</a></div>
+          ${mgHead('Complete the set')}
+          <ul class="mg-list">
+            <li><a href="${BASE}accessories.html">Spacers &amp; accessories ${icon('arrow', 'mg-li-go')}</a></li>
+            <li><a href="${BASE}suspension.html">Suspension ${icon('arrow', 'mg-li-go')}</a></li>
+            <li><a href="${BASE}brakes.html">Brakes ${icon('arrow', 'mg-li-go')}</a></li>
+          </ul>
         </div>
       </div>
       ${feat}
-    </div>${vehicleBarHTML()}`;
+    </div>${vehicleBarHTML('mg-veh-w')}`;
+  }
+
+  /* Tyres panel: shop links · by brand (counts) · by type (counts) · featured tyre / your size · tyre-size bar */
+  const TYRE_TYPES = [['performance', 'Performance', 'Grip for sports cars &amp; hot hatches'], ['touring', 'Touring', 'Quiet, comfortable, long-lasting'], ['all-terrain', 'All-terrain', 'Bakkies &amp; SUVs, on and off road'], ['run-flat', 'Run-flat', 'Keep driving after a puncture'], ['mud-terrain', 'Mud-terrain', 'Serious off-road traction'], ['track', 'Track', 'Road-legal track-day rubber'], ['all-season', 'All-season', 'One tyre for every weather']];
+  const POP_SIZES = ['195/65 R15', '205/55 R16', '225/45 R17', '225/40 R18', '245/35 R19', '255/35 R20'];
+  function megaTyres() {
+    const tyres = D.tyres || [], F = window.WFFit, pk = D.packages || [];
+    const tb = countBy(tyres, t => t.brand);
+    const nType = k => k === 'run-flat' ? tyres.filter(t => t.type === 'run-flat' || t.rft).length : tyres.filter(t => t.type === k).length;
+    const types = TYRE_TYPES.map(([k, l, s]) => [k, l, s, nType(k)]).filter(x => x[3]).slice(0, 6);
+    const typeHref = k => k === 'run-flat' ? 'tyres.html?rft=1#results' : `tyres.html?type=${k}#results`;
+    const car = garage.get(), carSize = car && car.front && car.front.tyre;
+    const ft = tyres.find(t => t.id === 'michelin-ps4s') || tyres[0];
+    let feat = '';
+    if (ft) {
+      const size = carSize && F && F.tyreAvail && F.tyreAvail(ft, carSize) ? carSize : '225/40 R18';
+      const price = F && F.tyrePrice ? F.tyrePrice(ft, size) : ft.base;
+      feat = `<aside class="mg-feat" data-mi>
+        <a class="mg-feat-card" href="${BASE}tyre.html?id=${ft.id}&amp;size=${encodeURIComponent(size)}">
+          <div class="mg-feat-media mg-feat-tyre">${studio(`assets/img/renders/tyre-${ft.id}.png`, `${ft.brand} ${ft.name} tyre`, 'assets/img/renders/tyre-generic.png', 'is-tyre')}<span class="mg-feat-k">Most quoted</span></div>
+          <div class="mg-feat-body"><strong>${esc(ft.brand)} ${esc(ft.name)}</strong><span class="mg-sub">${esc(ft.type.replace('-', ' '))} · ${size}</span><span class="mg-price"><small>Per tyre, fitted · from</small> ${money(price)}</span></div>
+        </a>
+        ${carSize ? `<a class="mg-fit is-ok" href="${BASE}tyres.html?size=${encodeURIComponent(carSize)}#results">${icon('check')} Your ${esc(car.short || car.label)}: ${esc(carSize)} · see tyres</a>` : `<button type="button" class="mg-fit" data-open-garage>${icon('garage')} Add your car to see your size</button>`}
+      </aside>`;
+    }
+    return `<div class="mg2">
+      <div class="mg2-main">
+        <div class="mg2-col" data-mi>
+          ${mgHead('Shop tyres')}
+          <ul class="mg-bigs">
+            ${mgBig('tyres.html', 'All tyres', `${tyres.length} ranges, fitted &amp; balanced`)}
+            ${mgBig('tyres.html#ty-search', 'Find by tyre size', 'Read it off your sidewall, e.g. 225/40 R18')}
+            ${mgBig('promotions.html?type=tyre', 'Tyre promotions', 'Was/now demo prices on selected tyres', '', 'is-promo')}
+            ${mgBig('packages.html', 'Wheel &amp; tyre packages', pk.length ? `${pk.length} pre-matched packages` : 'Pre-matched, fitted &amp; balanced')}
+          </ul>
+          <p class="mg-also">Also fitted here: <a href="${BASE}suspension.html">Suspension</a><a href="${BASE}brakes.html">Brakes</a><a href="${BASE}deals.html">Deals</a></p>
+        </div>
+        <div class="mg2-col" data-mi>
+          ${mgHead('Tyres by brand')}
+          <ul class="mg-list mg-list-2">${tb.map(([b, n]) => `<li><a href="${BASE}tyres.html?brand=${encodeURIComponent(b)}#results">${esc(b)} <em>${n}</em></a></li>`).join('')}</ul>
+        </div>
+        <div class="mg2-col" data-mi>
+          ${mgHead('Tyres by type')}
+          <ul class="mg-types">${types.map(([k, l, s, n]) => `<li><a href="${BASE}${typeHref(k)}"><strong>${l} <em>${n}</em></strong><span>${s}</span></a></li>`).join('')}</ul>
+        </div>
+      </div>
+      ${feat}
+    </div>
+    <form class="mg-bar" data-mi data-size-form role="search" aria-label="Find tyres by size">
+      <label class="mg-bar-k" for="mg-size">${icon('tyre')} Find by tyre size</label>
+      <input class="mg-bar-in mg-size-in" id="mg-size" name="size" type="text" placeholder="e.g. 225/40 R18" autocomplete="off" enterkeyhint="go" inputmode="text">
+      <button class="btn btn-primary btn-sm" type="submit">Show tyres ${icon('arrow')}</button>
+      <span class="mg-pop"><span>Popular:</span>${POP_SIZES.map(s => `<a href="${BASE}tyres.html?size=${encodeURIComponent(s)}#results">${s}</a>`).join('')}</span>
+    </form>`;
   }
 
   function megaTools() {
@@ -407,7 +462,7 @@
       </aside>
     </div>`;
   }
-  const MEGAS = { shop: megaShop, tools: megaTools, builds: megaBuilds, services: megaServices };
+  const MEGAS = { wheels: megaWheels, tyres: megaTyres, tools: megaTools, builds: megaBuilds, services: megaServices };
   function fillMega(id) {
     const p = document.getElementById('mega-' + id); if (!p) return;
     const inner = p.querySelector('.mega-in');
@@ -419,6 +474,8 @@
   /* ----- Mobile side menu content ----- */
   const mRow = (h, i, t, s) => `<a class="m-row" ${navAttrs(h)}><span class="mi">${icon(i)}</span><span><strong>${t}</strong>${s ? `<span>${s}</span>` : ''}</span>${icon('arrow', 'm-go')}</a>`;
   const mSec = (id, label, count, body) => `<div class="m-sec" data-mstag><button class="m-sec-btn" type="button" aria-expanded="false" aria-controls="m-sec-${id}"><span>${label}</span>${count ? `<em>${count}</em>` : ''}${icon('plus')}</button><div class="m-sec-body" id="m-sec-${id}" inert><div class="m-sec-in">${body}</div></div></div>`;
+  /* big top-level section (Wheels / Tyres): icon tile + title + count, same accordion behaviour as mSec */
+  const mSecX = (id, ic, label, sub, body) => `<div class="m-sec m-sec-x" data-mstag><button class="m-sec-btn" type="button" aria-expanded="false" aria-controls="m-sec-${id}"><span class="mi">${icon(ic)}</span><span class="m-sec-t"><span>${label}</span><small>${sub}</small></span>${icon('plus')}</button><div class="m-sec-body" id="m-sec-${id}" inert><div class="m-sec-in">${body}</div></div></div>`;
   function mobileMenuHTML() {
     const b = D.business || {}, all = D.allWheels || [];
     const dias = uniq(all.flatMap(w => w.sizes.map(s => s.d))).filter(d => d >= 15 && d <= 22).sort((a, b) => a - b);
@@ -438,15 +495,15 @@
         <div class="m-scroll" data-lenis-prevent>
           <div class="m-results s-results" data-search-box aria-live="polite"></div>
           <div class="m-body">
+            ${mSecX('wheels', 'wheel', 'Wheels', `${all.length} styles`, `${mRow('wheels.html', 'wheel', 'All wheels', 'Fitment-checked for your car')}<p class="m-label">Wheels by size</p><div class="m-sizes">${dias.map(d => `<a href="${BASE}wheels.html?d=${d}#results" aria-label="${d} inch wheels">${d}"</a>`).join('')}</div><p class="m-label">By look</p><div class="m-chips">${countBy(all, w => w.look).slice(0, 6).map(([l]) => `<a href="${BASE}wheels.html?look=${encodeURIComponent(l)}#results">${esc(l)}</a>`).join('')}</div>${mRow('index.html#new-in', 'sparkle', 'New arrivals', 'Just landed in the showroom')}${mRow('brands.html', 'tag', 'Wheel brands', 'Rotiform, BBS, Work, Vossen…')}${mRow('promotions.html?type=wheel', 'tag', 'Wheel promotions', 'Was/now demo prices')}`)}
+            ${mSecX('tyres', 'tyre', 'Tyres', `${(D.tyres || []).length} ranges`, `${mRow('tyres.html', 'tyre', 'All tyres', 'Fitted &amp; balanced in our bays')}${mRow('tyres.html#ty-search', 'ruler', 'Find by tyre size', 'Read it off your sidewall')}<p class="m-label">Popular sizes</p><div class="m-sizes m-sizes-3">${POP_SIZES.map(s => `<a href="${BASE}tyres.html?size=${encodeURIComponent(s)}#results">${s}</a>`).join('')}</div><p class="m-label">By type</p><div class="m-chips">${TYRE_TYPES.slice(0, 4).map(([k, l]) => `<a href="${BASE}${k === 'run-flat' ? 'tyres.html?rft=1#results' : `tyres.html?type=${k}#results`}">${l}</a>`).join('')}</div><p class="m-label">By brand</p><div class="m-chips">${countBy(D.tyres || [], t => t.brand).map(([b, n]) => `<a href="${BASE}tyres.html?brand=${encodeURIComponent(b)}#results">${esc(b)} <em>${n}</em></a>`).join('')}</div>${mRow('promotions.html?type=tyre', 'tag', 'Tyre promotions', 'Was/now demo prices')}`)}
             <button class="m-car" type="button" data-open-garage data-mstag><span class="gi">${icon('garage')}</span><span><span class="m-car-t">Add your car</span><span class="m-car-s">See what fits on every wheel & tyre</span></span>${icon('arrow')}</button>
             <div class="m-mine" data-mstag><a href="${BASE}quote.html">${icon('quote')}<span>My quote</span><span class="m-count dot" data-count="quote"></span></a><a href="${BASE}garage.html#wishlist">${icon('heart')}<span>Wishlist</span><span class="m-count dot" data-count="wish"></span></a></div>
             <div class="m-quick" data-mstag>
-              <a href="${BASE}wheels.html">${icon('wheel')}<strong>Wheels</strong></a>
-              <a href="${BASE}tyres.html">${icon('tyre')}<strong>Tyres</strong></a>
               <a href="${BASE}wheels.html#finder">${icon('fitment')}<strong>Find my fitment</strong></a>
               <a href="${BASE}visualise.html">${icon('camera')}<strong>Visualise on my car</strong></a>
             </div>
-            ${mSec('shop', 'Showroom', NAV.shop.length, `<p class="m-label">Wheels by size</p><div class="m-sizes">${dias.map(d => `<a href="${BASE}wheels.html?d=${d}#results" aria-label="${d} inch wheels">${d}"</a>`).join('')}</div>${NAV.shop.map(([h, i, t, s]) => mRow(h, i, t, s)).join('')}`)}
+            ${mSec('shop', 'Parts &amp; deals', NAV.shop.length, NAV.shop.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
             ${mSec('tools', 'Tools', NAV.tools.length, NAV.tools.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
             ${mSec('builds', 'Build Wall', (D.builds || []).length, `<div class="m-shots">${bs.map(x => `<a href="${BASE}build-wall.html?b=${x.id}"><img src="${BASE}assets/img/builds/${x.img}-sm.jpg" alt="" loading="lazy" decoding="async"><span>${esc(x.car)}</span></a>`).join('')}</div>${mRow('build-wall.html', 'grid', 'See all builds', 'Real cars, fitted in our bays')}`)}
             ${mSec('services', 'Services', (D.services || []).length, (D.services || []).map(s => mRow(`services.html#${s.id}`, s.icon, esc(s.name), `${durStr(s.mins)} · ${s.fromLabel ? esc(s.fromLabel) : 'from ' + money(s.from)}`)).join('') + mRow('services.html', 'service', 'All services', 'Step by step, with bay times'))}
@@ -495,16 +552,18 @@
     const panel = (id, label) => `<div class="mega" id="mega-${id}" role="region" aria-label="${label}"><div class="mega-in"></div></div>`;
     const isCur = h => here === h ? 'aria-current="page"' : '';
     const b = D.business || {};
-    const SHOWROOM_PAGES = NAV.shop.map(x => x[0]).concat(['wheel.html', 'tyre.html', 'brand.html', 'promotions.html', 'sale.html']);
+    /* brand.html is a Wheels or Tyres page depending on the brand's type */
+    const brandType = here === 'brand.html' ? ((D.brands || []).find(x => x.slug === new URLSearchParams(location.search).get('b')) || {}).type : '';
     const TOOL_PAGES = ['visualise.html', 'build.html', 'fitment-guide.html', 'compare.html', 'cars.html', 'car.html', 'quote.html'];
-    const grpCur = id => ({ shop: SHOWROOM_PAGES.includes(here), tools: TOOL_PAGES.includes(here), builds: here === 'build-wall.html', services: here === 'services.html' })[id] ? ' is-current' : '';
+    const grpCur = id => ({ wheels: ['wheels.html', 'wheel.html'].includes(here) || brandType === 'wheel', tyres: ['tyres.html', 'tyre.html'].includes(here) || brandType === 'tyre', tools: TOOL_PAGES.includes(here), builds: here === 'build-wall.html', services: here === 'services.html' })[id] ? ' is-current' : '';
     el.outerHTML = `
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header ${el.dataset.solid ? 'is-solid' : ''}" id="site-header">
       <div class="container container-wide bar">
         <div class="hdr-l">${logoHTML()}</div>
         <nav class="main-nav" aria-label="Main">
-          <div class="has-menu${grpCur('shop')}" data-menu="shop">${trig('shop', 'Showroom')}${panel('shop', 'Showroom')}</div>
+          <div class="has-menu${grpCur('wheels')}" data-menu="wheels">${split('wheels', 'Wheels', 'wheels.html')}${panel('wheels', 'Wheels')}</div>
+          <div class="has-menu${grpCur('tyres')}" data-menu="tyres">${split('tyres', 'Tyres', 'tyres.html')}${panel('tyres', 'Tyres')}</div>
           <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Tools')}${panel('tools', 'Tools')}</div>
           <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Build Wall', 'build-wall.html')}${panel('builds', 'Build Wall')}</div>
           <div class="has-menu${grpCur('services')}" data-menu="services">${split('services', 'Services', 'services.html')}${panel('services', 'Services')}</div>
@@ -580,7 +639,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) { const m = cur, inside = m.contains(document.activeElement); hide(m); if (inside) trigOf(m).focus(); } });
     window.addEventListener('scroll', () => { if (cur && Math.abs(scrollY - openY) > 60) hide(cur); }, { passive: true });
     window.addEventListener('resize', () => { if (cur && window.matchMedia(MOBILE_NAV).matches) hide(cur); });
-    on('car', () => { ['shop', 'tools'].forEach(fillMega); });
+    on('car', () => { ['wheels', 'tyres', 'tools'].forEach(fillMega); });
     on('compare', () => fillMega('tools'));
   }
 
@@ -1003,7 +1062,6 @@
     const fb = fitBadge(w);
     const label = `${w.brand} ${w.name}`;
     const sw = FINISH_SW[w.finish] || 'var(--line-2)';
-    const qItem = { key, type: 'wheel', id: w.id, name: label, price: from, qty: 4, img: w.render || '', meta: `Set of 4 · ${dias.join('/')}" · ${w.colour} · exact size confirmed on quote` };
     return `<article class="p-card wc" data-id="${w.id}" data-tilt="4">
       <div class="p-media wc-media">${w.real ? studio(w.render, `${label} in ${w.colour}`, w.img || '') : typeStudio(w)}
         <div class="p-tags">${w.range === 'order' ? '<span class="badge badge-ink">Special order</span>' : '<span class="badge">In store</span>'}${w.build !== 'Cast' ? `<span class="badge">${esc(w.build)}</span>` : ''}</div>
@@ -1023,7 +1081,7 @@
         <div class="wc-pcd"><span>PCD</span>${esc(pcdTxt)}</div>
         <div class="p-foot wc-foot">
           <div class="p-price wc-price"><small>Set of 4 from</small>${money(from * 4)}<span class="wc-demo" title="Demo pricing — final quote confirmed by the team">Demo price · confirmed on quote</span></div>
-          <button class="btn btn-primary btn-sm wc-add" data-add-quote='${esc(JSON.stringify(qItem))}' aria-label="Add ${esc(label)} to quote">${icon('quote')}<span>Add to quote</span></button>
+          <span class="p-view" aria-hidden="true">View sizes${icon('arrow')}</span>
         </div>
       </div>
     </article>`;
@@ -1048,7 +1106,7 @@
           <div class="p-price"><small>Per tyre, fitted · from</small>${money(price)}<span class="wc-demo" title="Demo pricing — final quote confirmed by the team">Demo price</span></div>
           <div class="p-actions">
             <button class="icon-btn ${compare.has(key) ? 'is-on' : ''}" data-compare='${esc(JSON.stringify({ key, type: 'tyre', id: t.id, size: ps.str }))}' aria-label="Compare ${esc(t.name)}">${icon('compare')}</button>
-            <button class="icon-btn wc-add-ico" data-add-quote='${esc(JSON.stringify({ key, type: 'tyre', id: t.id, name: `${t.brand} ${t.name} ${ps.str}`, price, qty: 4, img: `assets/img/renders/tyre-${t.id}.png`, meta: `${lisr.li}${lisr.sr} · fitted & balanced` }))}' aria-label="Add 4 × ${esc(t.name)} to quote" title="Add to quote">${icon('quote')}</button>
+            <span class="p-view p-view-ico" aria-hidden="true" title="View details">${icon('arrow')}</span>
           </div>
         </div>
       </div>
@@ -1179,6 +1237,14 @@
     const car = F && F.parse(v);
     if (car && !car.partial) { garage.set(car); toast(`${car.label} saved. Showing what fits`, { icon: 'car' }); location.href = BASE + 'wheels.html#results'; }
     else location.href = BASE + 'cars.html?q=' + encodeURIComponent(v);
+  });
+  /* Tyres mega menu: "Find by tyre size" bar */
+  document.addEventListener('submit', e => {
+    const f = e.target.closest('[data-size-form]'); if (!f) return;
+    e.preventDefault();
+    const v = (f.elements.size.value || '').trim(), F = window.WFFit;
+    const ps = v && F && F.parseTyre ? F.parseTyre(v) : null;
+    location.href = BASE + (ps && ps.str ? `tyres.html?size=${encodeURIComponent(ps.str)}#results` : 'tyres.html#ty-search');
   });
 
   let searchEl;

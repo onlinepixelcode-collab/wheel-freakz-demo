@@ -28,9 +28,9 @@ window.WFSizePicker = function sizePicker(sel, onSay) {
   const open = () => {
     if (pop) return close(true);
     pop = document.createElement('div'); pop.className = 'sw-pop'; pop.setAttribute('role', 'listbox'); pop.setAttribute('aria-label', title.trim());
-    const cur = sel.value, groups = getGroups();
-    pop.innerHTML = `<div class="sw-pop-head"><span class="sw-pop-t">${title.trim()}</span><span class="sw-pop-hint">Type a number to jump</span><button type="button" class="sw-pop-x" aria-label="Close">×</button></div>` +
-      groups.map((g, gi) => `<div class="sw-pop-g"><div class="sw-pop-l">${gi === 0 && groups.length > 1 ? '★ ' : ''}${g.label}</div><div class="sw-pop-grid">${g.vals.map(o => `<button type="button" role="option" class="sw-opt${gi === 0 && groups.length > 1 ? ' is-pop' : ''}" aria-selected="${o.v === cur}" data-v="${o.v}">${o.t}</button>`).join('')}</div></div>`).join('');
+    const cur = sel.value, groups = getGroups(), wide = groups.some(g => g.vals.some(o => o.t.length > 5));   // e.g. PCDs: fewer, wider chips
+    pop.innerHTML = `<div class="sw-pop-head"><span class="sw-pop-t">${title.trim()}</span><span class="sw-pop-hint">Type to jump</span><button type="button" class="sw-pop-x" aria-label="Close">×</button></div>` +
+      groups.map((g, gi) => `<div class="sw-pop-g"><div class="sw-pop-l">${gi === 0 && groups.length > 1 ? '★ ' : ''}${g.label}</div><div class="sw-pop-grid${wide ? ' sw-pop-grid--wide' : ''}">${g.vals.map(o => `<button type="button" role="option" class="sw-opt${gi === 0 && groups.length > 1 ? ' is-pop' : ''}" aria-selected="${o.v === cur}" data-v="${o.v}">${o.t}</button>`).join('')}</div></div>`).join('');
     document.body.appendChild(pop);
     btn.setAttribute('aria-expanded', 'true');
     place();
@@ -46,7 +46,7 @@ window.WFSizePicker = function sizePicker(sel, onSay) {
       else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = opts.length - 1;
       else if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
       else if (e.key === 'Tab') { close(false); return; }
-      else if (/^[0-9]$/.test(e.key)) { clearTimeout(typedT); typed += e.key; typedT = setTimeout(() => typed = '', 900); const m = opts.find(o => o.dataset.v.startsWith(typed)); if (m) { m.focus(); m.scrollIntoView({ block: 'nearest' }); } e.preventDefault(); return; }
+      else if (/^[0-9x.]$/i.test(e.key)) { clearTimeout(typedT); typed += e.key.toLowerCase(); typedT = setTimeout(() => typed = '', 900); const m = opts.find(o => o.dataset.v.toLowerCase().startsWith(typed)); if (m) { m.focus(); m.scrollIntoView({ block: 'nearest' }); } e.preventDefault(); return; }
       if (n !== null) { e.preventDefault(); const t = opts[Math.max(0, Math.min(opts.length - 1, n))]; t.focus(); t.scrollIntoView({ block: 'nearest' }); }
     });
     setTimeout(() => { document.addEventListener('pointerdown', outside, true); addEventListener('resize', place); addEventListener('scroll', onScroll, true); }, 0);

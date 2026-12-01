@@ -51,11 +51,13 @@
     brand: new Set(), look: new Set(q.get('look') ? [q.get('look')] : []), colour: new Set(q.get('colour') ? [q.get('colour')] : []), build: new Set(q.get('build') ? [q.get('build')] : []),
     d: new Set(q.get('d') ? [+q.get('d')] : []), w: new Set(q.get('w') ? [+q.get('w')] : []),
     pcd: q.get('pcd') || '', et: q.get('et') || '', cb: q.get('cb') || '',
-    price: null, range: 'all', fits: !!WF.garage.get(), sort: 'rec',
+    price: null, range: 'all', sort: 'rec',
+    // an explicit search from a link (wheel specs, vehicle type, style…) shows exactly that — the saved car doesn't silently narrow it further
+    fits: !!WF.garage.get() && !['d', 'w', 'pcd', 'et', 'cb', 'vt', 'look', 'colour', 'build'].some(k => q.get(k)),
     vt: VT && VT.byId(q.get('vt')) ? q.get('vt') : '',
   };
   const sizeOK = (s, skip) => (skip === 'd' || !S.d.size || S.d.has(s.d)) && (skip === 'w' || !S.w.size || S.w.has(s.w)) &&
-    (skip === 'pcd' || !S.pcd || s.pcd.includes(S.pcd) || s.pcd.includes('custom')) &&
+    (skip === 'pcd' || F.pcdMatch(s, S.pcd)) &&
     (skip === 'et' || !S.et || (r => !r || (s.et >= r[0] && s.et <= r[1]))(etRange(S.et))) &&
     (skip === 'cb' || !S.cb || s.cb === 'custom' || s.cb >= +S.cb);
   const setPrice = (w, skip) => { const ok = w.sizes.filter(s => sizeOK(s, skip)); return ok.length ? Math.min(...ok.map(s => s.p)) * 4 : Infinity; };
@@ -152,6 +154,14 @@
     const list = sorted(ALL.filter(w => pass(w)));
     grid.innerHTML = list.map(w => WF.wheelCard(w)).join('');
     $('#empty').hidden = list.length > 0;
+    if (!list.length) {   // say why, so an exact search never looks like a broken page
+      const vtE = S.vt && VT.byId(S.vt), ep = $('#empty p');
+      ep.textContent = vtE && vtE.emptyText ? vtE.emptyText
+        : S.fits && WF.garage.get() && WF.garage.get().lugs >= 6 ? `None of our online wheels are made for your ${WF.garage.get().short} (${WF.garage.get().pcd}). Six-stud wheels are sourced to its exact offset and load rating — request a quote and we'll match it.`
+        : S.pcd && parseInt(S.pcd, 10) >= 6 ? `No ${S.pcd} wheels in the online catalogue right now. Six-stud wheels are sourced to your bakkie's load rating — request a quote and we'll find the exact fitment.`
+        : (S.d.size || S.w.size || S.pcd) ? 'No wheel in our catalogue is made in that exact size. Clear the width or diameter to see the nearest sizes — or let us source it.'
+        : 'Loosen a filter, or let us source it: we fit 300+ styles and special-order the rest.';
+    }
     const car = WF.garage.get();
     const t = $('#res-title');
     t.innerHTML = car && S.fits

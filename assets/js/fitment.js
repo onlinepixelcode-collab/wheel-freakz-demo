@@ -224,10 +224,63 @@
     return (list || D().allWheels || []).map(w => ({ w, fit: wheelFits(w, car) })).filter(x => x.fit.status === 'fits');
   }
 
+  /* ---------- Real tyre sizes ----------
+     A tyre range's rims/widths/profiles are min–max bounds, so not every combination inside them is a
+     tyre that is actually made (e.g. 205/25 R17 or 225/30 R16). A size only counts as available when it is
+     a real, production size: every factory size in vehicles.js, their plus-1/plus-2 sizes, and this list of
+     common SA passenger, SUV and bakkie sizes. Anything else gets "no exact match" + closest real sizes. */
+  const COMMON = {
+    13: '145/70 145/80 155/65 155/70 155/80 165/65 165/70 165/80 175/60 175/70 185/60 185/70',
+    14: '155/65 165/60 165/65 165/70 175/65 175/70 185/55 185/60 185/65 185/70 195/60 195/70 195/80 205/70',
+    15: '165/60 175/55 175/60 175/65 185/55 185/60 185/65 195/50 195/55 195/60 195/65 195/70 195/80 205/50 205/55 205/60 205/65 205/70 215/65 215/70 215/75 225/50 225/60 225/70 225/75 235/75 255/70 265/70',
+    16: '175/55 185/55 195/45 195/50 195/55 195/60 205/45 205/50 205/55 205/60 205/65 205/80 215/45 215/55 215/60 215/65 215/70 215/85 225/50 225/55 225/60 225/70 225/75 235/60 235/70 235/85 245/70 245/75 255/65 255/70 265/70 265/75 285/75 315/75',
+    17: '195/45 205/40 205/45 205/50 205/55 215/40 215/45 215/50 215/55 215/60 225/45 225/50 225/55 225/60 225/65 235/45 235/50 235/55 235/60 235/65 245/40 245/45 245/65 245/70 255/40 255/45 255/60 255/65 265/65 265/70 275/40 275/65 275/70 285/70 315/70',
+    18: '215/35 215/40 215/45 215/55 225/35 225/40 225/45 225/50 225/55 225/60 235/40 235/45 235/50 235/55 235/60 235/65 245/35 245/40 245/45 245/50 245/60 255/35 255/40 255/45 255/55 255/60 265/35 265/60 265/65 265/70 275/35 275/40 275/60 275/65 275/70 285/35 285/60 285/65 295/35',
+    19: '225/35 225/40 225/45 225/55 235/35 235/40 235/45 235/50 235/55 245/35 245/40 245/45 245/50 245/55 255/30 255/35 255/40 255/45 255/50 255/55 265/30 265/35 265/50 265/55 275/30 275/35 275/40 275/45 275/55 285/30 285/35 285/45 295/30 295/35 305/30',
+    20: '225/35 235/30 235/35 235/45 235/55 245/30 245/35 245/40 245/45 245/50 255/30 255/35 255/40 255/45 255/50 255/55 265/30 265/35 265/40 265/45 265/50 275/30 275/35 275/40 275/45 275/55 275/60 285/30 285/35 285/40 285/45 285/50 285/55 295/30 295/35 295/40 305/25 305/30 305/35 305/40 305/50 315/35 325/30',
+    21: '245/35 245/40 255/30 255/35 255/40 265/30 265/35 265/40 265/45 275/30 275/35 275/40 275/45 285/30 285/35 285/40 285/45 295/30 295/35 295/40 305/30 315/30 315/35 325/30',
+    22: '255/30 255/35 265/35 265/40 275/35 275/40 275/45 285/30 285/35 285/40 285/45 295/30 295/35 305/35 305/40 305/45 315/30 315/35 325/35',
+    23: '285/35 295/35 305/30 315/30 325/30',
+    24: '285/30 295/35 305/35',
+  };
+  let KNOWN = null;
+  function knownSizes() {
+    if (KNOWN) return KNOWN;
+    const s = new Set();
+    Object.entries(COMMON).forEach(([d, list]) => list.split(' ').forEach(wp => s.add(`${wp} R${d}`)));
+    const oem = new Set();
+    V().forEach(mk => mk.models.forEach(md => md.gens.forEach(g => g.oem.forEach(o => [o.f, o.r].forEach(a => { const t = a && parseTyre(a[0]); if (t) oem.add(t.str); })))));
+    oem.forEach(x => { s.add(x); plusSizes(x).forEach(p => s.add(p.str)); });
+    if (V().length) KNOWN = s;   // only cache once vehicles.js has loaded
+    return s;
+  }
+  function sizeKnown(sizeStr) { const t = typeof sizeStr === 'string' ? parseTyre(sizeStr) : sizeStr; return !!t && knownSizes().has(t.str); }
+  /* Closest real sizes we can supply: same rim first, then nearest overall diameter, then nearest width */
+  function closestSizes(sizeStr, n = 4, test) {
+    const t = typeof sizeStr === 'string' ? parseTyre(sizeStr) : sizeStr; if (!t) return [];
+    const dia = tyreDiameter(t);
+    return [...knownSizes()].filter(x => x !== t.str).map(parseTyre).filter(c => c && (test ? test(c) : tyresForSize(c).length))
+      .map(c => ({ c, k: (c.d === t.d ? 0 : 1000) + Math.abs(tyreDiameter(c) - dia) / dia * 400 + Math.abs(c.w - t.w) / 2 }))
+      .sort((a, b) => a.k - b.k).slice(0, n).map(x => x.c.str);
+  }
+
   /* ---------- Tyre availability ---------- */
   function tyreAvail(tyre, sizeStr) {
     const t = typeof sizeStr === 'string' ? parseTyre(sizeStr) : sizeStr; if (!t) return false;
+    if (!sizeKnown(t)) return false;   // not a production size: never list tyres for it
     return t.d >= tyre.rims[0] && t.d <= tyre.rims[1] && t.w >= tyre.widths[0] && t.w <= tyre.widths[1] && t.p >= tyre.profiles[0] && t.p <= tyre.profiles[1];
+  }
+
+  /* ---------- Wheel spec search (Find my fitment → Wheel specs, wheels.html?d=&w=&pcd=) ----------
+     A wheel matches only when ONE of its real size entries has the exact diameter AND width AND PCD.
+     Special-order brand wheels (pcd 'custom') are drilled to order, which covers 4- and 5-stud patterns;
+     they are not made in 6-stud bakkie patterns (same rule as wheelSizeFit). */
+  const lugsOf = pcd => parseInt(pcd, 10) || 0;
+  function pcdMatch(size, pcd) { if (!pcd) return true; if (size.pcd.includes(pcd)) return true; return size.pcd.includes('custom') && lugsOf(pcd) > 0 && lugsOf(pcd) < 6; }
+  function specMatch(size, q) { return (!q.d || size.d === +q.d) && (!q.w || size.w === +q.w) && pcdMatch(size, q.pcd); }
+  function wheelsForSpec(q, list) {
+    return (list || D().allWheels || []).filter(w => w.sizes.some(s => specMatch(s, q)))
+      .map(w => ({ w, drilled: !w.sizes.some(s => specMatch(s, q) && (!q.pcd || s.pcd.includes(q.pcd))) }));
   }
   function tyrePrice(tyre, sizeStr) {
     const t = typeof sizeStr === 'string' ? parseTyre(sizeStr) : sizeStr; if (!t) return tyre.base;
@@ -258,5 +311,5 @@
     return out.slice(0, limit);
   }
 
-  window.WFFit = { norm, slug, makes, models, years, gensFor, getModel, makeCar, parse, parseTyre, decode, tyreDiameter, plusSizes, typicalLiSr, wheelSizeFit, wheelFits, wheelsForCar, tyreAvail, tyrePrice, tyreStock, tyresForSize, carTyreSizes, searchVehicles, LOAD, SPEED };
+  window.WFFit = { norm, slug, makes, models, years, gensFor, getModel, makeCar, parse, parseTyre, decode, tyreDiameter, plusSizes, typicalLiSr, wheelSizeFit, wheelFits, wheelsForCar, tyreAvail, tyrePrice, tyreStock, tyresForSize, carTyreSizes, searchVehicles, knownSizes, sizeKnown, closestSizes, pcdMatch, specMatch, wheelsForSpec, LOAD, SPEED };
 })();

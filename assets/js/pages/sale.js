@@ -75,17 +75,17 @@
   fEl.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = b.dataset.k; fEl.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); const u = new URL(location); kind === 'all' ? u.searchParams.delete('type') : u.searchParams.set('type', kind); history.replaceState(null, '', u); });
   $('#sl-sort').addEventListener('change', e => { sort = e.target.value; render(); });
 
+  /* no quick add here: the card leads to the product page, where the exact size is picked and added to the quote */
   const card = i => {
-    const inQ = WF.quote.has(i.key);
-    const q = { key: i.key, type: i.kind === 'accessory' ? 'part' : i.kind, name: `${i.kind === 'package' ? '' : i.brand + ' '}${i.name}`.trim(), price: i.now, qty: 1, img: i.img, meta: `Promotion · ${i.meta} · demo price (was ${money(i.was)})` };
+    const cta = i.kind === 'wheel' || i.kind === 'tyre' ? 'View sizes' : 'View details';
     return `<article class="sl-card" data-kind="${i.kind}">
       <div class="sl-media">${i.media}<span class="sl-off" aria-label="${i.pct}% off">-${i.pct}%</span><span class="sl-kind">${LABEL[i.kind]}</span></div>
       <div class="sl-body">
         <span class="sl-brand">${esc(i.brand)}</span>
-        <h3 class="sl-name"><a href="${WF.BASE}${i.link}">${esc(i.name)}</a></h3>
+        <h3 class="sl-name"><a class="sl-link" href="${WF.BASE}${i.link}">${esc(i.name)}</a></h3>
         <p class="sl-spec">${esc(i.spec)}</p>
         <div class="sl-price"><span class="sl-now">${money(i.now)}</span><s class="sl-was" aria-label="Was ${money(i.was)}">${money(i.was)}</s><span class="sl-save">Save ${money(i.save)}</span></div>
-        <div class="sl-actions"><button type="button" class="btn ${inQ ? 'btn-dark' : 'btn-primary'} btn-sm" data-sale-quote='${esc(JSON.stringify(q))}'>${inQ ? icon('check') + ' In your quote' : icon('quote') + ' Add to quote'}</button><a class="btn btn-ghost btn-sm" href="${WF.BASE}${i.link}">Details</a></div>
+        <div class="sl-actions"><span class="btn btn-ghost btn-sm sl-view" aria-hidden="true">${cta} ${icon('arrow')}</span></div>
       </div>
     </article>`;
   };
@@ -98,14 +98,6 @@
   }
   render();
 
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('[data-sale-quote]'); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    const it = JSON.parse(b.dataset.saleQuote);
-    WF.quote.add(it);
-    WF.toast(`${esc(it.name)} added to your quote`, { icon: 'quote', link: WF.BASE + 'quote.html', linkText: 'View quote' });
-    b.className = 'btn btn-dark btn-sm'; b.innerHTML = `${icon('check')} In your quote`;
-  });
 
   /* ---- hero art drift ---- */
   if (window.gsap && window.ScrollTrigger && !WF.reduce && heroW) {

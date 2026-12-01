@@ -313,7 +313,7 @@
   const C = L.map(t => VT.counts(t));
 
   tabsEl.innerHTML = L.map((t, i) => `<button type="button" class="vt-tab" role="tab" id="vt-tab-${t.id}" aria-controls="vt-panel" aria-selected="false" tabindex="-1" data-i="${i}">
-    <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span><span class="vt-n mono" aria-hidden="true">${C[i].wheels}<i>wheels</i></span></button>`).join('');
+    <span class="vt-ico">${svg(t.id)}</span><span class="vt-tl"><span class="vt-name">${esc(t.label)}</span><span class="vt-ex">${esc(t.examples)}</span></span><span class="vt-n mono" aria-hidden="true">${C[i].wheels ? `${C[i].wheels}<i>wheels</i>` : `${C[i].tyres}<i>tyres</i>`}</span></button>`).join('');
   const tabs = [...tabsEl.children];
   // photo stack: src assigned on first need, so only the active (and hovered) photos download
   photo.insertAdjacentHTML('afterbegin', L.map(t => `<img alt="${esc(t.alt)}" data-src="${t.img}" data-srcset="${t.img.replace('.jpg', '-sm.jpg')} 640w, ${t.img} 1280w" sizes="(max-width: 900px) 100vw, 62vw" style="object-position:${t.pos}" decoding="async" draggable="false">`).join(''));

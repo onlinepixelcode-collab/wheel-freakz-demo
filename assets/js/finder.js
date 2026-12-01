@@ -1,20 +1,32 @@
 /* =========================================================
-   WHEEL FREAKZ — Find My Fitment panel (5 tabs)
+   WHEEL FREAKZ — Find My Fitment panel (4 tabs: Vehicle · Tyre size · Wheel specs · Brand)
    WFFinder.mount(el, { compact, onCar })
+   Every tab shows a one-line live summary of exactly what will be searched, and the
+   counts come from the same rules the shop pages use (WFFit), so the numbers always agree.
    ========================================================= */
 (function () {
   const W = () => window.WF, F = () => window.WFFit, D = () => window.WF_DATA;
   const esc = s => W().esc(s);
   const POP_W = [205, 215, 225, 235, 245, 255, 265, 275], ALL_W = [155, 165, 175, 185, 195, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335];
   const POP_P = [35, 40, 45, 55, 65], ALL_P = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85];
-  const POP_R = [17, 18, 19, 16], ALL_R = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
-  const opts = (pop, all, sel, suf = '') => `<optgroup label="Most popular">${pop.map(v => `<option value="${v}" ${v == sel ? 'selected' : ''}>${v}${suf}</option>`).join('')}</optgroup><optgroup label="All">${all.map(v => `<option value="${v}">${v}${suf}</option>`).join('')}</optgroup>`;
+  const POP_R = [16, 17, 18, 19], ALL_R = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+  // wheel specs
+  const POP_D = [17, 18, 19, 20], ALL_D = [15, 16, 17, 18, 19, 20, 21, 22, 23];
+  const POP_J = [7.5, 8, 8.5, 9], ALL_J = [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11];
+  const POP_PCD = ['5x112', '5x120', '5x114.3', '5x100', '4x100', '6x139.7'];
+  const ALL_PCD = ['4x98', '4x100', '4x108', '4x114.3', '5x98', '5x100', '5x105', '5x108', '5x110', '5x112', '5x114.3', '5x115', '5x120', '5x127', '5x130', '5x139.7', '5x150', '6x114.3', '6x130', '6x139.7'];
+  const opt = (v, sel, suf, any) => `<option value="${v}" ${String(v) === String(sel) ? 'selected' : ''}>${v === '' ? any : v + suf}</option>`;
+  const opts = (pop, all, sel, suf = '', any) => `<optgroup label="Most popular">${any ? opt('', sel, suf, any) : ''}${pop.map(v => opt(v, sel, suf)).join('')}</optgroup><optgroup label="All">${all.map(v => `<option value="${v}">${v}${suf}</option>`).join('')}</optgroup>`;
   const TIPS = {
-    w: n => `${n} — section width in millimetres, sidewall to sidewall.`,
-    p: n => `${n} — the sidewall is ${n}% as tall as the tyre is wide. Lower = sportier, firmer.`,
-    r: n => `R${n} — radial construction, fits a ${n}-inch wheel.`,
+    w: n => `${n} — tyre width in millimetres, sidewall to sidewall.`,
+    p: n => `${n} — profile: the sidewall is ${n}% as tall as the tyre is wide. Lower = sportier, firmer.`,
+    r: n => `R${n} — radial tyre for a ${n}-inch wheel. Must match your rim size.`,
+    d: n => n ? `${n}" — rim diameter in inches (the R${n} on your tyre).` : 'Any diameter.',
+    pcd: n => n ? `${n} — ${parseInt(n, 10)} wheel bolts on a ${n.split('x')[1]} mm circle. Must match your hub exactly.` : 'Any bolt pattern.',
+    j: n => n ? `${n}J — rim width in inches, measured between the bead seats.` : 'Any width — shows every width in that size.',
   };
   const BASE = () => W().BASE;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   function carLink(car) { return `${BASE()}car.html?car=${encodeURIComponent([car.make, car.model, car.year, car.gen, car.variantIdx || 0].join('|'))}`; }
 
@@ -30,58 +42,59 @@
         <button class="tab" role="tab" aria-selected="false" aria-controls="${uid}-s" id="${uid}-ts" tabindex="-1"><span class="n">02</span>Tyre size</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="${uid}-w" id="${uid}-tw" tabindex="-1"><span class="n">03</span>Wheel specs</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="${uid}-b" id="${uid}-tb" tabindex="-1"><span class="n">04</span>Brand</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="${uid}-r" id="${uid}-tr" tabindex="-1"><span class="n">05</span>VIN</button>
       </div>
       <div role="tabpanel" id="${uid}-v" aria-labelledby="${uid}-tv">
+        <p class="f-help">Pick your make, model, year and variant — we show the exact bolt pattern, bore, offsets and only the wheels and tyres that fit.</p>
         <div class="finder-row" id="${uid}-vp"></div>
-        <div class="finder-free"><input class="input" id="${uid}-free" placeholder="Or just type it: “2026 BMW M5”, “Golf 7 R”, “F80 M3”" aria-label="Type your car" autocomplete="off"><button class="btn btn-primary" id="${uid}-go" data-magnetic>Find fitment</button></div>
+        <div class="finder-free"><input class="input" id="${uid}-free" placeholder="Or just type it: “2026 BMW M5”, “Golf 7 R”, “F80 M3”" aria-label="Or type your car, for example 2026 BMW M5" autocomplete="off" enterkeyhint="search"><button class="btn btn-primary" id="${uid}-go" data-magnetic>Find fitment</button></div>
         <div class="fit-result" id="${uid}-res" aria-live="polite"></div>
       </div>
       <div role="tabpanel" id="${uid}-s" aria-labelledby="${uid}-ts" hidden>
         <div class="sidewall">
           <div class="sw-arc" aria-hidden="true"></div>
+          <p class="sw-help">Find these three numbers on your tyre’s sidewall — e.g. <b class="mono">225/40 R18</b>.</p>
           <div class="sw-row">
             <label class="sw-field"><span class="sw-cap">Width <em>mm</em></span><select aria-label="Tyre width in millimetres" data-sw="w">${opts(POP_W, ALL_W, 225)}</select></label><span class="sw-sep" aria-hidden="true">/</span>
             <label class="sw-field"><span class="sw-cap">Profile <em>% of width</em></span><select aria-label="Tyre profile, sidewall height as a percentage of width" data-sw="p">${opts(POP_P, ALL_P, 40)}</select></label><span class="sw-sep" aria-hidden="true">R</span>
             <label class="sw-field"><span class="sw-cap">Rim size <em>inches</em></span><select aria-label="Rim diameter in inches" data-sw="r">${opts(POP_R, ALL_R, 18)}</select></label>
           </div>
-          <div class="sw-tip" data-sw-tip>Find these three numbers on your tyre’s sidewall, e.g. 225/40 R18. Change one to see what it means.</div>
+          <div class="sw-tip" data-sw-tip aria-live="polite">Change a number to see what it means.</div>
         </div>
         <div class="sw-actions">
           <div class="sw-actions-l">
-            <select class="select" data-sw="type" aria-label="Tyre type"><option value="">Any type</option><option value="performance">Performance</option><option value="touring">Comfort / touring</option><option value="all-season">All-season</option><option value="all-terrain">All-terrain</option><option value="mud-terrain">Mud-terrain</option><option value="run-flat">Run-flat</option></select>
+            <label class="sr-only" for="${uid}-type">Tyre type</label>
+            <select class="select" id="${uid}-type" data-sw="type"><option value="">Any tyre type</option><option value="performance">Performance</option><option value="touring">Comfort / touring</option><option value="all-season">All-season</option><option value="all-terrain">All-terrain</option><option value="mud-terrain">Mud-terrain</option><option value="run-flat">Run-flat</option></select>
             <div class="rft-seg" role="radiogroup" aria-label="Tyre construction"><span class="rft-lbl">Construction</span><label><input type="radio" name="${uid}-rft" value="" checked><span>Either</span></label><label><input type="radio" name="${uid}-rft" value="std"><span>Standard</span></label><label><input type="radio" name="${uid}-rft" value="1"><span>Run-flat</span></label><button type="button" class="rft-help" aria-label="Run-flat or standard — which do I need?" data-rft-help>?</button></div>
           </div>
           <button class="btn btn-primary" data-sw-go>Show tyres</button>
         </div>
+        <p class="f-sum" data-sw-sum role="status"></p>
       </div>
       <div role="tabpanel" id="${uid}-w" aria-labelledby="${uid}-tw" hidden>
-        <div class="finder-row" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-          <div class="field"><label>Diameter</label><select class="select" data-ws="d"><option value="">Any</option>${[15, 16, 17, 18, 19, 20, 21, 22, 23].map(d => `<option value="${d}">${d}"</option>`).join('')}</select></div>
-          <div class="field"><label>Width</label><select class="select" data-ws="w"><option value="">Any</option>${[7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11].map(d => `<option value="${d}">${d}J</option>`).join('')}</select></div>
-          <div class="field"><label>PCD</label><select class="select" data-ws="pcd"><option value="">Any</option><optgroup label="Most popular"><option>5x112</option><option>5x120</option><option>5x100</option><option>4x100</option><option>6x139.7</option></optgroup><optgroup label="All"><option>4x100</option><option>4x108</option><option>4x114.3</option><option>5x100</option><option>5x108</option><option>5x112</option><option>5x114.3</option><option>5x120</option><option>5x130</option><option>6x114.3</option><option>6x139.7</option></optgroup></select></div>
-          <div class="field"><label>Offset (ET)</label><select class="select" data-ws="et"><option value="">Any</option>${['15–25', '26–35', '36–45', '46–55'].map(x => `<option>${x}</option>`).join('')}</select></div>
-          <div class="field"><label>Centre bore</label><select class="select" data-ws="cb"><option value="">Any</option><option>57.1</option><option>66.6</option><option>72.6</option><option>73.1</option></select></div>
-          <div class="field"><label>Finish</label><select class="select" data-ws="colour"><option value="">Any</option><option>Black</option><option>Silver</option><option>Bronze</option><option>Gold</option><option>Gunmetal</option><option>Polished lip</option></select></div>
-          <div class="field"><label>Construction</label><select class="select" data-ws="build"><option value="">Any</option><option>Cast</option><option>Flow-formed</option><option>Forged</option><option>Multi-piece</option></select></div>
-          <div class="field"><label>Style</label><select class="select" data-ws="look"><option value="">Any</option><option>Mesh</option><option>Multi-spoke</option><option>5-spoke</option><option>6-spoke</option><option>Concave</option><option>Deep dish</option><option>Turbine</option></select></div>
+        <div class="sidewall sidewall--wheel">
+          <div class="sw-arc" aria-hidden="true"></div>
+          <p class="sw-help">Find these stamped inside your wheel or on your car’s tyre placard — e.g. <b class="mono">18 × 8J · 5x112</b>.</p>
+          <div class="sw-row">
+            <label class="sw-field"><span class="sw-cap">Size <em>inches</em></span><select aria-label="Wheel size: rim diameter in inches" data-ws="d">${opts(POP_D, ALL_D, 18, '"', 'Any')}</select></label>
+            <label class="sw-field"><span class="sw-cap">PCD <em>bolt pattern</em></span><select aria-label="PCD: number of wheel bolts by bolt circle in millimetres" data-ws="pcd">${opts(POP_PCD, ALL_PCD, '5x112', '', 'Any')}</select></label>
+            <label class="sw-field"><span class="sw-cap">Width <em>J, inches</em></span><select aria-label="Wheel width in inches (J)" data-ws="w">${opts(POP_J, ALL_J, '', 'J', 'Any')}</select></label>
+          </div>
+          <div class="sw-tip" data-ws-tip aria-live="polite">Not sure of the width? Leave it on Any.</div>
         </div>
-        <div class="flex mt-2" style="justify-content:flex-end"><button class="btn btn-primary" data-ws-go>Show wheels</button></div>
+        <p class="f-sum" data-ws-sum role="status"></p>
+        <div class="sw-actions sw-actions--one"><button class="btn btn-primary" data-ws-go>Show wheels</button></div>
       </div>
       <div role="tabpanel" id="${uid}-b" aria-labelledby="${uid}-tb" hidden>
+        <p class="f-help">Choose a wheel or tyre brand to see its whole range — or tap a popular logo.</p>
         <div class="bp-finder"><div id="${uid}-bp"></div><a class="btn btn-primary" id="${uid}-bgo" href="${BASE()}brands.html">All brands</a></div>
         <div class="bp-tiles" aria-label="Popular brands">${['rotiform', 'bbs', 'work-wheels', 'vossen', 'avant-garde', 'michelin', 'pirelli', 'continental', 'bridgestone', 'yokohama', 'bfgoodrich', 'toyo'].map(s => brands.find(b => b.slug === s)).filter(Boolean).map(b => `<a class="bp-tile" href="${BASE()}brand.html?b=${b.slug}" aria-label="${esc(b.name)}, ${count(b)} ${b.type === 'wheel' ? 'styles' : 'tyre ranges'}">${window.WFBrands.logo(b)}<span class="ct">${count(b)} ${b.type === 'wheel' ? 'style' : 'range'}${count(b) === 1 ? '' : 's'}</span></a>`).join('')}</div>
         <p class="small mt-2 mb-0">Suspension too: <a class="text-link" href="${BASE()}brand.html?b=h-r">H&amp;R</a>, <a class="text-link" href="${BASE()}brand.html?b=kw">KW</a>, <a class="text-link" href="${BASE()}brand.html?b=jom">JOM</a>, <a class="text-link" href="${BASE()}brand.html?b=fk">FK</a> · <a class="text-link" href="${BASE()}brands.html">All brands A–Z</a></p>
-      </div>
-      <div role="tabpanel" id="${uid}-r" aria-labelledby="${uid}-tr" hidden>
-        <div class="finder-free" style="margin-top:0"><input class="input mono" id="${uid}-vin" maxlength="17" placeholder="17-character VIN (on your licence disc)" aria-label="VIN number" autocomplete="off" style="text-transform:uppercase"><button class="btn btn-primary" id="${uid}-vgo">Decode VIN</button></div>
-        <p class="small mt-2 mb-0">We read the manufacturer and model year from your VIN, then you pick the model. Licence-plate lookup needs a licensed SA vehicle-data provider and is switched on when the store goes live.</p>
-        <div class="fit-result" id="${uid}-vres" aria-live="polite"></div>
       </div>`;
 
-    // init tabs on this element (core motion() may have already run)
+    // tabs: click + arrow keys (roving tabindex)
     const tl = el.querySelector('[role=tablist]'); const tabs = [...tl.querySelectorAll('[role=tab]')];
-    tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; el.querySelector('#' + x.getAttribute('aria-controls')).hidden = x !== t; }); }));
+    const select = t => tabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; el.querySelector('#' + x.getAttribute('aria-controls')).hidden = x !== t; });
+    tabs.forEach(t => t.addEventListener('click', () => select(t)));
 
     // brand picker (logo combobox)
     const bgo = el.querySelector(`#${uid}-bgo`);
@@ -90,15 +103,24 @@
       onSelect: b => { if (!b) return; const n = count(b); bgo.href = `${BASE()}brand.html?b=${b.slug}`; bgo.textContent = `Shop ${b.name}${n ? ` (${n})` : ''}`; },
     });
 
+    /* ---------- Vehicle ---------- */
     const res = el.querySelector(`#${uid}-res`);
     const showCar = car => {
       const n = F().wheelsForCar(car).length; const tsz = F().carTyreSizes(car);
-      const nt = F().tyresForSize(car.front.tyre).length;
-      res.innerHTML = `<div class="flex between flex-wrap mb-2"><div><div class="wall" style="color:var(--red-ink)">Your car</div><div class="h4">${esc(car.label)} <span class="muted" style="font-weight:600">· ${esc(car.gen)} · ${esc(car.variant)}</span></div></div><button class="btn btn-ghost btn-sm" data-save-car>${W().icon('check')} Saved to Garage</button></div>
+      const readable = tsz.every(s => F().parseTyre(s.str));
+      const inSize = readable ? D().tyres.filter(t => tsz.every(s => F().tyreAvail(t, s.str))) : [];   // staggered: tyres made in BOTH sizes
+      const rf = /run-?flat/i.test(car.notes || '') && inSize.some(t => t.rft);   // factory run-flats (no spare): lead with run-flat tyres
+      const nt = inSize.filter(t => !rf || t.rft).length;
+      const sizeTxt = tsz.map(s => s.str).join(' + ');
+      const tyreBtn = !readable
+        ? `<a class="btn btn-dark" href="${BASE()}quote.html">Quote ${esc(sizeTxt)} tyres</a>`
+        : `<a class="btn btn-dark" href="${BASE()}tyres.html?size=${encodeURIComponent(tsz[0].str)}${tsz[1] ? '&rear=' + encodeURIComponent(tsz[1].str) : ''}${rf ? '&rft=1' : ''}">${nt ? `${plural(nt, rf ? 'run-flat tyre' : 'tyre', rf ? 'run-flat tyres' : 'tyres')} in ${esc(sizeTxt)}` : `Tyres in ${esc(sizeTxt)} (to order)`}</a>`;
+      res.innerHTML = `<div class="flex between flex-wrap mb-2"><div><div class="wall" style="color:var(--red-ink)">Your car</div><div class="h4">${esc(car.label)} <span class="muted" style="font-weight:600">· ${esc(car.gen)} · ${esc(car.variant)}</span></div></div><span class="badge">${W().icon('check')} Saved to Garage</span></div>
         ${W().carSpecHTML(car)}
-        <div class="flex flex-wrap mt-3">
-          <a class="btn btn-primary" href="${BASE()}wheels.html">${n} wheels that fit</a>
-          <a class="btn btn-dark" href="${BASE()}tyres.html?size=${encodeURIComponent(tsz[0].str)}${tsz[1] ? '&rear=' + encodeURIComponent(tsz[1].str) : ''}">${nt} tyres in ${esc(tsz[0].str)}</a>
+        <p class="f-sum f-sum--left">Showing only parts that fit: <b>${esc(car.pcd)}</b> · bore <b>${esc(car.cb)} mm</b> · <b>${esc(car.thread)}</b> · ${car.dia[0]}–${car.dia[1]}" · ET${car.et[0]}–${car.et[1]}${car.staggered ? ' · staggered front/rear' : ''}${/run-?flat/i.test(car.notes || '') ? ' · <b>factory run-flats</b> (no spare wheel)' : ''}.</p>
+        <div class="flex flex-wrap mt-2">
+          <a class="btn btn-primary" href="${BASE()}wheels.html">${n ? `${plural(n, 'wheel', 'wheels')} that fit` : 'Wheels for this car (to order)'}</a>
+          ${tyreBtn}
           <a class="btn btn-ghost" href="${carLink(car)}">Full fitment page</a>
           <a class="btn btn-ghost" href="${BASE()}visualise.html">${W().icon('camera')} Try on my car</a>
         </div>`;
@@ -111,61 +133,89 @@
     const runFree = () => {
       const r = F().parse(free.value);
       if (r && !r.partial) { showCar(r); W().vehiclePicker(el.querySelector(`#${uid}-vp`), { onCar: showCar, initial: r }); }
-      else { res.innerHTML = `<p class="mb-0" style="color:var(--text)">${r && r.make ? `Found <b>${esc(r.make)}</b> — which model? Pick it above.` : `I couldn’t match that. Try “2019 VW Golf 7 GTI” or use the dropdowns.`} <button class="text-link" data-open-ai="${esc(free.value)}">Ask Freakz instead</button></p>`; res.classList.add('show'); if (r && r.make) { const mk = el.querySelector(`#${uid}-vp [data-vp=make]`); mk.value = r.make; mk.dispatchEvent(new Event('change')); } }
+      else { res.innerHTML = `<p class="mb-0" style="color:var(--text)">${r && r.make ? `Found <b>${esc(r.make)}</b> — which model? Pick it in the boxes above.` : `I couldn’t match that. Try “2019 VW Golf 7 GTI” or use the boxes above.`} <button class="text-link" data-open-ai="${esc(free.value)}">Ask Freakz instead</button></p>`; res.classList.add('show'); if (r && r.make) { const mk = el.querySelector(`#${uid}-vp [data-vp=make]`); mk.value = r.make; mk.dispatchEvent(new Event('change')); } }
     };
-    el.querySelector(`#${uid}-go`).addEventListener('click', () => { if (free.value.trim()) runFree(); else { const car = W().garage.get(); if (car) showCar(car); else free.focus(); } });
+    el.querySelector(`#${uid}-go`).addEventListener('click', () => {
+      if (free.value.trim()) return runFree();
+      const car = W().garage.get(); if (car) return showCar(car);
+      const mk = el.querySelector(`#${uid}-vp [data-vp=make]`);
+      res.innerHTML = '<p class="mb-0" style="color:var(--text)">Pick your make, model and year above — or type your car in the box.</p>'; res.classList.add('show');
+      (mk && !mk.value ? mk : free).focus();
+    });
     free.addEventListener('keydown', e => { if (e.key === 'Enter') runFree(); });
 
-    // sidewall
-    const tip = el.querySelector('[data-sw-tip]');
+    /* ---------- Tyre size ---------- */
+    const g = k => el.querySelector(`[data-sw=${k}]`);
+    const tip = el.querySelector('[data-sw-tip]'), swSum = el.querySelector('[data-sw-sum]'), swGo = el.querySelector('[data-sw-go]');
+    const rftVal = () => { const rv = el.querySelector(`input[name="${uid}-rft"]:checked`); return rv ? rv.value : ''; };
+    const tyreSize = () => F().parseTyre(`${g('w').value}/${g('p').value} R${g('r').value}`);
+    const setTyre = str => { const t = F().parseTyre(str); if (!t) return; g('w').value = t.w; g('p').value = t.p; g('r').value = t.d; ['w', 'p', 'r'].forEach(k => g(k).dispatchEvent(new Event('change', { bubbles: true }))); };
+    const tyreList = t => D().tyres.filter(x => F().tyreAvail(x, t)
+      && (!g('type').value || x.type === g('type').value || (g('type').value === 'run-flat' && x.rft))
+      && (rftVal() !== '1' || x.rft) && (rftVal() !== 'std' || x.type !== 'run-flat'));
+    const swSummary = () => {
+      const t = tyreSize(); if (!t) return;
+      const n = tyreList(t).length, any = D().tyres.some(x => F().tyreAvail(x, t));
+      const near = () => F().closestSizes(t, 3).map(s => `<button type="button" class="chip" data-tyre-near="${s}"><b class="mono">${s}</b></button>`).join(' ');
+      if (!F().sizeKnown(t)) swSum.innerHTML = `<span class="f-warn">${t.str} isn’t a tyre size that’s made.</span> Check your sidewall. Closest real sizes: ${near()}`;
+      else if (!any) swSum.innerHTML = `<span class="f-warn">No tyres listed in ${t.str} online yet</span> — it’s a real size, we source it to order. <a class="text-link" href="${BASE()}quote.html">Request a quote</a>`;
+      else if (!n) swSum.innerHTML = `<span class="f-warn">No ${esc(g('type').selectedOptions[0].textContent.toLowerCase())}${rftVal() === '1' ? ' run-flat' : ''} tyres in ${t.str}.</span> Try “Any tyre type” or “Either”.`;
+      else swSum.innerHTML = `Showing <b>${plural(n, 'tyre', 'tyres')}</b> in <b class="mono">${t.str}</b>${g('type').value ? ` · ${esc(g('type').selectedOptions[0].textContent)}` : ''}${rftVal() === '1' ? ' · run-flat' : rftVal() === 'std' ? ' · standard' : ''}`;
+      swGo.textContent = n ? `Show ${plural(n, 'tyre', 'tyres')}` : 'Show tyres';
+    };
+    swSum.addEventListener('click', e => { const b = e.target.closest('[data-tyre-near]'); if (b) { setTyre(b.dataset.tyreNear); swSummary(); } });
     el.querySelectorAll('[data-rft-help]').forEach(btn => btn.addEventListener('click', () => WF.modal ? WF.modal(`<h3 class="h4">Run-flat or standard?</h3><p><strong>Run-flat (RFT/RSC/ZP)</strong> tyres have stiff reinforced sidewalls so you can keep driving about 80 km at up to 80 km/h after a puncture. Many BMWs, MINIs and some Mercedes, Lexus and Audi models come with run-flats and <em>no spare wheel</em>.</p><p><strong>Standard</strong> tyres ride softer and quieter and cost less, but if your car has no spare you’ll want a tyre repair kit or space-saver in the boot.</p><p>Run-flats need a car with tyre-pressure monitoring (TPMS). Don’t mix run-flat and standard tyres on the same axle. Not sure what’s on your car now? The sidewall shows RFT, RSC, ZP, SSR or a ★/MOE marking — or ask us.</p>`) : null));
-    el.querySelectorAll('.sidewall select').forEach(s => {
+    el.querySelectorAll('.sidewall:not(.sidewall--wheel) select').forEach(s => {
       const k = s.dataset.sw; const say = () => tip.textContent = TIPS[k](s.value);
-      s.addEventListener('mouseenter', say); s.addEventListener('focus', say); s.addEventListener('change', say);
+      s.addEventListener('change', () => { say(); swSummary(); });
       window.WFSizePicker && window.WFSizePicker(s, say);
     });
-    el.querySelector('[data-sw-go]').addEventListener('click', () => {
-      const g = k => el.querySelector(`[data-sw=${k}]`);
-      const size = `${g('w').value}/${g('p').value} R${g('r').value}`;
-      const q = new URLSearchParams({ size }); if (g('type').value) q.set('type', g('type').value); { const rv = el.querySelector(`input[name="${uid}-rft"]:checked`); if (rv && rv.value) q.set('rft', rv.value); }
+    g('type').addEventListener('change', swSummary);
+    el.querySelectorAll(`input[name="${uid}-rft"]`).forEach(r => r.addEventListener('change', swSummary));
+    swGo.addEventListener('click', () => {
+      const t = tyreSize();
+      const q = new URLSearchParams({ size: t.str }); if (g('type').value) q.set('type', g('type').value); if (rftVal()) q.set('rft', rftVal());
       location.href = `${BASE()}tyres.html?${q}`;
     });
-    // wheel specs
-    el.querySelector('[data-ws-go]').addEventListener('click', () => {
-      const q = new URLSearchParams(); el.querySelectorAll('[data-ws]').forEach(s => { if (s.value) q.set(s.dataset.ws, s.value); });
+    swSummary();
+
+    /* ---------- Wheel specs: Size · PCD · Width ---------- */
+    const ws = k => el.querySelector(`[data-ws=${k}]`);
+    const wsTip = el.querySelector('[data-ws-tip]'), wsSum = el.querySelector('[data-ws-sum]'), wsGo = el.querySelector('[data-ws-go]');
+    const spec = () => ({ d: ws('d').value, w: ws('w').value, pcd: ws('pcd').value });
+    const specTxt = q => [q.d && `${q.d}"`, q.w && `${q.w}J`].filter(Boolean).join(' × ') + (q.pcd ? `${q.d || q.w ? ' · ' : ''}${q.pcd}` : '') || 'any size';
+    const wsSummary = () => {
+      const q = spec(), m = F().wheelsForSpec(q), drilled = m.filter(x => x.drilled).length;
+      if (m.length) wsSum.innerHTML = `Showing <b>${plural(m.length, 'wheel', 'wheels')}</b> in <b class="mono">${esc(specTxt(q))}</b>${drilled ? ` <span class="muted">(${drilled} drilled to order)</span>` : ''}`;
+      else {
+        // offer the nearest searches that do have stock, never a different size silently
+        const alts = [];
+        if (q.w) alts.push([{ ...q, w: '' }, `${q.d ? q.d + '" · ' : ''}any width${q.pcd ? ' · ' + q.pcd : ''}`]);
+        if (q.d) alts.push([{ ...q, d: '' }, `any size${q.w ? ' × ' + q.w + 'J' : ''}${q.pcd ? ' · ' + q.pcd : ''}`]);
+        const ok = alts.filter(([a]) => F().wheelsForSpec(a).length);
+        wsSum.innerHTML = q.pcd && parseInt(q.pcd, 10) >= 6
+          ? `<span class="f-warn">No ${q.pcd} wheels in the online catalogue.</span> Six-stud wheels are sourced to your bakkie’s load rating — <a class="text-link" href="${BASE()}quote.html">request a quote</a>.`
+          : `<span class="f-warn">No exact match for ${esc(specTxt(q))}.</span> ${ok.length ? 'Try ' + ok.map(([a, l]) => `<button type="button" class="chip" data-ws-alt='${JSON.stringify(a)}'>${esc(l)} <span class="count">${F().wheelsForSpec(a).length}</span></button>`).join(' ') : `<a class="text-link" href="${BASE()}quote.html">Ask us to source it</a>`}`;
+      }
+      wsGo.textContent = m.length ? `Show ${plural(m.length, 'wheel', 'wheels')}` : 'Show wheels';
+      wsGo.disabled = !m.length; wsGo.setAttribute('aria-disabled', String(!m.length));
+    };
+    wsSum.addEventListener('click', e => { const b = e.target.closest('[data-ws-alt]'); if (!b) return; const a = JSON.parse(b.dataset.wsAlt); ['d', 'w', 'pcd'].forEach(k => { ws(k).value = a[k]; ws(k).dispatchEvent(new Event('change', { bubbles: true })); }); wsSummary(); });
+    const WSTIP = { d: 'd', w: 'j', pcd: 'pcd' };
+    el.querySelectorAll('.sidewall--wheel select').forEach(s => {
+      const say = () => wsTip.textContent = TIPS[WSTIP[s.dataset.ws]](s.value);
+      s.addEventListener('change', () => { say(); wsSummary(); });
+      window.WFSizePicker && window.WFSizePicker(s, say);
+    });
+    wsGo.addEventListener('click', () => {
+      const q = new URLSearchParams(); Object.entries(spec()).forEach(([k, v]) => { if (v) q.set(k, v); });
       location.href = `${BASE()}wheels.html?${q}#results`;
     });
-    // VIN
-    const vin = el.querySelector(`#${uid}-vin`), vres = el.querySelector(`#${uid}-vres`);
-    const runVin = () => {
-      const r = decodeVIN(vin.value);
-      if (!r.ok) { vres.innerHTML = `<p class="mb-0 text-red-ink">${esc(r.msg)}</p>`; vres.classList.add('show'); return; }
-      vres.innerHTML = `<p style="color:var(--text)"><b>${esc(r.make || 'Unknown maker')}</b>${r.country ? ' · built in ' + esc(r.country) : ''}${r.year ? ` · model year <b>${r.year}</b>` : ''}. Now pick the model:</p><div class="finder-row" id="${uid}-vinp"></div>`;
-      vres.classList.add('show');
-      const vp = W().vehiclePicker(vres.querySelector(`#${uid}-vinp`), { onCar: car => { tabs[0].click(); showCar(car); } , initial: null});
-      if (r.make && vp) { vp.make.value = r.make; vp.make.dispatchEvent(new Event('change')); }
-    };
-    el.querySelector(`#${uid}-vgo`).addEventListener('click', runVin);
-    vin.addEventListener('keydown', e => { if (e.key === 'Enter') runVin(); });
+    wsSummary();
     return { showCar };
   }
 
-  /* VIN: WMI (first 3 chars) -> maker; 10th char -> model year */
-  const WMI = { WBA: 'BMW', WBS: 'BMW', WBY: 'BMW', WMW: 'MINI', WVW: 'Volkswagen', WVG: 'Volkswagen', WV1: 'Volkswagen', WV2: 'Volkswagen', AAV: 'Volkswagen', WAU: 'Audi', WUA: 'Audi', WDD: 'Mercedes-Benz', WDC: 'Mercedes-Benz', WDB: 'Mercedes-Benz', W1K: 'Mercedes-Benz', W1N: 'Mercedes-Benz', WMX: 'Mercedes-Benz', ADD: 'Mercedes-Benz', WP0: 'Porsche', WP1: 'Porsche', JTD: 'Toyota', JTE: 'Toyota', JTN: 'Toyota', JT2: 'Toyota', AHT: 'Toyota', MR0: 'Toyota', JN1: 'Nissan', JN8: 'Nissan', ADN: 'Nissan', JHM: 'Honda', SHH: 'Honda', KMH: 'Hyundai', KNA: 'Kia', KND: 'Kia', SAL: 'Land Rover', SAJ: 'Jaguar', AFA: 'Ford', WF0: 'Ford', '1FA': 'Ford', MNA: 'Ford', JS2: 'Suzuki', JSA: 'Suzuki', MA3: 'Suzuki', ZFA: 'Fiat', ZAR: 'Alfa Romeo', VF1: 'Renault', VF3: 'Peugeot', VF7: 'Citroën', YV1: 'Volvo', JM1: 'Mazda', JF1: 'Subaru', JMB: 'Mitsubishi', MPA: 'Isuzu', LGW: 'GWM', LVS: 'Ford', LSV: 'Volkswagen', LC0: 'BYD', LVV: 'Chery', TMB: 'Skoda', VSS: 'Seat', ZHW: 'Lamborghini', ZFF: 'Ferrari', SCF: 'Aston Martin', SBM: 'McLaren', '5YJ': 'Tesla', LRW: 'Tesla' };
-  const CTRY = { A: 'South Africa', J: 'Japan', K: 'South Korea', L: 'China', M: 'India / Thailand', S: 'United Kingdom', T: 'Czech Republic / Switzerland', V: 'France / Spain', W: 'Germany', Y: 'Sweden / Finland', Z: 'Italy', 1: 'USA', 4: 'USA', 5: 'USA' };
-  const YR = 'ABCDEFGHJKLMNPRSTVWXY123456789';
-  function decodeVIN(v) {
-    v = (v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (v.length !== 17) return { ok: false, msg: 'A VIN has exactly 17 characters — check your licence disc.' };
-    if (/[IOQ]/.test(v)) return { ok: false, msg: 'VINs never use the letters I, O or Q — check for a 1 or 0.' };
-    const make = WMI[v.slice(0, 3)] || null;
-    const yc = v[9]; const i = YR.indexOf(yc);
-    let year = null;
-    if (i >= 0) { const a = 1980 + i, b = a + 30; year = b <= new Date().getFullYear() + 1 ? b : a; }
-    return { ok: true, make, year, country: CTRY[v[0]] || null };
-  }
-
-  window.WFFinder = { mount, decodeVIN, carLink };
+  window.WFFinder = { mount, carLink };
 
   /* =========================================================
      BRAND LOGOS + BRAND PICKER (searchable ARIA combobox)
