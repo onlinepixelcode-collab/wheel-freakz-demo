@@ -1935,3 +1935,6 @@ html { overflow-x: clip; }
 @media (min-width: 1181px) { .site-header .main-nav > a, .site-header .main-nav .nav-top, .site-header .main-nav .nav-chev { height: 38px; } }
 /* two-row header always has a solid glass background so the menu row never overlaps page content */
 @media (min-width: 1181px) { .site-header { background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom-color: var(--glass-line); } }
+@media (min-width: 1181px) { .site-header, .site-header.is-scrolled, .site-header.is-solid, .site-header.mega-on { background: color-mix(in srgb, var(--bg) 96%, transparent); } }
+@media (min-width: 1181px) { .site-header, .site-header.is-scrolled { height: auto !important; } }
+@media (min-width: 1181px) { .site-header .bar, .site-header.is-scrolled .bar { height: auto !important; } }

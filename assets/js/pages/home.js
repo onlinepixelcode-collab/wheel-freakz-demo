@@ -18,7 +18,7 @@ if (!location.hash) { const top = () => { try { history.scrollRestoration = 'man
       root.classList.add('is-static');
       return { step: d => root.scrollBy({ left: d * stepW(), behavior: 'auto' }), static: true };
     }
-    const speed = o.speed ?? 30, dir = o.dir ?? 1, scrollK = o.scrollK || 0;
+    const speed = o.tileEvery ? 0 : (o.speed ?? 30), dir = o.dir ?? 1, scrollK = o.scrollK || 0;
     const S = { pos: 0, cur: 0, vel: 0, nudge: 0, w: 1, hover: false, focus: false, hold: 0, drag: null, vis: false, last: 0, sy: scrollY, suppress: false, sets: 0 };
     const addSet = () => {
       items.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button, [tabindex]').forEach(a => a.setAttribute('tabindex', '-1')); track.appendChild(c); });
@@ -94,6 +94,12 @@ if (!location.hash) { const top = () => { try { history.scrollRestoration = 'man
     root.addEventListener('dragstart', e => e.preventDefault());
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); render(); }, 150); });
     root.querySelectorAll('img').forEach(im => !im.complete && im.addEventListener('load', () => { measure(); }, { once: true }));
+    // tile-by-tile mode (phones): glide one card every few seconds and stop on a card edge
+    if (o.tileEvery) setInterval(() => {
+      if (!S.vis || S.drag || S.hover || S.focus || document.hidden || performance.now() < S.hold) return;
+      const w = stepW(), at = S.pos + S.nudge, target = (Math.floor(at / w + 0.02) + 1) * w;
+      S.vel = 0; S.nudge += target - at;
+    }, o.tileEvery);
     return { step: d => { S.nudge += d * stepW(); S.hold = performance.now() + 2500; }, static: false };
   }
   WF.loopSlider = WF.loopSlider || loopSlider;
@@ -134,7 +140,8 @@ if (!location.hash) { const top = () => { try { history.scrollRestoration = 'man
   /* ---------- 02 Categories slider ---------- */
   const catN = document.querySelectorAll('#cat-loop .cat-card').length;
   const cat = loopSlider($('#cat-loop'), {
-    speed: 28, scrollK: 0.35,
+    speed: 34, scrollK: 0,   // steady continuous motion, not tied to page scroll
+    tileEvery: 3000,   // every screen: auto-advance one tile at a time, stopping on a card edge
     onUpdate: p => { $('#cat-bar').style.transform = `scaleX(${Math.max(0.06, p)})`; $('#cat-count').textContent = String(Math.min(catN, Math.floor(p * catN + 0.5) % catN + 1)).padStart(2, '0') + ' / ' + String(catN).padStart(2, '0'); },
   });
   document.querySelectorAll('[data-sl="cat"]').forEach(b => b.addEventListener('click', () => cat && cat.step(+b.dataset.dir)));
