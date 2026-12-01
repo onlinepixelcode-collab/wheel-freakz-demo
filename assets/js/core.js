@@ -504,7 +504,7 @@
               <a href="${BASE}visualise.html">${icon('camera')}<strong>Visualise on my car</strong></a>
             </div>
             ${mSec('shop', 'Parts &amp; deals', NAV.shop.length, NAV.shop.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
-            ${mSec('tools', 'Tools', NAV.tools.length, NAV.tools.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
+            ${mSec('tools', 'Find &amp; Fit', NAV.tools.length, NAV.tools.map(([h, i, t, s]) => mRow(h, i, t, s)).join(''))}
             ${mSec('builds', 'Portfolio', (D.builds || []).length, `<div class="m-shots">${bs.map(x => `<a href="${BASE}portfolio.html?b=${x.id}"><img src="${BASE}assets/img/builds/${x.img}-sm.jpg" alt="" loading="lazy" decoding="async"><span>${esc(x.car)}</span></a>`).join('')}</div>${mRow('portfolio.html', 'grid', 'See all builds', 'Real cars, fitted in our bays')}`)}
             ${mSec('services', 'Services', (D.services || []).length, (D.services || []).map(s => mRow(`services.html#${s.id}`, s.icon, esc(s.name), `${durStr(s.mins)} · ${s.fromLabel ? esc(s.fromLabel) : 'from ' + money(s.from)}`)).join('') + mRow('services.html', 'service', 'All services', 'Step by step, with bay times'))}
             ${mSec('company', 'Company', 0, `<div class="m-links2"><a href="${BASE}about.html">About</a><a href="${BASE}contact.html">Contact & directions</a><a href="${BASE}faq.html">FAQ</a><a href="${BASE}garage.html">My Garage</a><a href="${BASE}quote.html">My quote <span class="m-count dot" data-count="quote"></span></a><a href="${BASE}login.html">Log in</a></div>`)}
@@ -564,7 +564,7 @@
         <nav class="main-nav" aria-label="Main">
           <div class="has-menu${grpCur('wheels')}" data-menu="wheels">${split('wheels', 'Wheels', 'wheels.html')}${panel('wheels', 'Wheels')}</div>
           <div class="has-menu${grpCur('tyres')}" data-menu="tyres">${split('tyres', 'Tyres', 'tyres.html')}${panel('tyres', 'Tyres')}</div>
-          <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Tools')}${panel('tools', 'Tools')}</div>
+          <div class="has-menu${grpCur('tools')}" data-menu="tools">${trig('tools', 'Find &amp; Fit')}${panel('tools', 'Find &amp; Fit')}</div>
           <div class="has-menu${grpCur('builds')}" data-menu="builds">${split('builds', 'Portfolio', 'portfolio.html')}${panel('builds', 'Portfolio')}</div>
           <div class="has-menu${grpCur('services')}" data-menu="services">${split('services', 'Services', 'services.html')}${panel('services', 'Services')}</div>
           <a href="${BASE}about.html" ${isCur('about.html')}>About</a>
@@ -784,7 +784,7 @@
     const A = (h, t, extra = '') => `<li><a href="${BASE}${h}"${extra}>${t}</a></li>`;
     const cols = [
       ['Showroom', [A('wheels.html', 'Mag wheels'), A('tyres.html', 'Tyres'), A('packages.html', 'Wheel &amp; tyre packages'), A('deals.html', 'Deals'), A('promotions.html', 'Promotions'), A('brands.html', 'Brands A–Z'), A('accessories.html', 'Accessories')]],
-      ['Tools', [A('wheels.html#finder', 'Find my fitment'), A('visualise.html', 'Visualise on my car'), A('build.html', 'Build your set'), A('fitment-guide.html', 'Fitment guide'), A('compare.html', 'Compare'), A('cars.html', 'Shop by car'), `<li><a href="#ai" data-open-ai>Ask Freakz</a></li>`]],
+      ['Find &amp; Fit', [A('wheels.html#finder', 'Find my fitment'), A('visualise.html', 'Visualise on my car'), A('build.html', 'Build your set'), A('fitment-guide.html', 'Fitment guide'), A('compare.html', 'Compare'), A('cars.html', 'Shop by car'), `<li><a href="#ai" data-open-ai>Ask Freakz</a></li>`]],
       ['Services', [A('services.html', 'All services'), A('suspension.html', 'Suspension &amp; lowering'), A('brakes.html', 'Brakes'), A('book.html', 'Book a fitment')]],
       ['Company', [A('about.html', 'About us'), A('portfolio.html', 'Portfolio'), A('contact.html', 'Contact'), A('garage.html', 'My Garage')]],
       ['Help', [A('faq.html', 'FAQ'), A('warranty.html', 'Warranty &amp; returns'), A('terms.html', 'Terms'), A('privacy.html', 'Privacy (POPIA)')]],
