@@ -9,7 +9,7 @@
   const SAMPLES = [
     { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', d0: 18, w: [{ x: 19.45, y: 64.36, rx: 7.18, ry: 9.9, kf: 0.967, rim: 0.920, cal: 15 }, { x: 84.33, y: 63.80, rx: 6.75, ry: 8.8, kf: 1.023, rim: 0.945, cal: 170 }] },
     { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', d0: 19, w: [{ x: 26.89, y: 62.10, rx: 6.07, ry: 8.15, kf: 0.993, rim: 0.908, cal: 185 }, { x: 79.60, y: 62.14, rx: 5.96, ry: 7.95, kf: 1.000, rim: 0.944, cal: 185 }] },
-    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', d0: 18, w: [{ x: 26.65, y: 60.52, rx: 6.34, ry: 8.0, kf: 1.056, rim: 0.836, cal: 15 }, { x: 80.20, y: 60.90, rx: 5.78, ry: 7.3, kf: 1.056, rim: 0.836, cal: 170 }] },
+    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', d0: 18, w: [{ x: 27.15, y: 60.55, rx: 6.0, ry: 8.0, kf: 1.0, rim: 0.811, cal: 15 }, { x: 80.14, y: 60.81, rx: 5.95, ry: 7.3, kf: 1.043, rim: 0.909, cal: 170 }] },
     { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', d0: 17, w: [{ x: 24.67, y: 58.00, rx: 6.62, ry: 8.8, kf: 1.003, rim: 0.828, cal: 195 }, { x: 82.19, y: 56.70, rx: 6.74, ry: 8.8, kf: 1.021, rim: 0.856, cal: 350 }] },
     { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', d0: 16, w: [{ x: 24.13, y: 60.40, rx: 5.58, ry: 7.45, kf: 0.998, rim: 0.881, cal: 180 }, { x: 74.84, y: 60.45, rx: 5.16, ry: 6.85, kf: 1.004, rim: 0.962, cal: 0 }] },
   ];
@@ -326,8 +326,8 @@
       const RY = p.ry || p.r;
       // rim edge in the photo (measured for samples, from the car's factory wheel size for uploads)
       const d0 = p.d0 || (tp ? tp.d : 17), rim0 = p.rim || (tp ? Math.min(0.9, (d0 + 1) * 25.4 / ODmm) : 0.78);
-      // new wheel scaled from the rim in the photo (same tyre overall diameter): 18" in place of 18" fills the same space
-      const face = Math.min(0.96, Math.max(rim0, rim0 * (st.size + 1) / (d0 + 1)));
+      // the new wheel takes exactly the place of the rim in the photo: the car's real tyre and arch stay untouched
+      const face = rim0;
       const ring = tyreRing(p, rim0, face);
       c.drawImage(ring.c, ring.x0, ring.y0);
       const fy = RY * face, fx = fy * (p.kf || 1);
