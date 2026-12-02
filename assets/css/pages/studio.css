@@ -24,7 +24,7 @@
 .st-block { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
 .st-k { font-family: var(--f-wall); font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--red-ink); margin-bottom: 10px; }
 .st-v { margin-top: 8px; font-weight: 700; color: var(--text); }
-.st-paints { display: flex; gap: 10px; }
+.st-paints { display: flex; flex-wrap: wrap; gap: 10px; }
 .st-paints button { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; }
 .st-paints button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--red); }
 .st-wheels { display: grid; gap: 10px; }

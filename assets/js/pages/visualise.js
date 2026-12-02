@@ -5,18 +5,59 @@
   const esc = WF.esc;
 
   // Real side-profile photos from the Wheel Freakz bays. Tyres hand-measured on a zoomed grid:
-  // x, rx = % of photo width; y, ry = % of photo height (outer tyre edge); kf = wheel-face width/height (camera angle)
+  // x, y = rim centre and rim = rim radius / tyre radius, fitted to the rim edge in each photo; rx, ry = outer tyre (% of width / height); kf = face width/height (camera angle)
   const SAMPLES = [
-    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', w: [{ x: 19.55, y: 64.5, rx: 8.1, ry: 9.9, kf: 1 }, { x: 84.15, y: 64.4, rx: 6.75, ry: 8.8, kf: 0.84 }] },
-    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', w: [{ x: 26.5, y: 62.45, rx: 6.0, ry: 8.15, kf: 0.97 }, { x: 80.25, y: 62.4, rx: 5.65, ry: 7.9, kf: 0.92 }] },
-    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', w: [{ x: 26.95, y: 60.8, rx: 5.6, ry: 8.0, kf: 0.95 }, { x: 80.2, y: 60.9, rx: 5.4, ry: 7.3, kf: 0.97 }] },
-    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', w: [{ x: 24.65, y: 57.9, rx: 5.95, ry: 8.8, kf: 0.98 }, { x: 81.65, y: 57.7, rx: 6.7, ry: 8.8, kf: 1 }] },
-    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', w: [{ x: 24.85, y: 60.75, rx: 6.05, ry: 7.45, kf: 1.08 }, { x: 74.7, y: 60.85, rx: 5.7, ry: 6.85, kf: 1.15 }] },
+    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', d0: 18, w: [{ x: 19.45, y: 64.36, rx: 7.18, ry: 9.9, kf: 0.967, rim: 0.920 }, { x: 84.33, y: 63.80, rx: 6.75, ry: 8.8, kf: 1.023, rim: 0.945 }] },
+    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', d0: 19, w: [{ x: 26.89, y: 62.10, rx: 6.07, ry: 8.15, kf: 0.993, rim: 0.908 }, { x: 79.60, y: 62.14, rx: 5.96, ry: 7.95, kf: 1.000, rim: 0.944 }] },
+    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', d0: 18, w: [{ x: 26.65, y: 60.52, rx: 6.34, ry: 8.0, kf: 1.056, rim: 0.836 }, { x: 80.20, y: 60.90, rx: 5.78, ry: 7.3, kf: 1.056, rim: 0.836 }] },
+    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', d0: 17, w: [{ x: 24.67, y: 58.00, rx: 6.62, ry: 8.8, kf: 1.003, rim: 0.828 }, { x: 82.19, y: 56.70, rx: 6.74, ry: 8.8, kf: 1.021, rim: 0.856 }] },
+    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', d0: 16, w: [{ x: 24.13, y: 60.40, rx: 5.58, ry: 7.45, kf: 0.998, rim: 0.881 }, { x: 74.84, y: 60.45, rx: 5.16, ry: 6.85, kf: 1.004, rim: 0.962 }] },
   ];
   const RIDE = [{ mm: 0, t: 'Stock' }, { mm: 35, t: 'Springs −35 mm' }, { mm: 60, t: 'Coilovers −60 mm' }];
 
   const st = { photo: null, W: 0, H: 0, pos: [], car: null, list: [], wheel: null, wimg: null, size: 19, ride: 0, edit: false, ba: false, baPos: 50, look: 'All', sample: null, mode: 'photo', prevCar: null };
   const cv = $('#cv'), ctx = cv.getContext('2d');
+  /* Wheel face, straightened in the browser from the product cut-out (so every new stock wheel works without extra
+     files): finds the front-lip oval, maps it to a perfect circle, drops the barrel, corrects the recessed hub.
+     Colours are left exactly as photographed. Same method as tools/wheel_front.py. */
+  const faceCache = new Map();
+  function straighten(img, N = 768) {
+    const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, w, h).data;
+    let y0 = h, y1 = -1, x0 = w, x1 = -1;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 128) { if (j < y0) y0 = j; if (j > y1) y1 = j; if (i < x0) x0 = i; if (i > x1) x1 = i; }
+    if (y1 < 0) return img;
+    const H = y1 - y0, W = x1 - x0, band = Math.max(2, Math.round(H * 0.012));
+    const meanX = (ja, jb) => { let s = 0, n = 0; for (let j = ja; j <= jb; j++) for (let i = x0; i <= x1; i++) if (d[(j * w + i) * 4 + 3] > 128) { s += i; n++; } return n ? s / n : (x0 + x1) / 2; };
+    const meanY = (ia, ib) => { let s = 0, n = 0; for (let j = y0; j <= y1; j++) for (let i = ia; i <= ib; i++) if (d[(j * w + i) * 4 + 3] > 128) { s += j; n++; } return n ? s / n : (y0 + y1) / 2; };
+    let cx, cy, a, b, sx = 0, sy = 0;
+    if (W >= H) {
+      a = W / 2; cx = (x0 + x1) / 2; const cys = (meanY(x0, x0 + band) + meanY(x1 - band, x1)) / 2, dt = cys - y0, db = y1 - cys;
+      if (Math.abs(dt - db) < 0.01 * H) { b = H / 2; cy = (y0 + y1) / 2; } else { b = Math.min(dt, db); cy = dt <= db ? y0 + b : y1 - b; sy = dt > db ? -1 : 1; }
+    } else {
+      b = H / 2; cy = (y0 + y1) / 2; const cxt = (meanX(y0, y0 + band) + meanX(y1 - band, y1)) / 2, dl = cxt - x0, dr = x1 - cxt;
+      if (Math.abs(dl - dr) < 0.01 * W) { a = W / 2; cx = (x0 + x1) / 2; } else { a = Math.min(dl, dr); cx = dl <= dr ? x0 + a : x1 - a; sx = dl > dr ? -1 : 1; }
+    }
+    const k = 0.62 * (1 - Math.min(a, b) / Math.max(a, b)), HX = -sx * k, HY = -sy * k;
+    const o = document.createElement('canvas'); o.width = o.height = N; const ox = o.getContext('2d'), od = ox.createImageData(N, N), q = od.data, R = N / 2;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = (i + 0.5 - R) / R, v = (j + 0.5 - R) / R, r = Math.hypot(u, v); if (r > 1) continue;
+      const wt = Math.pow(Math.max(0, 1 - r / 0.92), 1.3), px = cx + (u + HX * wt) * a, py = cy + (v + HY * wt) * b;
+      const xi = Math.min(w - 2, Math.max(0, px | 0)), yi = Math.min(h - 2, Math.max(0, py | 0)), fx = Math.min(1, Math.max(0, px - xi)), fy = Math.min(1, Math.max(0, py - yi));
+      let rr = 0, gg = 0, bb = 0, aa = 0;
+      for (const [ii, jj, wv] of [[xi, yi, (1 - fx) * (1 - fy)], [xi + 1, yi, fx * (1 - fy)], [xi, yi + 1, (1 - fx) * fy], [xi + 1, yi + 1, fx * fy]]) {
+        const t = (jj * w + ii) * 4, al = d[t + 3] * wv; rr += d[t] * al; gg += d[t + 1] * al; bb += d[t + 2] * al; aa += al;
+      }
+      const e = (j * N + i) * 4; if (aa < 0.5) continue;
+      q[e] = rr / aa; q[e + 1] = gg / aa; q[e + 2] = bb / aa; q[e + 3] = aa * Math.min(1, (1 - r) * R / 1.2);
+    }
+    ox.putImageData(od, 0, 0); return o;
+  }
+  const faceImg = w => {
+    if (!faceCache.has(w.id)) faceCache.set(w.id, loadImg(w.render).then(im => w.real ? straighten(im) : im));
+    return faceCache.get(w.id);
+  };
+  let brakeImg = null; const brakeReady = new Promise(res => { const i = new Image(); i.onload = () => { brakeImg = i; res(); }; i.onerror = res; i.src = 'assets/img/visualise/brake.webp?v=1'; });
   const imgCache = new Map();
   const loadImg = src => { if (!imgCache.has(src)) imgCache.set(src, new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; })); return imgCache.get(src); };
 
@@ -36,7 +77,7 @@
     st.sample = s;
     const img = await loadImg(s.img);
     setPhoto(img);
-    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.rx / 100 * st.W, ry: p.ry / 100 * st.H, kf: p.kf }));
+    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.rx / 100 * st.W, ry: p.ry / 100 * st.H, kf: p.kf, rim: p.rim, d0: s.d0 }));
     measureScene();
     const car = F.parse(s.car);
     setCar(car && !car.partial ? car : WF.garage.get(), true);
@@ -70,6 +111,7 @@
     const max = 1600, k = Math.min(1, max / img.naturalWidth);
     st.photo = img; st.W = Math.round(img.naturalWidth * k); st.H = Math.round(img.naturalHeight * k);
     cv.width = st.W; cv.height = st.H; cv.hidden = false;
+    { const t = document.createElement('canvas'); t.width = st.W; t.height = st.H; const tx = t.getContext('2d', { willReadFrequently: true }); tx.drawImage(img, 0, 0, st.W, st.H); st.pdata = tx.getImageData(0, 0, st.W, st.H); ringCache.clear(); }
     $('#stage').style.aspectRatio = `${st.W} / ${st.H}`;
     drop.hidden = true; $('#handles').hidden = false;
     step(2);
@@ -157,12 +199,13 @@
     await pickWheel(D.wheels.find(w => w.id === b.dataset.wid));
   });
   async function pickWheel(w) {
-    st.wheel = w; st.wimg = await loadImg(w.render);
+    st.wheel = w; st.wimg = await faceImg(w); await brakeReady;
     document.querySelectorAll('.vz-wheel').forEach(x => x.setAttribute('aria-selected', x.dataset.wid === w.id));
     const ok = st.car ? F.wheelFits(w, st.car).okSizes.map(s => s.size.d) : [];
     const sizes = ok.length ? ok : w.sizes.map(s => s.d);
     const sz = $('#size');
-    if (!sizes.includes(st.size)) { st.size = Math.max(+sz.min, Math.min(+sz.max, sizes[sizes.length - 1])); sz.value = st.size; $('#sizeVal').textContent = st.size + '"'; }
+    const d0 = st.pos[0] && st.pos[0].d0 || (st.car && F.parseTyre(st.car.front.tyre) || {}).d;
+    if (!sizes.includes(st.size)) { st.size = Math.max(+sz.min, Math.min(+sz.max, d0 ? sizes.reduce((a, b) => Math.abs(b - d0) < Math.abs(a - d0) ? b : a) : sizes[sizes.length - 1])); sz.value = st.size; $('#sizeVal').textContent = st.size + '"'; }
     if (st.edit) setEdit(false);
     updatePrice(); step(4); render(); spinIn(); if (st.mode === '3d') apply3d();
   }
@@ -210,69 +253,92 @@
   }
   const wheelLayer = document.createElement('canvas'), wl = wheelLayer.getContext('2d');
   function litWheel(wimg, size, tone, ang) {
-    // the cut-out lit to match the photo: exposure, colour cast, top light, bottom shade, lip occlusion
-    const S = Math.max(64, Math.min(900, Math.round(size)));
+    // the wheel in its real colours: barrel + brake disc behind the spokes, then only a light touch of the photo's light
+    const S = Math.max(64, Math.min(1024, Math.round(size)));
     wheelLayer.width = wheelLayer.height = S;
-    wl.clearRect(0, 0, S, S);
-    wl.save(); wl.translate(S / 2, S / 2); wl.rotate(ang); wl.drawImage(wimg, -S / 2, -S / 2, S, S); wl.restore();
+    const R = S / 2; wl.clearRect(0, 0, S, S);
+    // inner barrel (seen through the spoke windows)
+    let g = wl.createRadialGradient(R, R * 0.85, R * 0.1, R, R, R * 0.97);
+    g.addColorStop(0, '#2b2c2f'); g.addColorStop(0.7, '#17181a'); g.addColorStop(1, '#0b0b0c');
+    wl.fillStyle = g; wl.beginPath(); wl.arc(R, R, R * 0.97, 0, Math.PI * 2); wl.fill();
+    // the client's brake (disc + caliper, rendered from their CAD) at true scale for this wheel size; caliper on top
+    if (brakeImg) {
+      const disc = Math.min(0.82, 350 / ((st.size + 1) * 25.4)), bs = R * disc / 0.42;
+      wl.save(); wl.beginPath(); wl.arc(R, R, R * 0.97, 0, Math.PI * 2); wl.clip(); wl.globalAlpha = 0.92;
+      wl.drawImage(brakeImg, R - bs / 2, R - bs / 2, bs, bs); wl.restore();
+      // the brake sits deep inside the barrel: darken it a touch
+      wl.fillStyle = 'rgba(0,0,0,.18)'; wl.beginPath(); wl.arc(R, R, R * 0.97, 0, Math.PI * 2); wl.fill();
+    }
+    // wheel face on top
+    wl.save(); wl.translate(R, R); wl.rotate(ang); wl.drawImage(wimg, -R, -R, S, S); wl.restore();
+    // light from the photo: small exposure match, no colour cast, soft shade at the bottom, slight lip occlusion
     wl.globalCompositeOperation = 'source-atop';
-    const L = tone ? tone.L : 0.5, ex = Math.max(-0.22, Math.min(0.12, (L - 0.5) * 0.55));
-    wl.fillStyle = ex < 0 ? `rgba(0,0,0,${-ex})` : `rgba(255,255,255,${ex})`; wl.fillRect(0, 0, S, S);
-    if (tone) { wl.fillStyle = `rgba(${tone.r | 0},${tone.g | 0},${tone.b | 0},.10)`; wl.fillRect(0, 0, S, S); }
-    const g = wl.createLinearGradient(0, 0, 0, S);
-    g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(0.45, 'rgba(255,255,255,0)'); g.addColorStop(0.7, 'rgba(0,0,0,.06)'); g.addColorStop(1, 'rgba(0,0,0,.34)');
+    const L = tone ? tone.L : 0.5, ex = Math.max(-0.1, Math.min(0.05, (L - 0.5) * 0.3));
+    if (Math.abs(ex) > 0.01) { wl.fillStyle = ex < 0 ? `rgba(0,0,0,${-ex})` : `rgba(255,255,255,${ex})`; wl.fillRect(0, 0, S, S); }
+    g = wl.createLinearGradient(0, 0, 0, S);
+    g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(0.75, 'rgba(0,0,0,.03)'); g.addColorStop(1, 'rgba(0,0,0,.2)');
     wl.fillStyle = g; wl.fillRect(0, 0, S, S);
-    const o = wl.createRadialGradient(S / 2, S / 2, S * 0.4, S / 2, S / 2, S / 2);
-    o.addColorStop(0, 'rgba(0,0,0,0)'); o.addColorStop(0.93, 'rgba(0,0,0,0)'); o.addColorStop(1, 'rgba(0,0,0,.22)');
+    const o = wl.createRadialGradient(R, R, R * 0.4, R, R, R);
+    o.addColorStop(0, 'rgba(0,0,0,0)'); o.addColorStop(0.95, 'rgba(0,0,0,0)'); o.addColorStop(1, 'rgba(0,0,0,.18)');
     wl.fillStyle = o; wl.fillRect(0, 0, S, S);
     wl.globalCompositeOperation = 'source-over';
     return wheelLayer;
   }
-  function drawTyre(c, p, R, RY) {
-    // new low-profile tyre over the original: dark rubber, sidewall sheen up top, darker toward the ground
-    c.save(); c.translate(p.x, p.y); c.scale(R / RY, 1);
-    const g = c.createRadialGradient(0, -RY * 0.12, RY * 0.5, 0, 0, RY);
-    g.addColorStop(0, '#1a1b1e'); g.addColorStop(0.82, '#161719'); g.addColorStop(0.95, '#0f1012'); g.addColorStop(1, '#0a0a0b');
-    c.fillStyle = g; c.beginPath(); c.arc(0, 0, RY, 0, Math.PI * 2); c.fill();
-    const sh = c.createLinearGradient(0, -RY, 0, RY);
-    sh.addColorStop(0, 'rgba(255,255,255,.07)'); sh.addColorStop(0.35, 'rgba(255,255,255,.02)'); sh.addColorStop(0.7, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)');
-    c.fillStyle = sh; c.beginPath(); c.arc(0, 0, RY, 0, Math.PI * 2); c.fill();
-    c.lineWidth = Math.max(1, RY * 0.012); c.strokeStyle = 'rgba(255,255,255,.06)';
-    c.beginPath(); c.arc(0, 0, RY * 0.965, Math.PI * 1.08, Math.PI * 1.92); c.stroke();
-    c.restore();
+  /* The car's own tyre stays: its sidewall (from the photo) is stretched or squeezed radially so it meets the new
+     rim, keeping the real rubber, lettering, light and arch shadow. Identity at the tread edge, so it blends in. */
+  const ringCache = new Map();
+  function tyreRing(p, rim0, face) {
+    const key = [p.x, p.y, p.r, p.ry, rim0, face].map(v => (+v).toFixed(2)).join('|');
+    if (ringCache.has(key)) return ringCache.get(key);
+    const RX = p.r, RY = p.ry || p.r, x0 = Math.floor(p.x - RX - 2), y0 = Math.floor(p.y - RY - 2), w = Math.ceil(RX * 2 + 4), h = Math.ceil(RY * 2 + 4);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), out = x.createImageData(w, h), q = out.data;
+    const src = st.pdata.data, SW = st.pdata.width, SH = st.pdata.height, k = (1 - rim0) / (1 - face);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const u = (x0 + i + 0.5 - p.x) / RX, v = (y0 + j + 0.5 - p.y) / RY, t = Math.hypot(u, v);
+      if (t > 1.0 || t < face - 0.01) continue;
+      const sr = 1 - (1 - t) * k, sx = p.x + u / t * sr * RX - 0.5, sy = p.y + v / t * sr * RY - 0.5;
+      const xi = Math.max(0, Math.min(SW - 2, sx | 0)), yi = Math.max(0, Math.min(SH - 2, sy | 0)), fx = sx - xi, fy = sy - yi, e = (j * w + i) * 4;
+      for (let ch = 0; ch < 3; ch++) {
+        const a00 = src[(yi * SW + xi) * 4 + ch], a10 = src[(yi * SW + xi + 1) * 4 + ch], a01 = src[((yi + 1) * SW + xi) * 4 + ch], a11 = src[((yi + 1) * SW + xi + 1) * 4 + ch];
+        q[e + ch] = (a00 * (1 - fx) + a10 * fx) * (1 - fy) + (a01 * (1 - fx) + a11 * fx) * fy;
+      }
+      q[e + 3] = 255 * Math.min(1, (1 - t) * RY / 1.5);    // soft at the tread edge
+    }
+    x.putImageData(out, 0, 0);
+    const r = { c, x0, y0 }; ringCache.set(key, r); return r;
   }
   function drawScene(c, wheel, wimg, opts = {}) {
     const W = st.W, H = st.H; c.clearRect(0, 0, W, H);
     c.drawImage(st.photo, 0, 0, W, H);
     if (!st.pos.length) return;
     const mm = RIDE[st.ride].mm;
-    const ODmm = st.car ? F.tyreDiameter(F.parseTyre(st.car.front.tyre)) : 640;
+    const tp = st.car ? F.parseTyre(st.car.front.tyre) : null;
+    const ODmm = tp ? F.tyreDiameter(tp) : 640;
     const ry0 = st.pos.reduce((a, p) => a + (p.ry || p.r), 0) / st.pos.length;
     const dropPx = mm * (ry0 * 2) / ODmm;
     if (dropPx > 0) {
       const sill = Math.min(H, Math.max(...st.pos.map(p => p.y)) + ry0 * 0.05);
       c.drawImage(st.photo, 0, 0, st.photo.naturalWidth, st.photo.naturalHeight * sill / H, 0, dropPx, W, sill);
     }
-    if (!wheel || !wimg) return;
+    if (!wheel || !wimg || !st.pdata) return;
     st.pos.forEach((p, i) => {
-      const RY = (p.ry || p.r) * 1.025, R = p.r * 1.025;
-      // ground contact shadow
-      const cs = c.createRadialGradient(p.x, p.y + RY * 0.98, 0, p.x, p.y + RY * 0.98, R * 1.05);
-      cs.addColorStop(0, 'rgba(0,0,0,.55)'); cs.addColorStop(1, 'rgba(0,0,0,0)');
-      c.save(); c.translate(0, p.y + RY * 0.98); c.scale(1, 0.12); c.translate(0, -(p.y + RY * 0.98)); c.fillStyle = cs; c.fillRect(p.x - R * 1.1, p.y + RY * 0.98 - R * 1.1, R * 2.2, R * 2.2); c.restore();
-      drawTyre(c, p, R, RY);
-      // wheel face: rim + lip at true scale for this tyre (same overall diameter), drawn in the photo's perspective
-      const face = Math.min(0.92, ((st.size + 2) * 25.4) / ODmm);
-      const fy = (p.ry || p.r) * face / 0.97, fx = fy * (p.kf || 1);
+      const RY = p.ry || p.r;
+      // rim edge in the photo (measured for samples, from the car's factory wheel size for uploads)
+      const d0 = p.d0 || (tp ? tp.d : 17), rim0 = p.rim || (tp ? Math.min(0.9, (d0 + 1) * 25.4 / ODmm) : 0.78);
+      // new wheel scaled from the rim in the photo (same tyre overall diameter): 18" in place of 18" fills the same space
+      const face = Math.min(0.96, rim0 * (st.size + 1) / (d0 + 1));
+      const ring = tyreRing(p, rim0, face);
+      c.drawImage(ring.c, ring.x0, ring.y0);
+      const fy = RY * face, fx = fy * (p.kf || 1);
       const ang = (i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5;
       const layer = litWheel(wimg, fy * 2, st.tone && st.tone[i], ang);
-      c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = fy * 0.06; c.shadowOffsetY = fy * 0.02;
-      c.drawImage(layer, p.x - fx, p.y - fy, fx * 2, fy * 2); c.restore();
-      // wheel-arch shadow across the top of tyre and wheel
-      c.save(); c.beginPath(); c.ellipse(p.x, p.y, R, RY, 0, 0, Math.PI * 2); c.clip();
-      const sg = c.createLinearGradient(p.x, p.y - RY, p.x, p.y - RY * 0.35);
-      sg.addColorStop(0, 'rgba(0,0,0,.42)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = sg; c.fillRect(p.x - R, p.y - RY, R * 2, RY * 0.7); c.restore();
+      c.drawImage(layer, p.x - fx, p.y - fy, fx * 2, fy * 2);
+      // bead line where tyre meets the lip, and the arch shading the top of the wheel like the tyre around it
+      c.save(); c.beginPath(); c.ellipse(p.x, p.y, fx, fy, 0, 0, Math.PI * 2);
+      c.lineWidth = Math.max(1, fy * 0.02); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.clip();
+      const sg = c.createLinearGradient(p.x, p.y - fy, p.x, p.y - fy * 0.3);
+      sg.addColorStop(0, 'rgba(0,0,0,.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sg; c.fillRect(p.x - fx, p.y - fy, fx * 2, fy * 0.7); c.restore();
     });
   }
   function render() {
@@ -376,7 +442,7 @@
   $('#cmpClose').addEventListener('click', () => { $('#compare').hidden = true; });
   async function drawCompare() {
     const B = D.wheels.find(w => w.id === $('#selB').value); if (!B) return;
-    const bimg = await loadImg(B.render);
+    const bimg = await faceImg(B);
     [['#cvA', st.wheel, st.wimg, '#capA'], ['#cvB', B, bimg, '#capB']].forEach(([id, w, im, cap]) => {
       const c = $(id); c.width = st.W; c.height = st.H; const x = c.getContext('2d'); drawScene(x, w, im);
       $(cap).innerHTML = `${esc(w.name)} <span class="muted">· ${st.size}" · ${esc(w.colour)} · from ${WF.money((offered(w, st.size) || w.sizes[0]).p * 4)}/set</span>`;
