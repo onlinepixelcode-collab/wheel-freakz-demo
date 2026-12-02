@@ -47,3 +47,4 @@
   .st-arrow { width: 40px; height: 40px; }
   .st-views button { padding: 0 10px; font-size: .78rem; }
 }
+.st-warn { margin: 10px 0 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--warn-soft); color: var(--warn); font-size: .85rem; font-weight: 600; line-height: 1.45; }

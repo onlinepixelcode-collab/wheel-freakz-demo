@@ -9,6 +9,7 @@
   const WHEELS = [
     { id: 'A', name: 'Custom Forged', sub: 'Chrome · 22×9.5J ET25', thumb: 'assets/img/studio/thumb_A.webp' },
     { id: 'B', name: 'Twin-5 Flow', sub: 'Gunmetal · 22×9.5J ET25', thumb: 'assets/img/studio/thumb_B.webp' },
+    { id: 'C', name: 'AV 53', sub: 'Black machined · 18×8J ET45', thumb: 'assets/img/wheels/cut/w188.webp', note: 'Styling preview only: the AV 53 is VW / Audi fitment (57.1 mm bore) and does not fit a BMW M4.' },
   ];
   const VIEWS = [{ id: 'front34', name: 'Front' }, { id: 'side', name: 'Side' }, { id: 'rear34', name: 'Rear' }, { id: 'wheel', name: 'Wheel' }];
   const st = { paint: 'blue', wheel: 'A', view: 0 };
@@ -34,7 +35,7 @@
   $('#st-paints').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; st.paint = b.dataset.p; $('#st-paints').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); paintName(); show(); });
   // wheel cards
   $('#st-wheels').innerHTML = WHEELS.map(w => `<button type="button" role="radio" aria-checked="${w.id === st.wheel}" data-w="${w.id}"><img src="${w.thumb}" alt="" loading="lazy"><span><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></span></button>`).join('');
-  $('#st-wheels').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; st.wheel = b.dataset.w; $('#st-wheels').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); show(); });
+  $('#st-wheels').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; st.wheel = b.dataset.w; $('#st-wheels').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); drawFit(); show(); });
   // views
   const setView = i => { st.view = (i + VIEWS.length) % VIEWS.length; $('#st-views').querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-selected', k === st.view)); show(); };
   $('#st-views').innerHTML = VIEWS.map((v, i) => `<button type="button" role="tab" aria-selected="${i === st.view}" data-v="${i}">${v.name}</button>`).join('');
@@ -46,6 +47,14 @@
   stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = e.clientX; });
   stage.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) setView(st.view + (dx < 0 ? 1 : -1)); });
 
-  $('#st-fit').innerHTML = [['Wheel', '22 × 9.5J ET25'], ['PCD / bore', '5x112 · 66.6 mm'], ['Tyre', '265/25 R22 · XL'], ['Overall height', '691 mm (factory 675)'], ['Position', 'Flush with the arch']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  paintName(); show();
+  const FIT = {
+    A: [['Wheel', '22 × 9.5J ET25'], ['PCD / bore', '5x112 · 66.6 mm'], ['Tyre', '265/25 R22 · XL'], ['Overall height', '691 mm (factory 675)'], ['Position', 'Flush with the arch']],
+    C: [['Wheel', '18 × 8J ET45'], ['PCD / bore', '5x112 · 57.1 mm'], ['Tyre', '255/45 R18 · XL'], ['Overall height', '687 mm (factory 675)'], ['Position', '39 mm further in than the 22"'], ['Fits', 'VW / Audi only (not M4)']],
+  };
+  FIT.B = FIT.A;
+  const drawFit = () => {
+    const w = WHEELS.find(x => x.id === st.wheel);
+    $('#st-fit').innerHTML = FIT[st.wheel].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + (w.note ? `<p class="st-warn">${esc(w.note)}</p>` : '');
+  };
+  paintName(); drawFit(); show();
 })();
