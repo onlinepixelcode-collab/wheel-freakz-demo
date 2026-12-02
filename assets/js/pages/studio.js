@@ -1,0 +1,51 @@
+/* Studio configurator (test): swaps pre-rendered studio images, like a manufacturer configurator.
+   Images: assets/img/studio/m4_{paint}_{wheel}_{view}.webp (transparent car + shadow over the stage gradient). */
+(function () {
+  const $ = s => document.querySelector(s), esc = window.WF ? WF.esc : (s => s);
+  const PAINTS = [
+    { id: 'blue', name: 'Portimao Blue', sw: 'linear-gradient(135deg,#3f6fd1,#13317a)' },
+    { id: 'grey', name: 'Brooklyn Grey', sw: 'linear-gradient(135deg,#a6abb1,#5b6066)' },
+  ];
+  const WHEELS = [
+    { id: 'A', name: 'Custom Forged', sub: 'Chrome · 22×9.5J ET25', thumb: 'assets/img/studio/thumb_A.webp' },
+    { id: 'B', name: 'Twin-5 Flow', sub: 'Gunmetal · 22×9.5J ET25', thumb: 'assets/img/studio/thumb_B.webp' },
+  ];
+  const VIEWS = [{ id: 'front34', name: 'Front' }, { id: 'side', name: 'Side' }, { id: 'rear34', name: 'Rear' }, { id: 'wheel', name: 'Wheel' }];
+  const st = { paint: 'blue', wheel: 'A', view: 0 };
+  const src = (p = st.paint, w = st.wheel, v = VIEWS[st.view].id) => `assets/img/studio/m4_${p}_${w}_${v}.webp`;
+  const cache = new Map();
+  const preload = u => { if (!cache.has(u)) cache.set(u, new Promise(res => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(true); i.onerror = () => res(false); i.src = u; })); return cache.get(u); };
+
+  let front = $('#st-a'), back = $('#st-b'), token = 0;
+  async function show() {
+    const t = ++token, v = VIEWS[st.view].id, other = st.paint === 'blue' ? 'grey' : 'blue';
+    let u = null;   // fall back while a render is still being produced: other paint, then the front view
+    for (const c of [src(), src(other, st.wheel, v), src(st.paint, st.wheel, 'front34'), src('blue', st.wheel, 'front34')]) { if (await preload(c)) { u = c; break; } }
+    if (t !== token || !u) return;
+    back.src = u; back.alt = `BMW M4 in ${PAINTS.find(p => p.id === st.paint).name} on ${WHEELS.find(w => w.id === st.wheel).name} wheels, ${VIEWS[st.view].name.toLowerCase()} view`;
+    back.classList.add('is-on'); front.classList.remove('is-on'); [front, back] = [back, front];
+    // warm the cache for the other views of this colour + wheel
+    VIEWS.forEach((v, i) => i !== st.view && preload(src(st.paint, st.wheel, v.id)));
+  }
+
+  // paint swatches
+  $('#st-paints').innerHTML = PAINTS.map(p => `<button type="button" role="radio" aria-checked="${p.id === st.paint}" data-p="${p.id}" aria-label="${esc(p.name)}" title="${esc(p.name)}" style="background:${p.sw}"></button>`).join('');
+  const paintName = () => { $('#st-paint-name').textContent = PAINTS.find(p => p.id === st.paint).name; };
+  $('#st-paints').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; st.paint = b.dataset.p; $('#st-paints').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); paintName(); show(); });
+  // wheel cards
+  $('#st-wheels').innerHTML = WHEELS.map(w => `<button type="button" role="radio" aria-checked="${w.id === st.wheel}" data-w="${w.id}"><img src="${w.thumb}" alt="" loading="lazy"><span><b>${esc(w.name)}</b><small>${esc(w.sub)}</small></span></button>`).join('');
+  $('#st-wheels').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; st.wheel = b.dataset.w; $('#st-wheels').querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); show(); });
+  // views
+  const setView = i => { st.view = (i + VIEWS.length) % VIEWS.length; $('#st-views').querySelectorAll('button').forEach((x, k) => x.setAttribute('aria-selected', k === st.view)); show(); };
+  $('#st-views').innerHTML = VIEWS.map((v, i) => `<button type="button" role="tab" aria-selected="${i === st.view}" data-v="${i}">${v.name}</button>`).join('');
+  $('#st-views').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setView(+b.dataset.v); });
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => setView(st.view + +b.dataset.step)));
+  addEventListener('keydown', e => { if (e.target.closest('input,textarea,select')) return; if (e.key === 'ArrowRight') setView(st.view + 1); if (e.key === 'ArrowLeft') setView(st.view - 1); });
+  // swipe on touch
+  let sx = null; const stage = $('#st-stage');
+  stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) setView(st.view + (dx < 0 ? 1 : -1)); });
+
+  $('#st-fit').innerHTML = [['Wheel', '22 × 9.5J ET25'], ['PCD / bore', '5x112 · 66.6 mm'], ['Tyre', '265/25 R22 · XL'], ['Overall height', '691 mm (factory 675)'], ['Position', 'Flush with the arch']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  paintName(); show();
+})();
