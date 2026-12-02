@@ -139,3 +139,16 @@
   .vz-views { top: auto; bottom: 64px; right: 8px; } .vz-views button { padding: 0 9px; font-size: .72rem; min-height: 28px; }
   .vz-paints { top: 8px; left: 8px; gap: 4px; padding: 4px; } .vz-paints button { width: 20px; height: 20px; }
 }
+
+/* the whole photo always fits on screen: on wide/short screens the stage narrows to keep its proportions */
+.vz-stage { width: min(100%, calc((100svh - var(--header-h) - 130px) * var(--ar, 1.3333))); margin-inline: auto; }
+@media (max-width: 760px) { .vz-stage { width: 100%; } }
+@media (max-height: 560px) and (orientation: landscape) { .vz-stage { width: min(100%, calc((100svh - 24px) * var(--ar, 1.3333))); } }
+/* phones (portrait or landscape): compact caption so it never covers the wheels */
+@media (max-width: 760px), (max-height: 560px) {
+  .vz-cap { left: 8px; right: 8px; bottom: 8px; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 12px; }
+  .vz-cap img { width: 30px; height: 30px; }
+  .vz-cap b { font-size: .84rem; }
+  .vz-cap small { font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vz-cap .fit { font-size: .68rem; padding: 4px 8px; }
+}

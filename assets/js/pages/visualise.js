@@ -5,13 +5,13 @@
   const esc = WF.esc;
 
   // Real side-profile photos from the Wheel Freakz bays. Tyres hand-measured on a zoomed grid:
-  // cal = caliper position in degrees (0 = 3 o'clock, 180 = 9 o'clock) as on the real car; x, y = rim centre and rim = rim radius / tyre radius, fitted to the rim edge in each photo; rx, ry = outer tyre (% of width / height); kf = face width/height (camera angle)
+  // e = traced rim outline [half-width % of W, half-height % of H, tilt deg] around x, y; cal = caliper position in degrees (0 = 3 o'clock, 180 = 9 o'clock) as on the real car; x, y = rim centre and rim = rim radius / tyre radius, fitted to the rim edge in each photo; rx, ry = outer tyre (% of width / height); kf = face width/height (camera angle)
   const SAMPLES = [
-    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', d0: 18, w: [{ x: 19.45, y: 64.36, rx: 7.18, ry: 9.9, kf: 0.967, rim: 0.920, cal: 15 }, { x: 84.33, y: 63.80, rx: 6.75, ry: 8.8, kf: 1.023, rim: 0.945, cal: 170 }] },
-    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', d0: 19, w: [{ x: 26.89, y: 62.10, rx: 6.07, ry: 8.15, kf: 0.993, rim: 0.908, cal: 185 }, { x: 79.60, y: 62.14, rx: 5.96, ry: 7.95, kf: 1.000, rim: 0.944, cal: 185 }] },
-    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', d0: 18, w: [{ x: 27.15, y: 60.55, rx: 6.0, ry: 8.0, kf: 1.0, rim: 0.811, cal: 15 }, { x: 80.14, y: 60.81, rx: 5.95, ry: 7.3, kf: 1.043, rim: 0.909, cal: 170 }] },
-    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', d0: 17, w: [{ x: 24.67, y: 58.00, rx: 6.62, ry: 8.8, kf: 1.003, rim: 0.828, cal: 195 }, { x: 82.19, y: 56.70, rx: 6.74, ry: 8.8, kf: 1.021, rim: 0.856, cal: 350 }] },
-    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', d0: 16, w: [{ x: 24.13, y: 60.40, rx: 5.58, ry: 7.45, kf: 0.998, rim: 0.881, cal: 180 }, { x: 74.84, y: 60.45, rx: 5.16, ry: 6.85, kf: 1.004, rim: 0.962, cal: 0 }] },
+    { id: 'm135i', img: 'assets/img/builds/m135i-blue-side.jpg', sm: 'assets/img/builds/m135i-blue-side-sm.jpg', car: '2015 BMW 1 Series M135i', label: 'BMW M135i', d0: 18, w: [{ x: 19.605, y: 64.719, rx: 7.18, ry: 9.9, kf: 0.967, rim: 0.920, cal: 15, e: [6.257, 8.406, 61.6] }, { x: 84.268, y: 63.716, rx: 6.75, ry: 8.8, kf: 1.023, rim: 0.945, cal: 170, e: [6.109, 8.180, 132.2] }] },
+    { id: 'golf7', img: 'assets/img/builds/golf7-red-side.jpg', sm: 'assets/img/builds/golf7-red-side-sm.jpg', car: '2016 Volkswagen Golf GTI', label: 'VW Golf 7 GTI', d0: 19, w: [{ x: 26.941, y: 62.101, rx: 6.07, ry: 8.15, kf: 0.993, rim: 0.908, cal: 185, e: [5.330, 7.257, 31.1] }, { x: 79.589, y: 62.103, rx: 5.96, ry: 7.95, kf: 1.000, rim: 0.944, cal: 185, e: [5.463, 7.358, 115.5] }] },
+    { id: 'f20', img: 'assets/img/builds/f20-white-side.jpg', sm: 'assets/img/builds/f20-white-side-sm.jpg', car: '2017 BMW 1 Series 118i', label: 'BMW 1 Series', d0: 18, w: [{ x: 27.148, y: 60.552, rx: 6.0, ry: 8.0, kf: 1.0, rim: 0.811, cal: 15, e: [4.852, 6.490, 0] }, { x: 80.137, y: 60.807, rx: 5.95, ry: 7.3, kf: 1.043, rim: 0.909, cal: 170, e: [5.195, 6.641, 0] }] },
+    { id: 'jetta3', img: 'assets/img/builds/jetta3-white-side.jpg', sm: 'assets/img/builds/jetta3-white-side-sm.jpg', car: '1998 Volkswagen Jetta', label: 'VW Jetta 3', d0: 17, w: [{ x: 24.657, y: 57.970, rx: 6.62, ry: 8.8, kf: 1.003, rim: 0.828, cal: 195, e: [5.279, 7.171, 136.3] }, { x: 82.177, y: 56.665, rx: 6.74, ry: 8.8, kf: 1.021, rim: 0.856, cal: 350, e: [5.470, 7.519, 68.7] }] },
+    { id: 'golf2', img: 'assets/img/builds/golf2-white-side.jpg', sm: 'assets/img/builds/golf2-white-side-sm.jpg', car: '1990 Volkswagen Golf Mk2 GTI', label: 'VW Golf 2', d0: 16, w: [{ x: 24.123, y: 60.386, rx: 5.58, ry: 7.45, kf: 0.998, rim: 0.881, cal: 180, e: [4.762, 6.397, 11.1] }, { x: 74.809, y: 60.418, rx: 5.16, ry: 6.85, kf: 1.004, rim: 0.962, cal: 0, e: [4.818, 6.495, 129.1] }] },
   ];
   const RIDE = [{ mm: 0, t: 'Stock' }, { mm: 35, t: 'Springs −35 mm' }, { mm: 60, t: 'Coilovers −60 mm' }];
 
@@ -77,7 +77,7 @@
     st.sample = s;
     const img = await loadImg(s.img);
     setPhoto(img);
-    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.rx / 100 * st.W, ry: p.ry / 100 * st.H, kf: p.kf, rim: p.rim, d0: s.d0, cal: p.cal }));
+    st.pos = s.w.map(p => ({ x: p.x / 100 * st.W, y: p.y / 100 * st.H, r: p.rx / 100 * st.W, ry: p.ry / 100 * st.H, kf: p.kf, rim: p.rim, d0: s.d0, cal: p.cal, e: p.e && [p.e[0] / 100 * st.W, p.e[1] / 100 * st.H, p.e[2]] }));
     measureScene();
     const car = F.parse(s.car);
     setCar(car && !car.partial ? car : WF.garage.get(), true);
@@ -112,7 +112,7 @@
     st.photo = img; st.W = Math.round(img.naturalWidth * k); st.H = Math.round(img.naturalHeight * k);
     cv.width = st.W; cv.height = st.H; cv.hidden = false;
     { const t = document.createElement('canvas'); t.width = st.W; t.height = st.H; const tx = t.getContext('2d', { willReadFrequently: true }); tx.drawImage(img, 0, 0, st.W, st.H); st.pdata = tx.getImageData(0, 0, st.W, st.H); ringCache.clear(); }
-    $('#stage').style.aspectRatio = `${st.W} / ${st.H}`;
+    $('#stage').style.aspectRatio = `${st.W} / ${st.H}`; $('#stage').style.setProperty('--ar', st.W / st.H);
     drop.hidden = true; $('#handles').hidden = false;
     step(2);
   }
@@ -325,21 +325,27 @@
     st.pos.forEach((p, i) => {
       const RY = p.ry || p.r;
       // rim edge in the photo (measured for samples, from the car's factory wheel size for uploads)
-      const d0 = p.d0 || (tp ? tp.d : 17), rim0 = p.rim || (tp ? Math.min(0.9, (d0 + 1) * 25.4 / ODmm) : 0.78);
-      // the new wheel takes exactly the place of the rim in the photo: the car's real tyre and arch stay untouched
-      const face = rim0;
-      const ring = tyreRing(p, rim0, face);
+      const RX = p.r;
+      // rim outline in the photo: traced (samples) or from the car's factory wheel size (uploads)
+      let ea, eb, et = 0;
+      if (p.e) [ea, eb, et] = p.e;
+      else { const r0 = tp ? Math.min(0.9, (tp.d + 1) * 25.4 / ODmm) : 0.78; eb = RY * r0; ea = eb * (p.kf || 1); }
+      const K = 0.97;                                   // new wheel a hair inside the old rim edge: real sidewall shows all round
+      // tyre: the photo's own sidewall stretched in to meet the new wheel (identity at the tread, nothing of the old rim shows)
+      const rimN = Math.max(ea / RX, eb / RY), faceN = Math.min(ea / RX, eb / RY) * K - 0.01;
+      const ring = tyreRing(p, rimN, faceN);
       c.drawImage(ring.c, ring.x0, ring.y0);
-      const fy = RY * face, fx = fy * (p.kf || 1);
+      // the new wheel drawn into the traced outline (stretch along its axes, no turn of the wheel itself)
+      const t = et * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t), A = ea * K, B = eb * K;
+      const m11 = A * cs * cs + B * sn * sn, m22 = A * sn * sn + B * cs * cs, m12 = (A - B) * cs * sn;
       const ang = (i ? 0.6 : 0.2) + (st.spin || 0) * Math.PI * 1.5;
-      const layer = litWheel(wimg, fy * 2, st.tone && st.tone[i], ang, p.cal != null ? p.cal : (i ? 180 : 0));
-      c.drawImage(layer, p.x - fx, p.y - fy, fx * 2, fy * 2);
+      const layer = litWheel(wimg, Math.max(A, B) * 2, st.tone && st.tone[i], ang, p.cal != null ? p.cal : (i ? 180 : 0));
+      c.save(); c.transform(m11, m12, m12, m22, p.x, p.y);
+      c.drawImage(layer, -1, -1, 2, 2);
       // bead line where tyre meets the lip, and the arch shading the top of the wheel like the tyre around it
-      c.save(); c.beginPath(); c.ellipse(p.x, p.y, fx, fy, 0, 0, Math.PI * 2);
-      c.lineWidth = Math.max(1, fy * 0.02); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.clip();
-      const sg = c.createLinearGradient(p.x, p.y - fy, p.x, p.y - fy * 0.3);
-      sg.addColorStop(0, 'rgba(0,0,0,.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-      c.fillStyle = sg; c.fillRect(p.x - fx, p.y - fy, fx * 2, fy * 0.7); c.restore();
+      c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.lineWidth = 1.5 / Math.max(A, B); c.strokeStyle = 'rgba(0,0,0,.45)'; c.stroke(); c.clip();
+      const sg = c.createLinearGradient(0, -1, 0, -0.3); sg.addColorStop(0, 'rgba(0,0,0,.28)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sg; c.fillRect(-1, -1, 2, 0.7); c.restore();
     });
   }
   function render() {
